@@ -27,7 +27,7 @@
   }
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
 body{
   font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; background:var(--bg); color:var(--ink);
   min-height:100dvh; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -62,6 +62,12 @@ input,select{font-family:inherit;min-height:44px}
 .home-head{text-align:center;padding:14px 0 6px}
 .home-head h1{font-size:clamp(1.9rem,6vw,2.9rem);margin:0 0 4px;font-weight:800}
 .home-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.signature{
+  margin:10px auto 0;display:inline-block;font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;
+  font-weight:800;font-size:clamp(1.08rem,4.8vw,1.3rem);color:var(--teal-dark);
+  background:var(--amber-soft);border:2px solid var(--amber);border-radius:999px;padding:5px 22px;line-height:1.6;
+}
+.signature-modal{display:block;text-align:center;margin:0 0 14px}
 .name-row{max-width:420px;margin:18px auto 4px;text-align:start}
 .name-row label{font-weight:700;display:block;margin-bottom:6px}
 .name-row input{
@@ -164,8 +170,18 @@ input,select{font-family:inherit;min-height:44px}
 }
 #student.shake{animation:shake .45s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.feedback{min-height:38px;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-weight:800;font-size:1.12rem;border-radius:14px;margin-top:10px;padding:6px 12px}
+.feedback{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:800;font-size:clamp(1.25rem,5.5vw,1.7rem);border-radius:16px;margin-top:10px;padding:8px 14px;
+  font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.5}
+.feedback.pop{animation:feedbackPop .5s ease}
+@keyframes feedbackPop{0%{transform:scale(.82)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.burst span{position:absolute;bottom:34%;font-size:clamp(20px,6vw,32px);animation:burstUp 1.15s ease-out forwards;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+@keyframes burstUp{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}18%{opacity:1}100%{transform:translateY(-130px) scale(1.25) rotate(28deg);opacity:0}}
+.sound-test-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:16px auto 2px;max-width:520px}
+.sound-status{font-weight:800;color:var(--muted);font-size:1rem}
+.sound-status.on{color:var(--green)}
+.sound-status.off{color:var(--red)}
 .feedback.good{background:var(--green-soft);color:var(--green)}
 .feedback.bad{background:var(--amber-soft);color:#8a5a00}
 @media (prefers-color-scheme:dark){.feedback.bad{color:var(--amber)}}
@@ -205,81 +221,95 @@ input,select{font-family:inherit;min-height:44px}
 /* Learning place */
 .learn-head h1{margin:4px 0 2px;font-size:clamp(1.7rem,5.5vw,2.3rem)}
 .learn-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.learn-tabs button{flex:1;min-width:104px;border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:12px 6px;font-size:1.12rem;font-weight:800;white-space:nowrap;font-family:"Baloo Bhaijaan 2",sans-serif}
+.learn-tabs button{flex:1 1 42%;min-width:0;border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:12px 6px;font-size:clamp(1rem,4.6vw,1.15rem);font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;line-height:1.4}
+@media (min-width:700px){.learn-tabs button{flex:1 1 0}}
 .learn-tabs button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
 @media (prefers-color-scheme:dark){.learn-tabs button.sel{color:#06231d}}
 .learn-panel{display:none}
 .learn-panel.active{display:block;animation:fadeIn .25s ease}
-.learn-card{background:var(--surface);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-top:12px}
+.learn-card{background:var(--surface);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(12px,3.5vw,18px);margin-top:12px;max-width:100%;overflow:hidden}
 .learn-input-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-.learn-input-row .field{flex:1;min-width:170px;margin:0}
-.learn-input-row input{width:100%;border:3px solid var(--line);border-radius:16px;background:var(--surface2);color:var(--ink);padding:11px 16px;font-size:1.6rem;text-align:center;font-weight:700}
+.learn-input-row .field{flex:1 1 170px;min-width:0;margin:0}
+.learn-input-row input{width:100%;min-width:0;border:3px solid var(--line);border-radius:16px;background:var(--surface2);color:var(--ink);padding:11px 12px;font-size:clamp(1.3rem,6vw,1.6rem);text-align:center;font-weight:700}
 .learn-input-row .btn{font-size:1.12rem;padding:13px 24px;border-radius:16px}
-.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:9px;margin-top:14px}
-.letter-btn{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:15px;font-size:1.75rem;font-weight:800;padding:7px 0;font-family:"Baloo Bhaijaan 2",sans-serif;line-height:1.3}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px;margin-top:14px}
+@media (min-width:700px){.letter-grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}}
+.letter-btn{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:15px;font-size:clamp(1.45rem,6.5vw,1.85rem);font-weight:800;padding:7px 0;font-family:"Baloo Bhaijaan 2",sans-serif;line-height:1.35;min-width:0}
+.letter-btn.sel{box-shadow:0 0 0 3px var(--amber-soft)}
 .letter-btn:hover{border-color:var(--teal)}
 .letter-btn.sel{background:var(--amber);border-color:var(--amber);color:#3a2703}
-.big-letter-title{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.5rem,5vw,2rem);font-weight:800;margin:6px 0 2px}
-.big-letter-title .bl{color:var(--teal-dark);font-size:1.5em}
+.big-letter-title{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.35rem,6vw,2rem);font-weight:800;margin:6px 0 2px;line-height:1.5}
+.big-letter-title .bl{color:var(--teal-dark);font-size:1.45em}
 .learn-note{background:var(--amber-soft);color:#8a5a00;border-radius:14px;padding:10px 16px;font-weight:700;text-align:center;margin:10px 0;line-height:1.7}
 @media (prefers-color-scheme:dark){.learn-note{color:var(--amber)}}
-.forms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
-@media (max-width:700px){.forms-grid{grid-template-columns:1fr 1fr}}
-.form-card{background:var(--surface2);border:2px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center}
-.form-card .fl{font-weight:800;color:var(--muted);font-size:.98rem}
-.form-card .ff{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(2.6rem,9vw,3.6rem);font-weight:800;line-height:1.45;color:var(--teal-dark)}
-.form-card .fe{font-size:1.55rem;font-weight:700;line-height:1.5}
+.forms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:700px){.forms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+.form-card{background:var(--surface2);border:2px solid var(--line);border-radius:18px;padding:clamp(10px,3vw,16px) 6px;text-align:center;min-width:0;overflow:hidden}
+.form-card .fl{font-weight:800;color:var(--muted);font-size:clamp(.88rem,3.8vw,1rem);line-height:1.5}
+.form-card .ff{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(2.3rem,11vw,3.6rem);font-weight:800;line-height:1.55;color:var(--teal-dark);overflow-wrap:anywhere}
+.form-card .fe{font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:700;line-height:1.6;overflow-wrap:anywhere}
 .form-card .fe .hl,.built-word .hl{color:var(--red)}
 .form-card .fn{color:var(--muted);font-size:.9rem;line-height:1.55}
 .example-chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.example-chips button{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 20px;font-size:1.25rem;font-weight:700}
+.example-chips button{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px clamp(12px,4vw,20px);font-size:clamp(1.1rem,5vw,1.3rem);font-weight:700;max-width:100%}
+.saved-word{display:inline-flex;align-items:center;gap:2px;border:2px solid var(--line);background:var(--surface2);border-radius:999px;padding:2px 4px 2px 14px}
+.saved-word button{border:none;background:none;color:var(--ink);font-size:clamp(1.1rem,5vw,1.3rem);font-weight:700;padding:6px 4px;min-height:40px}
+.saved-word .del{color:var(--red);font-weight:800;padding:6px 10px}
 .example-chips button.sel{background:var(--amber);border-color:var(--amber);color:#3a2703}
 .sep-letters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin:16px 0 6px;direction:rtl}
-.sep-chip{width:62px;height:70px;border:3px solid var(--line);background:var(--surface2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2.2rem;font-weight:800;transition:transform .2s,border-color .2s,background .2s}
+.sep-chip{width:clamp(44px,12.5vw,62px);height:clamp(54px,15vw,70px);border:3px solid var(--line);background:var(--surface2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.65rem,7.5vw,2.2rem);font-weight:800;transition:transform .2s,border-color .2s,background .2s}
 .sep-chip.done{border-color:var(--green);background:var(--green-soft);color:var(--green)}
 .sep-chip.now{border-color:var(--red);background:var(--red-soft);color:var(--red);transform:scale(1.14)}
 .sep-plus{font-size:1.5rem;font-weight:800;color:var(--muted)}
-.built-box{background:var(--surface2);border:2px dashed var(--line);border-radius:20px;text-align:center;padding:14px 10px;margin-top:12px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.built-word{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(3rem,12vw,4.6rem);font-weight:800;line-height:1.5;color:var(--ink)}
+.built-box{background:var(--surface2);border:2px dashed var(--line);border-radius:20px;text-align:center;padding:12px 8px;margin-top:12px;min-height:clamp(104px,30vw,140px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-width:100%;overflow:hidden}
+.built-word{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(2.4rem,11.5vw,4.4rem);font-weight:800;line-height:1.55;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
 .built-hint{color:var(--muted);font-size:1.08rem;font-weight:600;line-height:1.7}
-.step-info{text-align:center;font-size:1.18rem;font-weight:700;line-height:1.85;margin:12px 0 2px;min-height:44px}
-.step-info .sf{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.7em;color:var(--teal-dark)}
+.step-info{text-align:center;font-size:clamp(1.02rem,4.6vw,1.18rem);font-weight:700;line-height:1.85;margin:12px 0 2px;min-height:44px;overflow-wrap:anywhere}
+.step-info .sf{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.55em;color:var(--teal-dark)}
 .link-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.link-controls .btn{font-size:1.15rem;padding:13px 26px;border-radius:16px}
+.link-controls .btn{font-size:clamp(1rem,4.6vw,1.15rem);padding:12px clamp(14px,5vw,26px);border-radius:16px;flex:1 1 auto}
 
 /* Learning path, listening, exercise */
 .learn-path{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0 2px}
-.path-step{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 12px;font-weight:800;font-size:.95rem;white-space:nowrap;min-height:44px}
+.path-step{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px clamp(8px,3vw,13px);font-weight:800;font-size:clamp(.85rem,3.8vw,.98rem);min-height:44px}
 .path-step:hover{border-color:var(--teal)}
 .path-arrow{color:var(--amber);font-weight:800;font-size:1.2rem}
 .sound-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;margin:12px 0 4px}
-.sound-chip{border:2px solid var(--line);background:var(--amber-soft);color:var(--ink);border-radius:14px;padding:6px 18px;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.7rem;font-weight:800;line-height:1.5;min-height:52px}
+.sound-chip{border:2px solid var(--line);background:var(--amber-soft);color:var(--ink);border-radius:14px;padding:6px clamp(10px,4vw,18px);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.3rem,6vw,1.7rem);font-weight:800;line-height:1.5;min-height:52px}
 .sound-chip:hover{border-color:var(--amber)}
 .syllables{text-align:center;color:var(--muted);font-weight:700;font-size:1.08rem;margin-top:10px;line-height:1.8}
 .syllables b{color:var(--teal-dark);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.35em}
 .ex-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.35rem;font-weight:800;margin:0 0 4px}
 .ex-prompt{font-size:1.15rem;line-height:1.8;margin:0}
-.ex-prompt .sep{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.5em;font-weight:800;color:var(--teal-dark)}
+.ex-prompt .sep{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.25em,6vw,1.5em);font-weight:800;color:var(--teal-dark);overflow-wrap:anywhere}
 .ex-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 @media (max-width:640px){.ex-options{grid-template-columns:1fr}}
-.ex-opt{background:var(--surface2);border:3px solid var(--line);border-radius:18px;color:var(--ink);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2rem;font-weight:800;padding:10px;min-height:64px;line-height:1.5}
+.ex-opt{background:var(--surface2);border:3px solid var(--line);border-radius:18px;color:var(--ink);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.55rem,7.5vw,2.05rem);font-weight:800;padding:10px 6px;min-height:64px;line-height:1.55;overflow-wrap:anywhere;min-width:0}
 .ex-opt:hover{border-color:var(--teal)}
 .ex-opt.correct{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 .ex-opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red);opacity:.7}
-.order-slots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0;min-height:70px}
-.order-slot{width:62px;height:70px;border:3px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2.2rem;font-weight:800;background:var(--surface2)}
+.order-slots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:14px 0;min-height:clamp(54px,15vw,70px)}
+.order-slot{width:clamp(44px,12.5vw,62px);height:clamp(54px,15vw,70px);border:3px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.65rem,7.5vw,2.2rem);font-weight:800;background:var(--surface2)}
 .order-slot.filled{border-style:solid;border-color:var(--teal);color:var(--teal-dark)}
 .order-chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
-.order-chip{width:62px;height:70px;border:3px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:16px;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2.2rem;font-weight:800}
+.order-chip{width:clamp(44px,12.5vw,62px);height:clamp(54px,15vw,70px);border:3px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:16px;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.65rem,7.5vw,2.2rem);font-weight:800;padding:0}
 .order-chip[disabled]{opacity:.3}
-.ex-feedback{min-height:36px;text-align:center;font-weight:800;font-size:1.12rem;border-radius:14px;margin-top:12px;padding:6px 12px}
+.ex-feedback{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(1.15rem,5.2vw,1.45rem);border-radius:14px;margin-top:12px;padding:8px 12px;font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.55}
+.ex-feedback.pop{animation:feedbackPop .5s ease}
+.steps-indicator{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0 2px}
+.step-pill{border:2px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;padding:7px 13px;font-weight:800;font-size:clamp(.88rem,4vw,1rem)}
+.step-pill.now{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
+.step-pill.done{border-color:var(--green);background:var(--green-soft);color:var(--green)}
 .ex-feedback.good{background:var(--green-soft);color:var(--green)}
 .ex-feedback.bad{background:var(--amber-soft);color:#8a5a00}
 @media (prefers-color-scheme:dark){.ex-feedback.bad{color:var(--amber)}}
 
 /* Result */
-.result{text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:24px;
-  box-shadow:var(--shadow);padding:28px 20px;margin-top:16px}
+.result{position:relative;overflow:hidden;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);padding:28px 16px;margin-top:16px}
+.confetti{position:absolute;top:-24px;width:11px;height:17px;border-radius:3px;pointer-events:none;animation:confettiFall 2.8s ease-in forwards;z-index:1}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(430px) rotate(640deg);opacity:0}}
+.result>*{position:relative;z-index:2}
 .result .big-stars{font-size:3.2rem;letter-spacing:8px;color:var(--amber);line-height:1.2}
 .result .big-stars .off{color:var(--line)}
 .result h1{margin:6px 0;font-size:2rem}
@@ -359,10 +389,15 @@ input,select{font-family:inherit;min-height:44px}
     <div class="home-head">
       <h1>هيّا نتعلم ونلعب</h1>
       <p>اعبر الحفرة بالإجابات الصحيحة، واجمع النجوم في كل مرحلة</p>
+      <p class="signature">إعداد: عوض شامي — صاحب الفكرة</p>
     </div>
     <div class="name-row">
       <label for="studentName">اسم الطالب (اختياري)</label>
       <input id="studentName" type="text" placeholder="اكتب اسم الطالب هنا" autocomplete="off">
+    </div>
+    <div class="sound-test-row">
+      <button class="btn amber" id="soundTestBtn">جرّب الصوت</button>
+      <span class="sound-status" id="soundStatus" aria-live="polite"></span>
     </div>
     <div class="subjects">
       <button class="subject-card arabic" id="goArabic">
@@ -373,7 +408,7 @@ input,select{font-family:inherit;min-height:44px}
       <button class="subject-card math" id="goMath">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><text x="30" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">7</text><text x="52" y="52" font-size="30" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">+</text><text x="74" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">5</text><rect x="28" y="62" width="44" height="6" rx="3" fill="#fff"/><text x="50" y="90" font-size="20" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">= 12</text></svg>
         <div class="t">الرياضيات</div>
-        <div class="d">4 مراحل: القيمة المنزلية، الجمع والطرح، الاحتمال</div>
+        <div class="d">4 مراحل: الآحاد والعشرات، الجمع والطرح حتى ٩٩، الاحتمال</div>
       </button>
       <button class="subject-card learn" id="goLearn">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><text x="50" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">بـ ـبـ ـب</text><path d="M28 68 Q50 58 72 68" stroke="#f2a81d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="68" r="5" fill="#f2a81d"/><circle cx="72" cy="68" r="5" fill="#f2a81d"/></svg>
@@ -443,6 +478,7 @@ input,select{font-family:inherit;min-height:44px}
         </g>
       </svg>
       <div class="fall-banner" id="fallBanner">سقط في الحفرة!</div>
+      <div class="burst" id="burst" aria-hidden="true"></div>
     </div>
     <div class="feedback" id="feedback" aria-live="polite"></div>
     <div class="qcard" id="qcard">
@@ -474,6 +510,7 @@ input,select{font-family:inherit;min-height:44px}
       <button id="tabLetters" class="sel">أشكال الحرف</button>
       <button id="tabLink">ربط الكلمة</button>
       <button id="tabExercise">تمرين صغير</button>
+      <button id="tabNewWord">أضف كلمة جديدة</button>
     </div>
 
     <div class="learn-panel active" id="panelLetters">
@@ -556,6 +593,81 @@ input,select{font-family:inherit;min-height:44px}
         <div class="ex-feedback" id="exWriteFeedback" aria-live="polite"></div>
       </div>
     </div>
+
+    <div class="learn-panel" id="panelNewWord">
+      <div class="learn-card">
+        <p class="ex-title">أضف كلمة جديدة</p>
+        <p class="ex-prompt">اكتب كلمة جديدة، فتنفصل حروفها أمام الطالب، ثم يمرّ بالخطوات: اختر، رتّبها، اكتبها بنفسك، ثم اربط الحروف خطوة خطوة.</p>
+        <div class="learn-input-row" style="margin-top:12px">
+          <div class="field">
+            <label for="nwInput">الكلمة الجديدة</label>
+            <input id="nwInput" type="text" placeholder="اكتب كلمة جديدة" autocomplete="off">
+          </div>
+          <button class="btn primary" id="nwAdd">أضف الكلمة وفصّلها</button>
+        </div>
+        <div class="msg" id="nwMsg" aria-live="polite"></div>
+        <p class="ex-prompt" style="margin-top:12px;font-weight:800">كلماتي المضافة المحفوظة:</p>
+        <div class="example-chips" id="nwSaved" aria-label="الكلمات المضافة المحفوظة"></div>
+        <div class="sep-letters" id="nwSep"></div>
+        <p class="step-info" id="nwSepInfo" aria-live="polite"></p>
+        <div class="steps-indicator" id="nwSteps" aria-label="خطوات الكلمة الجديدة">
+          <span class="step-pill" data-nwstep="1">١ ـ اختر</span>
+          <span class="step-pill" data-nwstep="2">٢ ـ رتّبها</span>
+          <span class="step-pill" data-nwstep="3">٣ ـ اكتبها بنفسك</span>
+          <span class="step-pill" data-nwstep="4">٤ ـ اربط الحروف</span>
+        </div>
+      </div>
+
+      <div class="learn-card" id="nwCard1" style="display:none">
+        <p class="ex-title">١ ـ اختر الكلمة المتصلة الصحيحة</p>
+        <p class="ex-prompt">حروفها منفصلة: <span class="sep" id="nwSepText"></span></p>
+        <div class="ex-options" id="nwOptions"></div>
+        <div class="ex-feedback" id="nwChoiceFeedback" aria-live="polite"></div>
+      </div>
+
+      <div class="learn-card" id="nwCard2" style="display:none">
+        <p class="ex-title">٢ ـ رتّبها</p>
+        <p class="ex-prompt">المس الحروف المنفصلة بالترتيب الصحيح لتكوّن الكلمة.</p>
+        <div class="order-slots" id="nwSlots"></div>
+        <div class="order-chips" id="nwChips"></div>
+        <div class="link-controls">
+          <button class="btn" id="nwUndo">امسح آخر حرف</button>
+          <button class="btn" id="nwOrderReset">إعادة الترتيب</button>
+        </div>
+        <div class="ex-feedback" id="nwOrderFeedback" aria-live="polite"></div>
+      </div>
+
+      <div class="learn-card" id="nwCard3" style="display:none">
+        <p class="ex-title">٣ ـ اكتبها بنفسك</p>
+        <p class="ex-prompt">اكتب الكلمة كاملة متصلة كما تعلمتها.</p>
+        <div class="write-row">
+          <input id="nwWriteInput" type="text" placeholder="اكتب الكلمة هنا" autocomplete="off">
+          <button class="btn primary" id="nwWriteCheck">تحقق</button>
+        </div>
+        <div class="ex-feedback" id="nwWriteFeedback" aria-live="polite"></div>
+      </div>
+
+      <div class="learn-card" id="nwCard4" style="display:none">
+        <p class="ex-title">٤ ـ اربط الحروف خطوة خطوة</p>
+        <div class="sep-letters" id="nwLinkSep"></div>
+        <div class="built-box">
+          <div class="built-word" id="nwBuiltWord"></div>
+          <div class="built-hint" id="nwBuiltHint"></div>
+        </div>
+        <p class="step-info" id="nwStepInfo" aria-live="polite"></p>
+        <div class="learn-note" id="nwLinkNote" style="display:none"></div>
+        <div class="link-controls">
+          <button class="btn primary" id="nwLinkAuto">اربط الحروف</button>
+          <button class="btn amber" id="nwLinkStep">خطوة خطوة</button>
+          <button class="btn" id="nwLinkReplay">إعادة المشهد</button>
+          <button class="btn" id="nwSpeak">اسمع الكلمة</button>
+        </div>
+        <div class="ex-feedback" id="nwDoneFeedback" aria-live="polite"></div>
+        <div class="link-controls">
+          <button class="btn amber" id="nwAnother" style="display:none">كلمة جديدة أخرى</button>
+        </div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -564,6 +676,7 @@ input,select{font-family:inherit;min-height:44px}
   <div class="modal">
     <div class="modal-head"><h2>معلومات اللعبة</h2><button class="btn primary" data-close="infoModal">إغلاق</button></div>
     <div class="modal-body">
+      <p class="signature signature-modal">إعداد: عوض شامي — صاحب الفكرة</p>
       <h3>كيف نلعب؟</h3>
       <ul>
         <li>كل مرحلة فيها <b>١٠ أسئلة مختلفة</b>، وكل سؤال له ٣ خيارات كبيرة (ما عدا أسئلة كتابة قليلة في المرحلة الخامسة من العربية).</li>
@@ -571,7 +684,7 @@ input,select{font-family:inherit;min-height:44px}
         <li>الإجابة الصحيحة تعبر به خطوة إلى الأمام.</li>
         <li>الخطأ الأول في السؤال (أو انتهاء وقته) يجعل الحفرة والمنصة <b>صفراء متشققة</b>، ويبقى السؤال نفسه لمحاولة ثانية أخيرة.</li>
         <li>الخطأ الثاني يسقط الطالب في الحفرة ويبقى ظاهراً ساقطاً داخلها لحظات مع صوت السقوط، ثم تعيد المرحلة من البداية بأسئلة جديدة.</li>
-        <li>تسمع <b>صوت إنذار</b> عندما يقترب انتهاء الوقت (آخر ١٠ ثوانٍ، ويشتد في آخر ٥ ثوانٍ)، وصوت تحذير عند الخطأ الأول واصفرار الحفرة. يمكن كتم الصوت من الإعدادات.</li>
+        <li>تسمع <b>صوت إنذار</b> عندما يقترب انتهاء الوقت (آخر ١٠ ثوانٍ، ويشتد في آخر ٥ ثوانٍ)، وصوت تحذير عند الخطأ الأول واصفرار الحفرة. عند الإجابة الصحيحة تسمع صوت فرح وعبارة تعزيز «أحسنت!» و«رائع!»، وعند الخطأ «حاول مرة أخرى»، وعند الفوز صوت احتفال أطول. إذا لم يعمل الصوت في الجوال اضغط زر <b>«جرّب الصوت»</b> في الصفحة الأولى وارفع صوت الجهاز.</li>
         <li>إكمال الأسئلة العشرة يعطي نتيجة ونجوماً، ويمكن الانتقال للمرحلة التالية أو إعادة اللعب.</li>
       </ul>
       <h3>الوقت</h3>
@@ -591,8 +704,8 @@ input,select{font-family:inherit;min-height:44px}
       </ul>
       <h3>مراحل الرياضيات</h3>
       <ul>
-        <li><b>١ ـ القيمة المنزلية:</b> قيمة الرقم الذي تحته خط، أو منزلته.</li>
-        <li><b>٢ ـ الجمع والطرح:</b> مسائل جديدة كل مرة، ومنها عدد مفقود أحياناً.</li>
+        <li><b>١ ـ الآحاد والعشرات:</b> أعداد من خانتين حتى ٩٩ فقط، والرقم الذي تحته خط في الآحاد أو العشرات، والسؤال عن قيمته أو منزلته.</li>
+        <li><b>٢ ـ الجمع والطرح:</b> مستوى تأسيس حتى ٩٩: عدد من خانتين مع عدد من خانة واحدة أو خانتين، بلا نتائج سالبة وبلا إعادة تجميع أو استلاف، ومنها عدد مفقود أحياناً.</li>
         <li><b>٣ ـ ممكن وغير ممكن:</b> أحداث من أكياس كرات وقرص دوار وحجر نرد.</li>
         <li><b>٤ ـ أكثر احتمالاً وأقل احتمالاً:</b> مقارنة أكياس وأقراص بأعداد ملوّنة مرئية.</li>
       </ul>
@@ -603,6 +716,7 @@ input,select{font-family:inherit;min-height:44px}
         <li><b>ربط الكلمة:</b> اكتب كلمة أو اختر مثالاً جاهزاً، فتظهر حروفها منفصلة ثم ترتبط خطوة خطوة حتى تكتمل الكلمة كما تُكتب.</li>
         <li>مسار التعلم في الأعلى: <b>اسمع الصوت ← شاهد الشكل ← اربط الحروف ← اقرأ الكلمة ← اكتبها</b>. زر «اسمع» ينطق الحرف بأصواته القصيرة والمدودة (بَ بِ بُ با بو بي) وينطق الكلمة ومقاطعها ببطء بصوت الجهاز العربي إن توفر.</li>
         <li><b>تمرين صغير</b> اختياري بعد الربط: اختيار الكلمة المتصلة الصحيحة من ٣ أشكال، وترتيب حروف كلمة قصيرة باللمس، وكتابة الكلمة.</li>
+        <li><b>أضف كلمة جديدة:</b> اكتب أي كلمة فتنفصل حروفها فوراً، ثم يمر الطالب بالترتيب: «اختر» الكلمة المتصلة، ثم «رتّبها» باللمس، ثم «اكتبها بنفسك»، ثم «اربط الحروف خطوة خطوة» مع «إعادة المشهد». الكلمات المضافة تُحفظ على نفس الجهاز ويمكن اختيارها أو حذفها.</li>
       </ul>
       <h3>للمعلم</h3>
       <ul>
@@ -641,6 +755,11 @@ input,select{font-family:inherit;min-height:44px}
         <button data-vib="on">الاهتزاز: يعمل</button>
         <button data-vib="off">الاهتزاز: متوقف</button>
       </div>
+      <div class="sound-test-row" style="justify-content:flex-start;margin:12px 0 2px">
+        <button class="btn amber" id="soundTestBtn2">جرّب الصوت</button>
+        <span class="sound-status" id="soundStatus2" aria-live="polite"></span>
+      </div>
+      <p style="color:var(--muted);margin:6px 0 0">إذا لم تسمع الصوت في جوالك اضغط «جرّب الصوت» وارفع صوت الجهاز، وتأكد أن وضع الصامت غير مفعّل.</p>
 
       <h3>بنك الكلمات ـ إضافة كلمة للمعلم</h3>
       <p style="margin:0 0 4px">أضف كلمة لمراحل العربية من ١ إلى ٤ أو مرحلة المد ٦ مع تصنيفها الصحيح، وستدخل في الأسئلة مباشرة.</p>
@@ -782,6 +901,7 @@ var NUMBER_TRIPLES=[
 /* ============ State ============ */
 var settings={minutes:1,scope:"stage",sound:true,vibration:true};
 var teacherWords=[]; /* {stage,cat,word} */
+var learnWords=[];   /* words added in the learning place, saved on this device */
 var progress={};     /* "arabic-1" -> best stars */
 var report=[];       /* attempts */
 var currentSubject=null;
@@ -797,8 +917,8 @@ var SUBJECTS={
     {n:6,title:"المد بالألف والواو والياء",desc:"اختر الكلمة التي فيها مد بالألف أو بالواو أو بالياء."}
   ]},
   math:{title:"الرياضيات",stages:[
-    {n:1,title:"القيمة المنزلية",desc:"قيمة الرقم الذي تحته خط، والمنزلة التي يقع فيها."},
-    {n:2,title:"الجمع والطرح",desc:"مسائل جمع وطرح جديدة كل مرة، ومنها عدد مفقود."},
+    {n:1,title:"الآحاد والعشرات",desc:"القيمة المنزلية حتى ٩٩: قيمة الرقم الذي تحته خط في الآحاد أو العشرات، ومنزلته."},
+    {n:2,title:"الجمع والطرح حتى ٩٩",desc:"جمع وطرح تأسيسي: عدد من خانتين مع خانة أو خانتين، بلا إعادة تجميع."},
     {n:3,title:"ممكن وغير ممكن",desc:"أحداث من أكياس كرات وقرص دوار وحجر نرد."},
     {n:4,title:"أكثر احتمالاً وأقل احتمالاً",desc:"قارن الأكياس والأقراص وحدّد الأكثر والأقل احتمالاً."}
   ]}
@@ -820,6 +940,7 @@ function saveState(){
       version:1,
       settings:settings,
       teacherWords:teacherWords,
+      learnWords:learnWords,
       progress:progress,
       report:report.slice(0,500),
       studentName:studentNameSaved
@@ -886,6 +1007,18 @@ function loadState(){
         };
       });
     }
+    if(Array.isArray(data.learnWords)){
+      var seenL={};
+      learnWords=data.learnWords.filter(function(w){
+        if(typeof w!=="string")return false;
+        var word=w.replace(/[ً-ٰٟـ\s]/g,"");
+        if(word.length<2||word.length>12)return false;
+        if(!/^[ء-ي]+$/.test(word))return false;
+        var key=normalizeAr(word);
+        if(seenL[key])return false;
+        seenL[key]=1;return true;
+      }).map(function(w){return w.replace(/[ً-ٰٟـ\s]/g,"");}).slice(0,60);
+    }
     if(typeof data.studentName==="string")studentNameSaved=data.studentName.slice(0,80);
   }catch(e){/* corrupted saved data: fall back to defaults, never break the game */}
 }
@@ -897,79 +1030,155 @@ $("studentName").addEventListener("input",function(){
 });
 
 /* ============ Sound / vibration ============ */
-var audioCtx=null,masterGain=null;
+/* One shared AudioContext for the whole page. Mobile browsers (and APK
+   WebViews) only allow sound after a touch, and may suspend the context
+   when the app goes to the background, so we create/resume it inside
+   every user gesture and again before every sound. */
+var audioCtx=null,masterGain=null,audioUnlocked=false;
 function ensureAudio(){
   if(!settings.sound)return null;
   try{
     if(!audioCtx){
-      audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      audioCtx=new AC();
       var comp=audioCtx.createDynamicsCompressor();
-      masterGain=audioCtx.createGain();masterGain.gain.value=.95;
+      comp.threshold.value=-18;comp.knee.value=24;comp.ratio.value=8;
+      comp.attack.value=.004;comp.release.value=.18;
+      masterGain=audioCtx.createGain();masterGain.gain.value=1;
       masterGain.connect(comp);comp.connect(audioCtx.destination);
     }
-    if(audioCtx.state==="suspended")audioCtx.resume();
+    if(audioCtx.state!=="running"){
+      var pr=audioCtx.resume();
+      if(pr&&pr.catch)pr.catch(function(){});
+    }
+    if(!audioUnlocked){
+      /* silent one-sample buffer inside the gesture: unlocks iOS/Android */
+      var buf=audioCtx.createBuffer(1,1,audioCtx.sampleRate);
+      var src=audioCtx.createBufferSource();src.buffer=buf;
+      src.connect(audioCtx.destination);src.start(0);
+      audioUnlocked=true;
+    }
     return audioCtx;
   }catch(e){return null;}
 }
-/* Browsers allow sound only after a touch/click: unlock on first interaction */
-document.addEventListener("pointerdown",function(){ensureAudio();});
-document.addEventListener("keydown",function(){ensureAudio();});
+["pointerdown","touchend","click","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(){ensureAudio();},{passive:true});
+});
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)ensureAudio();
+});
 function beep(freq,dur,type,delay,vol){
   var ctx=ensureAudio();if(!ctx)return;
   try{
-    var t=ctx.currentTime+(delay||0);
+    /* small offset so tones scheduled while resuming are not lost */
+    var t=ctx.currentTime+.03+(delay||0);
     var o=ctx.createOscillator(),g=ctx.createGain();
     o.type=type||"sine";o.frequency.value=freq;
-    g.gain.setValueAtTime(vol||.32,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-    o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+dur+.02);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||.45,t+.015);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+dur+.05);
   }catch(e){}
 }
-function sndCorrect(){beep(660,.18,"sine",0,.34);beep(880,.26,"sine",.13,.34);}
-function sndWrong(){beep(220,.32,"triangle",0,.36);}
-/* First error / yellow pit: clear three-tone warning */
-function sndWarning(){
-  beep(784,.16,"square",0,.24);beep(587,.16,"square",.18,.26);beep(440,.3,"square",.36,.28);
-  vibrate([90,60,90]);
-}
-/* Time running out: repeating alarm, faster and higher in the last 5 seconds */
-function sndAlarm(urgent){
-  if(urgent){beep(1175,.15,"square",0,.3);beep(1568,.15,"square",.17,.32);}
-  else{beep(880,.15,"square",0,.24);beep(1175,.15,"square",.17,.26);}
-}
-/* Fall: descending whistle, then a soft thud */
-function sndFall(){
+function noiseBurst(delay,dur,vol,freq){
   var ctx=ensureAudio();if(!ctx)return;
   try{
-    var t=ctx.currentTime;
-    var o=ctx.createOscillator(),g=ctx.createGain();
-    o.type="sine";
-    o.frequency.setValueAtTime(980,t);
-    o.frequency.exponentialRampToValueAtTime(130,t+.85);
-    g.gain.setValueAtTime(.34,t);
-    g.gain.exponentialRampToValueAtTime(.001,t+.9);
-    o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+.95);
-    /* thud */
-    var t2=t+.82;
-    var o2=ctx.createOscillator(),g2=ctx.createGain();
-    o2.type="sine";
-    o2.frequency.setValueAtTime(110,t2);
-    o2.frequency.exponentialRampToValueAtTime(42,t2+.32);
-    g2.gain.setValueAtTime(.55,t2);
-    g2.gain.exponentialRampToValueAtTime(.001,t2+.38);
-    o2.connect(g2);g2.connect(masterGain);o2.start(t2);o2.stop(t2+.42);
-    /* dust noise */
-    var len=Math.floor(ctx.sampleRate*.28);
+    var t=ctx.currentTime+.03+(delay||0);
+    var len=Math.max(1,Math.floor(ctx.sampleRate*dur));
     var buf=ctx.createBuffer(1,len,ctx.sampleRate);
     var data=buf.getChannelData(0);
     for(var i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
     var src=ctx.createBufferSource();src.buffer=buf;
-    var filt=ctx.createBiquadFilter();filt.type="lowpass";filt.frequency.value=420;
-    var g3=ctx.createGain();g3.gain.value=.4;
-    src.connect(filt);filt.connect(g3);g3.connect(masterGain);src.start(t2);
+    var filt=ctx.createBiquadFilter();filt.type="bandpass";filt.frequency.value=freq||1800;filt.Q.value=.8;
+    var g=ctx.createGain();g.gain.value=vol||.3;
+    src.connect(filt);filt.connect(g);g.connect(masterGain);src.start(t);
   }catch(e){}
 }
-function sndWin(){[523,659,784,1046].forEach(function(f,i){beep(f,.3,"sine",i*.16,.34);});}
+/* Short joy: rising happy notes with a sparkle on top */
+function sndJoy(){
+  [659,784,988,1319].forEach(function(f,i){
+    beep(f,.24,"triangle",i*.11,.5);
+    beep(f*2,.16,"sine",i*.11,.16);
+  });
+}
+function sndCorrect(){sndJoy();}
+/* Gentle "try again": soft descending tones, never harsh */
+function sndWrong(){beep(392,.2,"triangle",0,.42);beep(311,.3,"triangle",.16,.42);}
+/* First error / yellow pit: clear three-tone warning */
+function sndWarning(){
+  beep(784,.17,"square",0,.32);beep(587,.17,"square",.19,.34);beep(440,.32,"square",.38,.36);
+  vibrate([90,60,90]);
+}
+/* Time running out: repeating alarm, faster and higher in the last 5 seconds */
+function sndAlarm(urgent){
+  if(urgent){beep(1175,.16,"square",0,.38);beep(1568,.16,"square",.18,.4);}
+  else{beep(880,.16,"square",0,.32);beep(1175,.16,"square",.18,.34);}
+}
+/* Fall: descending whistle, then a soft thud and dust */
+function sndFall(){
+  var ctx=ensureAudio();if(!ctx)return;
+  try{
+    var t=ctx.currentTime+.03;
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";
+    o.frequency.setValueAtTime(980,t);
+    o.frequency.exponentialRampToValueAtTime(130,t+.85);
+    g.gain.setValueAtTime(.45,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.9);
+    o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+.95);
+    var t2=t+.82;
+    var o2=ctx.createOscillator(),g2=ctx.createGain();
+    o2.type="sine";
+    o2.frequency.setValueAtTime(120,t2);
+    o2.frequency.exponentialRampToValueAtTime(42,t2+.34);
+    g2.gain.setValueAtTime(.7,t2);
+    g2.gain.exponentialRampToValueAtTime(.001,t2+.4);
+    o2.connect(g2);g2.connect(masterGain);o2.start(t2);o2.stop(t2+.45);
+    noiseBurst(.82,.3,.4,420);
+  }catch(e){}
+}
+/* Win celebration: longer rising fanfare + applause-like claps */
+function sndWin(){
+  var notes=[523,659,784,1046,784,1046,1319,1568];
+  notes.forEach(function(f,i){
+    beep(f,.34,"triangle",i*.17,.5);
+    beep(f/2,.34,"sine",i*.17,.22);
+    beep(f*2,.2,"sine",i*.17,.13);
+  });
+  beep(2093,.6,"triangle",notes.length*.17,.42);
+  for(var i=0;i<14;i++){
+    noiseBurst(.15+i*.16+Math.random()*.05,.07,.26,1500+Math.random()*900);
+  }
+}
+/* Educational fallback tones when Arabic speech is unavailable */
+function sndTeachTones(){
+  [523,659,784].forEach(function(f,i){beep(f,.22,"sine",i*.16,.42);});
+}
 function vibrate(p){if(settings.vibration&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
+function updateSoundStatus(extra){
+  var text=extra||(settings.sound?"حالة الصوت: يعمل":"حالة الصوت: مكتوم ـ اضغط «جرّب الصوت» لتشغيله");
+  ["soundStatus","soundStatus2"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    el.textContent=text;
+    el.className="sound-status "+(settings.sound?"on":"off");
+  });
+}
+function testSound(){
+  /* un-mute first if a previous session saved sound off */
+  if(!settings.sound){
+    settings.sound=true;saveState();
+    if(typeof segSelect==="function")segSelect("soundSeg","data-sound","on");
+  }
+  ensureAudio();
+  sndJoy();
+  var spoke=(typeof speakPraise==="function")&&speakPraise("أحسنت! الصوت يعمل");
+  updateSoundStatus(spoke?"حالة الصوت: يعمل ـ هل سمعت النغمة والعبارة؟"
+    :"حالة الصوت: يعمل ـ هل سمعت النغمة؟ نطق العربية غير متوفر في هذا الجهاز");
+}
+$("soundTestBtn").addEventListener("click",testSound);
+$("soundTestBtn2").addEventListener("click",testSound);
+updateSoundStatus();
 
 /* ============ Pools with teacher words ============ */
 function pool1(cat){return BANK1[cat].concat(teacherWords.filter(function(w){return w.stage===1&&w.cat===cat;}).map(function(w){return w.word;}));}
@@ -1130,63 +1339,95 @@ function buildArabic5(){
 }
 
 /* ---- Math ---- */
-var PLACES=["الآحاد","العشرات","المئات","الألوف","عشرات الألوف","مئات الألوف"];
+/* Foundation level only: ones and tens, numbers up to 99.
+   No hundreds or higher places anywhere in these two stages. */
+var PLACES=["الآحاد","العشرات"];
 function buildMath1(){
   var qs=[],used={};
   while(qs.length<10){
-    var digits=randInt(3,6),num=0;
-    for(var i=0;i<digits;i++){var d=(i===digits-1)?randInt(1,9):randInt(0,9);num+=d*Math.pow(10,i);}
-    var pos=randInt(0,digits-1);
-    var digit=Math.floor(num/Math.pow(10,pos))%10;
+    var tens=randInt(1,9),ones=randInt(0,9);
+    var num=tens*10+ones;
+    var pos=randInt(0,1); /* 0 = ones, 1 = tens */
+    var digit=(pos===1)?tens:ones;
     if(digit===0)continue;
     var askValue=qs.length%2===0;
     var key=num+"-"+pos+"-"+(askValue?"v":"p");
     if(used[key])continue;used[key]=1;
-    var s=String(num),idx=s.length-1-pos;
-    var shown=s.slice(0,idx)+"<span class=\"underlined\">"+s[idx]+"</span>"+s.slice(idx+1);
+    var str=String(num),idx=(pos===1)?0:1;
+    var shown=str.slice(0,idx)+"<span class=\"underlined\">"+str[idx]+"</span>"+str.slice(idx+1);
     var promptHtml="في العدد <span class=\"num-ltr\">"+shown+"</span> ";
     if(askValue){
-      var val=digit*Math.pow(10,pos);
-      var cand=[digit,digit*Math.pow(10,Math.max(0,pos-1)),digit*Math.pow(10,pos+1),val+Math.pow(10,pos)];
+      var val=(pos===1)?digit*10:digit;
+      var cand=(pos===1)
+        ?[digit,(digit<9?(digit+1)*10:80),(digit>1?(digit-1)*10:20)]
+        :[digit*10,(digit<9?digit+1:digit-1),(digit>1?digit-1:digit+2)];
       var distract=[];
-      shuffle(cand).forEach(function(c){if(c!==val&&distract.indexOf(c)<0&&distract.length<2)distract.push(c);});
-      qs.push({tag:"القيمة المنزلية",
+      shuffle(cand).forEach(function(c){
+        if(c!==val&&c>=0&&c<=99&&distract.indexOf(c)<0&&distract.length<2)distract.push(c);
+      });
+      qs.push({tag:"الآحاد والعشرات",
         promptHtml:promptHtml+"ما <b>قيمة</b> الرقم الذي تحته خط؟",
-        options:makeOptions(val.toLocaleString("en-US"),distract.map(function(c){return c.toLocaleString("en-US");}))});
+        options:makeOptions(String(val),distract.map(String))});
     }else{
-      var others=sample(PLACES.filter(function(p,i){return i!==pos&&i<digits+1;}),2);
-      qs.push({tag:"القيمة المنزلية",
+      qs.push({tag:"الآحاد والعشرات",
         promptHtml:promptHtml+"في أي <b>منزلة</b> يقع الرقم الذي تحته خط؟",
-        options:makeOptions("منزلة "+PLACES[pos],others.map(function(p){return "منزلة "+p;}))});
+        options:makeOptions("منزلة "+PLACES[pos],
+          ["منزلة "+PLACES[1-pos],"في الآحاد والعشرات معاً"])});
     }
   }
   return shuffle(qs);
 }
 function nearOptions(ans){
   var set=[ans],guard=0;
-  while(set.length<3&&guard++<60){
-    var delta=pick([1,-1,2,-2,10,-10,5,-5,100,-100]);
+  while(set.length<3&&guard++<80){
+    var delta=pick([1,-1,2,-2,10,-10,5,-5]);
     var v=ans+delta;
-    if(v>=0&&set.indexOf(v)<0)set.push(v);
+    if(v>=0&&v<=99&&set.indexOf(v)<0)set.push(v);
   }
   return makeOptions(String(ans),set.slice(1).map(String));
 }
+/* Foundation addition/subtraction up to 99, with NO regrouping/borrowing:
+   ones are always added/subtracted within the ones column. */
+function mathAddPair(twoDigitSecond){
+  var aTens=randInt(1,8),aOnes=randInt(0,8);
+  var bOnes=randInt(1,9-aOnes);
+  var bTens=twoDigitSecond?randInt(1,9-aTens):0;
+  return {a:aTens*10+aOnes,b:bTens*10+bOnes};
+}
+function mathSubPair(twoDigitSecond){
+  var aTens=randInt(twoDigitSecond?2:1,9),aOnes=randInt(1,9);
+  var bOnes=randInt(1,aOnes);
+  var bTens=twoDigitSecond?randInt(1,aTens-1):0;
+  return {a:aTens*10+aOnes,b:bTens*10+bOnes};
+}
 function buildMath2(){
   var qs=[],used={};
-  while(qs.length<10){
-    var kind=pick(["add","add","sub","sub","missingAdd","missingSub"]);
-    var a,b,ans,prompt;
-    if(kind==="add"){a=randInt(15,899);b=randInt(12,699);ans=a+b;prompt=a+" + "+b+" = ؟";}
-    else if(kind==="sub"){a=randInt(60,999);b=randInt(11,a-5);ans=a-b;prompt=a+" − "+b+" = ؟";}
-    else if(kind==="missingAdd"){a=randInt(15,480);ans=randInt(12,420);prompt=a+" + □ = "+(a+ans);}
-    else{a=randInt(80,900);ans=randInt(15,a-20);prompt=a+" − □ = "+(a-ans);}
+  var kinds=["add21","add22","sub21","sub22","add21","add22","sub21","sub22","missingAdd","missingSub"];
+  var ki=0,guard=0;
+  while(qs.length<10&&guard++<400){
+    var kind=kinds[ki++%kinds.length];
+    var pair,ans,prompt;
+    if(kind==="add21"||kind==="add22"){
+      pair=mathAddPair(kind==="add22");ans=pair.a+pair.b;
+      prompt=pair.a+" + "+pair.b+" = ؟";
+    }else if(kind==="sub21"||kind==="sub22"){
+      pair=mathSubPair(kind==="sub22");ans=pair.a-pair.b;
+      prompt=pair.a+" − "+pair.b+" = ؟";
+    }else if(kind==="missingAdd"){
+      pair=mathAddPair(Math.random()<.5);ans=pair.b;
+      prompt=pair.a+" + □ = "+(pair.a+pair.b);
+    }else{
+      pair=mathSubPair(Math.random()<.5);ans=pair.b;
+      prompt=pair.a+" − □ = "+(pair.a-pair.b);
+    }
+    if(ans<0||ans>99||pair.a>99||pair.b>99)continue;
     if(used[prompt])continue;used[prompt]=1;
     var lead=(kind.indexOf("missing")===0)?"ما العدد المفقود؟<br>":"احسب:<br>";
-    qs.push({tag:"الجمع والطرح",
+    qs.push({tag:"الجمع والطرح حتى ٩٩",
       promptHtml:lead+"<span class=\"num-ltr big-word\">"+prompt+"</span>",
       options:nearOptions(ans)});
   }
-  return qs;
+  return shuffle(qs);
 }
 function dotsHtml(color,n){
   var h="<span class=\"dots\">";
@@ -1379,7 +1620,7 @@ function startStage(subject,stage){
     minutes:settings.minutes,scope:settings.scope,
     remaining:settings.minutes*60,total:settings.minutes*60,
     deadline:null,paused:false,locked:false,finished:false,
-    startAt:Date.now(),pausedTotal:0,pauseStart:null,stageTimeouts:0,
+    startAt:Date.now(),pausedTotal:0,pauseStart:null,stageTimeouts:0,elapsedMs:0,
     lastAlarmAt:0,alarmSuppressUntil:0
   };
   screenStack=["home","subject","game"];
@@ -1404,7 +1645,24 @@ function renderStones(){
   }
 }
 function setFeedback(text,kind){
-  var f=$("feedback");f.textContent=text||"";f.className="feedback"+(kind?" "+kind:"");
+  var f=$("feedback");f.textContent=text||"";
+  f.className="feedback"+(kind?" "+kind:"");
+  if(text){void f.getBoundingClientRect();f.classList.add("pop");}
+}
+function burstStars(){
+  var box=$("burst");if(!box)return;
+  box.innerHTML="";
+  var glyphs=["★","♥","★","✿","★","♥","★","✿"];
+  var colors=["#f2a81d","#e2574c","#1d9d66","#2f7fe0"];
+  glyphs.forEach(function(g,i){
+    var sp=document.createElement("span");
+    sp.textContent=g;
+    sp.style.left=(14+i*10+Math.random()*5)+"%";
+    sp.style.color=colors[i%colors.length];
+    sp.style.animationDelay=(i*.07)+"s";
+    box.appendChild(sp);
+  });
+  setTimeout(function(){box.innerHTML="";},1700);
 }
 function renderQuestion(){
   var q=game.questions[game.idx];
@@ -1435,12 +1693,15 @@ function renderQuestion(){
   if(game.scope==="question"){game.remaining=game.minutes*60;game.total=game.minutes*60;resetDeadline();}
   updateTimerUI();
 }
-function praise(){return pick(["أحسنت! إجابة صحيحة","رائع! عبرت خطوة","ممتاز! أكمل يا بطل","صحيح! خطوة أقرب للنهاية"]);}
+var PRAISES=["أحسنت!","رائع!","ممتاز!","أبدعت!","أحسنت يا بطل!"];
+function praise(){return pick(PRAISES);}
 function onCorrect(){
   if(game.attemptsOnQ===0)game.firstTryCorrect++;
   game.locked=true;game.alarmSuppressUntil=Date.now()+4000;
-  sndCorrect();vibrate(60);
-  setFeedback(praise(),"good");
+  sndCorrect();vibrate(60);burstStars();
+  var praiseText=praise();
+  setFeedback(praiseText+" إجابة صحيحة، عبرت خطوة","good");
+  if(typeof speakPraise==="function")speakPraise(praiseText);
   var st=$("student");st.classList.remove("hop");void st.getBoundingClientRect();st.classList.add("hop");
   game.idx++;
   renderStones();
@@ -1462,7 +1723,7 @@ function onWrong(isTimeout){
   sndWarning();
   $("scene").classList.add("warn");
   var st=$("student");st.classList.remove("shake");void st.getBoundingClientRect();st.classList.add("shake");
-  setFeedback(isTimeout?"انتهى الوقت! انتبه! بقيت محاولة واحدة":"إجابة غير صحيحة. انتبه! بقيت محاولة واحدة","bad");
+  setFeedback(isTimeout?"انتهى الوقت! حاول مرة أخرى، بقيت محاولة واحدة":"حاول مرة أخرى! انتبه، بقيت محاولة واحدة","bad");
   if(isTimeout){
     /* second chance gets a fresh clock */
     game.remaining=game.minutes*60;game.total=game.minutes*60;resetDeadline();updateTimerUI();
@@ -1498,6 +1759,7 @@ function checkWriting(){
 }
 function elapsedSeconds(){
   if(!game)return 0;
+  if(game.elapsedMs>0)return Math.round(game.elapsedMs/1000);
   var paused=game.pausedTotal+(game.pauseStart?Date.now()-game.pauseStart:0);
   return Math.max(0,Math.round((Date.now()-game.startAt-paused)/1000));
 }
@@ -1522,7 +1784,7 @@ function fallAndRestart(isTimeout){
   scene.classList.remove("warn");
   scene.classList.add("fallen");
   $("fallBanner").classList.add("show");
-  setFeedback(isTimeout?"انتهى الوقت مرة ثانية! سقط الطالب في الحفرة":"سقط الطالب في الحفرة! نعيد المرحلة من البداية","fallmsg");
+  setFeedback("سقط في الحفرة! لا بأس، حاول مرة أخرى من البداية","fallmsg");
   $("student").classList.remove("hop","shake");
   $("student").classList.add("fall");
   Array.prototype.forEach.call($("options").children,function(b){b.disabled=true;});
@@ -1550,8 +1812,9 @@ function finishStage(){
   var starsHtml="";
   for(var i=1;i<=3;i++)starsHtml+="<span class=\""+(i<=stars?"":"off")+"\">★</span>";
   var panel=$("resultPanel");
+  var winPraise=pick(["أحسنت!","رائع!","ممتاز!","أبدعت!"]);
   panel.innerHTML="<div class=\"big-stars\">"+starsHtml+"</div>"+
-    "<h1>أحسنت! عبرت الحفرة وأكملت المرحلة</h1>"+
+    "<h1>"+winPraise+" عبرت الحفرة وأكملت المرحلة</h1>"+
     "<div class=\"result-stats\">"+
     "<div class=\"stat\"><div class=\"v\">"+game.firstTryCorrect+" / 10</div><div class=\"l\">صحيح من أول محاولة</div></div>"+
     "<div class=\"stat\"><div class=\"v\">"+game.errors+"</div><div class=\"l\">عدد الأخطاء</div></div>"+
@@ -1561,6 +1824,19 @@ function finishStage(){
     "<button class=\"btn amber\" id=\"resReplay\">إعادة اللعب</button>"+
     "<button class=\"btn\" id=\"resStages\">العودة للمراحل</button></div>";
   panel.style.display="";
+  /* celebration confetti */
+  var confColors=["#f2a81d","#e2574c","#1d9d66","#2f7fe0","#6d4c9f"];
+  for(var ci=0;ci<42;ci++){
+    var piece=document.createElement("span");
+    piece.className="confetti";
+    piece.style.left=(Math.random()*98)+"%";
+    piece.style.background=confColors[ci%confColors.length];
+    piece.style.animationDelay=(Math.random()*1.1)+"s";
+    if(ci%3===0)piece.style.borderRadius="50%";
+    panel.appendChild(piece);
+  }
+  burstStars();
+  if(typeof speakPraise==="function")speakPraise(winPraise+" أكملت المرحلة");
   var subject=game.subject,stage=game.stage;
   if(hasNext)$("resNext").addEventListener("click",function(){startStage(subject,stage+1);});
   $("resReplay").addEventListener("click",function(){startStage(subject,stage);});
@@ -1580,7 +1856,9 @@ function startTimer(){
     var now=Date.now();
     var elapsed=(now-(game.lastTick||now))/1000;
     game.lastTick=now;
-    game.remaining-=Math.max(elapsed,0.2);
+    var step=Math.max(elapsed,0.2);
+    game.remaining-=step;
+    game.elapsedMs=(game.elapsedMs||0)+step*1000;
     if(game.remaining<=0){
       game.remaining=0;updateTimerUI();
       if(!game.locked)onWrong(true);
@@ -1652,7 +1930,7 @@ function segSelect(id,attr,val){
 }
 segWire("timeSeg","data-min",function(v){settings.minutes=parseInt(v,10);saveState();});
 segWire("scopeSeg","data-scope",function(v){settings.scope=v;saveState();});
-segWire("soundSeg","data-sound",function(v){settings.sound=(v==="on");saveState();if(settings.sound)sndCorrect();});
+segWire("soundSeg","data-sound",function(v){settings.sound=(v==="on");saveState();updateSoundStatus();if(settings.sound)sndCorrect();});
 segWire("vibSeg","data-vib",function(v){settings.vibration=(v==="on");saveState();if(settings.vibration)vibrate(60);});
 segSelect("timeSeg","data-min",settings.minutes);
 segSelect("scopeSeg","data-scope",settings.scope);
@@ -1766,31 +2044,69 @@ function arabicVoice(){
 function stopSpeech(){
   if("speechSynthesis" in window){try{window.speechSynthesis.cancel();}catch(e){}}
 }
-function speakSequence(parts,msgEl,rate){
+var speechRetryTimer=null;
+function speakSequence(parts,msgEl,rate,isRetry){
   function note(text){if(msgEl){msgEl.textContent=text;msgEl.className="msg err";}}
-  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
-    note("النطق غير متوفر في هذا الجهاز الآن. اقرأ بصوت عالٍ مع المعلم، وتابع الشكل بعينيك.");
+  function fallback(text){
+    /* never total silence: educational tones + a short explanation */
+    sndTeachTones();
+    note(text);
     return false;
+  }
+  if(!settings.sound){
+    return fallback("الصوت مكتوم من الإعدادات. اضغط «جرّب الصوت» في الصفحة الأولى لتشغيله.");
+  }
+  ensureAudio();
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+    return fallback("نطق العربية غير متوفر في هذا الجهاز، فشغّلت نغمات تعليمية بدلاً منه. اقرأ بصوت عالٍ مع المعلم.");
   }
   var voices=[];
   try{voices=window.speechSynthesis.getVoices()||[];}catch(e){}
   var voice=arabicVoice();
-  if(voices.length&&!voice){
-    note("جهازك لا يحتوي صوتاً عربياً الآن، فلا أستطيع النطق. اقرأ بصوت عالٍ مع المعلم، أو فعّل صوتاً عربياً من إعدادات الجهاز.");
-    return false;
+  if(!voices.length&&!isRetry){
+    /* voices often load late on phones: wait for voiceschanged, then retry once */
+    var done=false;
+    var retry=function(){
+      if(done)return;done=true;
+      if(speechRetryTimer){clearTimeout(speechRetryTimer);speechRetryTimer=null;}
+      speakSequence(parts,msgEl,rate,true);
+    };
+    try{window.speechSynthesis.onvoiceschanged=retry;}catch(e){}
+    speechRetryTimer=setTimeout(retry,700);
+    return true;
+  }
+  if(!voice){
+    return fallback("نطق العربية غير متوفر في هذا الجهاز، فشغّلت نغمات تعليمية بدلاً منه. اقرأ بصوت عالٍ مع المعلم، أو فعّل صوتاً عربياً من إعدادات الجهاز.");
   }
   if(msgEl)msgEl.className="msg";
   stopSpeech();
   parts.forEach(function(text){
     var u=new SpeechSynthesisUtterance(text);
-    u.lang="ar-SA";u.rate=rate||.65;u.pitch=1;
-    if(voice)u.voice=voice;
+    u.lang=voice.lang||"ar-SA";u.rate=rate||.65;u.pitch=1;u.volume=1;
+    u.voice=voice;
     window.speechSynthesis.speak(u);
   });
   return true;
 }
+/* Speak a praise phrase only when an Arabic voice really exists */
+function speakPraise(text){
+  if(!settings.sound)return false;
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return false;
+  var voice=arabicVoice();
+  if(!voice)return false;
+  try{
+    stopSpeech();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang=voice.lang||"ar-SA";u.rate=.85;u.pitch=1.1;u.volume=1;u.voice=voice;
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){return false;}
+}
 if("speechSynthesis" in window){
-  try{window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=function(){};}catch(e){}
+  try{
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged=function(){try{window.speechSynthesis.getVoices();}catch(e){}};
+  }catch(e){}
 }
 function letterSounds(letter){
   if(letter==="ا")return ["أَ","إِ","أُ","آ","أُو","إِي"];
@@ -1973,7 +2289,7 @@ function renderLink(){
     else conn="يُكتب منفصلاً ولا يربط ما بعده";
     if(linkStep>=linkLetters.length-1){
       $("builtHint").textContent="اكتملت الكلمة كما تُكتب في الحقيقة.";
-      $("stepInfo").innerHTML="أحسنت! ربطنا الحروف فصارت الكلمة: <span class=\"sf\">"+esc(word)+"</span><br>"+
+      $("stepInfo").innerHTML=praise()+" ربطنا الحروف فصارت الكلمة: <span class=\"sf\">"+esc(word)+"</span><br>"+
         "الحرف الأخير «"+esc(ch)+"» "+letterPositionName(i2)+"، وشكله <span class=\"sf\">"+esc(letterShapeForm(i2))+"</span>، و"+conn+".";
     }else{
       $("builtHint").textContent="الكلمة تُبنى حرفاً حرفاً…";
@@ -2070,14 +2386,18 @@ function showLearnPanel(which){
   $("tabLetters").classList.toggle("sel",which==="letters");
   $("tabLink").classList.toggle("sel",which==="link");
   $("tabExercise").classList.toggle("sel",which==="exercise");
+  $("tabNewWord").classList.toggle("sel",which==="newword");
   $("panelLetters").classList.toggle("active",which==="letters");
   $("panelLink").classList.toggle("active",which==="link");
   $("panelExercise").classList.toggle("active",which==="exercise");
+  $("panelNewWord").classList.toggle("active",which==="newword");
   if(which!=="link")stopLinkAuto();
+  if(which!=="newword"&&typeof nwStopAuto==="function")nwStopAuto();
 }
 $("tabLetters").addEventListener("click",function(){showLearnPanel("letters");});
 $("tabLink").addEventListener("click",function(){showLearnPanel("link");});
 $("tabExercise").addEventListener("click",function(){showLearnPanel("exercise");});
+$("tabNewWord").addEventListener("click",function(){showLearnPanel("newword");});
 
 /* ---- Small exercise after linking ---- */
 var EX_WORDS=["كتاب","مدرسة","باب","شجرة","قلم","سمكة","وردة","تفاح",
@@ -2086,6 +2406,7 @@ var exWord="كتاب",exChips=[],exBuilt=[];
 function exFeedback(id,text,good){
   var el=$(id);el.textContent=text||"";
   el.className="ex-feedback"+(text?(good?" good":" bad"):"");
+  if(text){void el.getBoundingClientRect();el.classList.add("pop");}
 }
 function exerciseDistractors(word){
   var out=[],letters=word.split("");
@@ -2129,10 +2450,10 @@ function renderOrder(){
       if(exBuilt.length===exWord.length){
         var built=exBuilt.map(function(x){return exChips[x].ch;}).join("");
         if(built===exWord){
-          exFeedback("orderFeedback","أحسنت! رتّبت الحروف فصارت الكلمة: "+exWord,true);
+          exFeedback("orderFeedback",praise()+" رتّبت الحروف فصارت الكلمة: "+exWord,true);
           sndCorrect();speakWordSlow(exWord,$("exMsg"));
         }else{
-          exFeedback("orderFeedback","ليس بعد. امسح آخر حرف أو أعد الترتيب وحاول من جديد.",false);
+          exFeedback("orderFeedback","حاول مرة أخرى! امسح آخر حرف أو أعد الترتيب.",false);
           sndWrong();
         }
       }
@@ -2158,11 +2479,11 @@ function setExerciseWord(word){
       if(o.correct){
         b.classList.add("correct");
         Array.prototype.forEach.call(box.children,function(x){x.disabled=true;});
-        exFeedback("exChoiceFeedback","أحسنت! هذه هي الكلمة المتصلة الصحيحة: "+exWord,true);
+        exFeedback("exChoiceFeedback",praise()+" هذه هي الكلمة المتصلة الصحيحة: "+exWord,true);
         sndCorrect();speakWordSlow(exWord,$("exMsg"));
       }else{
         b.classList.add("wrong");b.disabled=true;
-        exFeedback("exChoiceFeedback","ليست هذه. انظر إلى الحروف المنفصلة وحاول مرة أخرى.",false);
+        exFeedback("exChoiceFeedback","حاول مرة أخرى! انظر إلى الحروف المنفصلة.",false);
         sndWrong();
       }
     });
@@ -2188,16 +2509,308 @@ function checkExWrite(){
   var val=normalizeAr($("exWriteInput").value);
   if(!val){exFeedback("exWriteFeedback","اكتب الكلمة أولاً ثم اضغط تحقق.",false);return;}
   if(val===normalizeAr(exWord)){
-    exFeedback("exWriteFeedback","أحسنت! كتبت الكلمة صحيحة: "+exWord,true);
+    exFeedback("exWriteFeedback",praise()+" كتبت الكلمة صحيحة: "+exWord,true);
     sndCorrect();speakWordSlow(exWord,$("exMsg"));
   }else{
-    exFeedback("exWriteFeedback","قريب! راجع ترتيب الحروف واكتبها مرة أخرى.",false);
+    exFeedback("exWriteFeedback","حاول مرة أخرى! راجع ترتيب الحروف واكتبها.",false);
     sndWrong();
   }
 }
 $("exWriteCheck").addEventListener("click",checkExWrite);
 $("exWriteInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkExWrite();});
 setExerciseWord("كتاب");
+
+
+/* ---- Add a new word: separate -> choose -> order -> write -> link ---- */
+var nwWord="",nwLetters=[],nwStep=0,nwChips=[],nwBuilt=[],nwLinkStep=-1,nwLinkTimer=null,nwToken=0;
+function nwStopAuto(){
+  if(nwLinkTimer){clearInterval(nwLinkTimer);nwLinkTimer=null;}
+  var b=$("nwLinkAuto");if(b)b.textContent="اربط الحروف";
+}
+function nwMsg(text,ok){
+  var m=$("nwMsg");m.textContent=text||"";
+  m.className="msg"+(text?(ok?" ok":" err"):"");
+}
+function renderSavedLearnWords(){
+  var box=$("nwSaved");box.innerHTML="";
+  if(!learnWords.length){
+    box.innerHTML="<span style=\"color:var(--muted);font-weight:600\">لا كلمات محفوظة بعد. أضف أول كلمة وستبقى هنا على هذا الجهاز.</span>";
+    return;
+  }
+  learnWords.forEach(function(w,i){
+    var wrap=document.createElement("span");wrap.className="saved-word";
+    var b=document.createElement("button");b.textContent=w;
+    b.setAttribute("aria-label","تعلّم كلمة "+w);
+    b.addEventListener("click",function(){startNewWord(w,false);});
+    var del=document.createElement("button");del.className="del";del.textContent="✕";
+    del.setAttribute("aria-label","حذف كلمة "+w);
+    del.addEventListener("click",function(){
+      learnWords.splice(i,1);saveState();renderSavedLearnWords();
+      nwMsg("حُذفت «"+w+"» من الكلمات المحفوظة.",true);
+    });
+    wrap.appendChild(b);wrap.appendChild(del);box.appendChild(wrap);
+  });
+}
+function nwSetStep(step){
+  nwStep=step;
+  Array.prototype.forEach.call($("nwSteps").children,function(pill){
+    var n=parseInt(pill.getAttribute("data-nwstep"),10);
+    pill.className="step-pill"+(n<step||step>4?" done":(n===step?" now":""));
+    if(step>4)pill.className="step-pill done";
+  });
+  [1,2,3,4].forEach(function(n){
+    $("nwCard"+n).style.display=(n===step)?"":"none";
+  });
+  if(step>=1&&step<=4){
+    var card=$("nwCard"+step);
+    setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"start"});},60);
+  }
+}
+function nwAdvance(next){
+  var token=nwToken;
+  setTimeout(function(){
+    if(token!==nwToken)return;
+    nwSetStep(next);
+    if(next===3)$("nwWriteInput").focus();
+  },1050);
+}
+function nwRenderSep(boxId,activeStep){
+  var sep=$(boxId);sep.innerHTML="";
+  nwLetters.forEach(function(ch,i){
+    if(i>0){
+      var plus=document.createElement("span");
+      plus.className="sep-plus";plus.textContent="+";sep.appendChild(plus);
+    }
+    var chip=document.createElement("span");
+    chip.className="sep-chip";
+    if(typeof activeStep==="number"){
+      chip.className+=(i<activeStep?" done":(i===activeStep?" now":""));
+    }
+    chip.textContent=ch;sep.appendChild(chip);
+  });
+}
+function nwRenderOrder(){
+  var slots=$("nwSlots");slots.innerHTML="";
+  nwLetters.forEach(function(_,i){
+    var d=document.createElement("span");
+    var filled=i<nwBuilt.length;
+    d.className="order-slot"+(filled?" filled":"");
+    d.textContent=filled?nwChips[nwBuilt[i]].ch:"";
+    slots.appendChild(d);
+  });
+  var box=$("nwChips");box.innerHTML="";
+  nwChips.forEach(function(chip,i){
+    var b=document.createElement("button");
+    b.className="order-chip";b.textContent=chip.ch;
+    b.disabled=nwBuilt.indexOf(i)>=0;
+    b.setAttribute("aria-label","حرف "+chip.ch);
+    b.addEventListener("click",function(){
+      if(nwBuilt.length>=nwLetters.length)return;
+      ensureAudio();
+      nwBuilt.push(i);nwRenderOrder();
+      beep(500+nwBuilt.length*60,.13,"sine",0,.3);
+      if(nwBuilt.length===nwLetters.length){
+        var built=nwBuilt.map(function(x){return nwChips[x].ch;}).join("");
+        if(built===nwWord){
+          exFeedback("nwOrderFeedback",praise()+" رتّبتها صحيحة: "+nwWord,true);
+          sndJoy();vibrate(60);
+          nwAdvance(3);
+        }else{
+          exFeedback("nwOrderFeedback","حاول مرة أخرى! امسح آخر حرف أو أعد الترتيب.",false);
+          sndWrong();
+        }
+      }
+    });
+    box.appendChild(b);
+  });
+}
+function nwConnectsNext(i){
+  return i<nwLetters.length-1&&NON_CONNECTORS.indexOf(nwLetters[i])<0;
+}
+function nwConnectsPrev(i){
+  return i>0&&NON_CONNECTORS.indexOf(nwLetters[i-1])<0&&nwLetters[i]!=="ء";
+}
+function nwRenderLink(){
+  nwRenderSep("nwLinkSep",nwLinkStep);
+  if(nwLinkStep<0){
+    $("nwBuiltWord").innerHTML="";
+    $("nwBuiltHint").textContent="الحروف منفصلة الآن. اضغط «اربط الحروف» أو «خطوة خطوة» لتراها ترتبط.";
+    $("nwStepInfo").innerHTML="حروف كلمة <b>«"+esc(nwWord)+"»</b> منفصلة: "+nwLetters.map(esc).join(" + ");
+  }else{
+    var html="";
+    for(var i=0;i<=nwLinkStep;i++){
+      if(i>0&&nwConnectsPrev(i))html+="‍";
+      html+=(i===nwLinkStep)?"<span class=\"hl\">"+esc(nwLetters[i])+"</span>":esc(nwLetters[i]);
+    }
+    if(nwConnectsNext(nwLinkStep))html+="‍ـ";
+    $("nwBuiltWord").innerHTML=html;
+    var ch=nwLetters[nwLinkStep];
+    var shape=(nwConnectsPrev(nwLinkStep)?"ـ":"")+ch+(nwConnectsNext(nwLinkStep)?"ـ":"");
+    if(nwLinkStep>=nwLetters.length-1){
+      $("nwBuiltHint").textContent="اكتملت الكلمة كما تُكتب في الحقيقة.";
+      $("nwStepInfo").innerHTML=praise()+" ربطنا الحروف فصارت الكلمة: <span class=\"sf\">"+esc(nwWord)+"</span>";
+      exFeedback("nwDoneFeedback",praise()+" أنهيت كل الخطوات: اخترت ورتّبت وكتبت وربطت كلمة «"+nwWord+"»",true);
+      $("nwAnother").style.display="";
+      Array.prototype.forEach.call($("nwSteps").children,function(pill){
+        pill.className="step-pill done";
+      });
+    }else{
+      $("nwBuiltHint").textContent="الكلمة تُبنى حرفاً حرفاً…";
+      $("nwStepInfo").innerHTML="الحرف "+(nwLinkStep+1)+" من "+nwLetters.length+": «"+esc(ch)+
+        "»، وشكله هنا <span class=\"sf\">"+esc(shape)+"</span>";
+    }
+  }
+  var breakers=[];
+  nwLetters.slice(0,-1).forEach(function(ch){
+    if(NON_CONNECTORS.indexOf(ch)>=0&&breakers.indexOf(ch)<0)breakers.push(ch);
+  });
+  var note=$("nwLinkNote");
+  if(breakers.length){
+    note.style.display="";
+    note.textContent="لاحظ: حرف "+breakers.map(function(c){return "«"+c+"»";}).join(" و")+
+      " لا يربط الحرف الذي بعده، لذلك تنقطع الكلمة عنده كما في الكتابة الحقيقية.";
+  }else note.style.display="none";
+}
+function nwLinkAdvance(){
+  if(nwLinkStep>=nwLetters.length-1)return false;
+  nwLinkStep++;nwRenderLink();
+  beep(520+nwLinkStep*60,.15,"sine",0,.32);
+  if(nwLinkStep>=nwLetters.length-1){sndJoy();vibrate([70,50,120]);}
+  return nwLinkStep<nwLetters.length-1;
+}
+function startNewWord(raw,saveIt){
+  ensureAudio();nwStopAuto();
+  var clean=String(raw||"").replace(/[ً-ٰٟـ\s]/g,"").split("").filter(function(c){
+    return /[ء-ي]/.test(c);
+  });
+  if(clean.length<2){
+    nwMsg("اكتب كلمة عربية من حرفين على الأقل، مثل: كتاب أو مدرسة.",false);
+    return false;
+  }
+  if(clean.length>12){
+    nwMsg("اختر كلمة أقصر (١٢ حرفاً على الأكثر) حتى تظهر الحروف بوضوح.",false);
+    return false;
+  }
+  nwToken++;
+  nwWord=clean.join("");nwLetters=clean;nwBuilt=[];nwLinkStep=-1;
+  $("nwInput").value=nwWord;
+  if(saveIt){
+    var exists=learnWords.some(function(w){return normalizeAr(w)===normalizeAr(nwWord);});
+    if(exists){
+      nwMsg("«"+nwWord+"» محفوظة من قبل، هيّا نتعلّمها من جديد.",true);
+    }else{
+      learnWords.unshift(nwWord);
+      if(learnWords.length>60)learnWords=learnWords.slice(0,60);
+      saveState();renderSavedLearnWords();
+      nwMsg("أُضيفت «"+nwWord+"» وحُفظت على هذا الجهاز. انظر: انفصلت حروفها!",true);
+    }
+  }else{
+    nwMsg("هيّا نتعلّم كلمة «"+nwWord+"». انظر: انفصلت حروفها!",true);
+  }
+  sndTeachTones();
+  nwRenderSep("nwSep");
+  $("nwSepInfo").innerHTML="حروف كلمة <b>«"+esc(nwWord)+"»</b> منفصلة: "+nwLetters.map(esc).join(" + ")+
+    "<br>الآن مرّ بالخطوات بالترتيب.";
+  $("nwSepText").textContent=nwLetters.join(" + ");
+  exFeedback("nwChoiceFeedback","",true);
+  exFeedback("nwOrderFeedback","",true);
+  exFeedback("nwWriteFeedback","",true);
+  exFeedback("nwDoneFeedback","",true);
+  $("nwWriteInput").value="";
+  $("nwAnother").style.display="none";
+  /* step 1: choose */
+  var opts=shuffle([{text:nwWord,correct:true}].concat(
+    exerciseDistractors(nwWord).map(function(w){return{text:w,correct:false};})));
+  var box=$("nwOptions");box.innerHTML="";
+  opts.forEach(function(o){
+    var b=document.createElement("button");
+    b.className="ex-opt";b.textContent=o.text;
+    b.addEventListener("click",function(){
+      ensureAudio();
+      if(o.correct){
+        b.classList.add("correct");
+        Array.prototype.forEach.call(box.children,function(x){x.disabled=true;});
+        exFeedback("nwChoiceFeedback",praise()+" اخترت الكلمة المتصلة الصحيحة: "+nwWord,true);
+        sndJoy();vibrate(60);
+        nwAdvance(2);
+      }else{
+        b.classList.add("wrong");b.disabled=true;
+        exFeedback("nwChoiceFeedback","حاول مرة أخرى! انظر إلى الحروف المنفصلة.",false);
+        sndWrong();
+      }
+    });
+    box.appendChild(b);
+  });
+  /* step 2: order */
+  var guard=0;
+  do{nwChips=shuffle(nwLetters.map(function(ch){return{ch:ch};}));guard++;}
+  while(nwChips.map(function(c){return c.ch;}).join("")===nwWord&&nwWord.length>2&&guard<20);
+  nwRenderOrder();
+  /* step 4 prepared, shown last */
+  nwRenderLink();
+  nwSetStep(1);
+  return true;
+}
+$("nwAdd").addEventListener("click",function(){startNewWord($("nwInput").value,true);});
+$("nwInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter")startNewWord(this.value,true);
+});
+$("nwUndo").addEventListener("click",function(){
+  nwBuilt.pop();exFeedback("nwOrderFeedback","",true);nwRenderOrder();
+});
+$("nwOrderReset").addEventListener("click",function(){
+  nwBuilt=[];exFeedback("nwOrderFeedback","",true);nwRenderOrder();
+});
+function nwCheckWrite(){
+  ensureAudio();
+  var val=normalizeAr($("nwWriteInput").value);
+  if(!val){exFeedback("nwWriteFeedback","اكتب الكلمة أولاً ثم اضغط تحقق.",false);return;}
+  if(val===normalizeAr(nwWord)){
+    exFeedback("nwWriteFeedback",praise()+" كتبتها بنفسك صحيحة: "+nwWord,true);
+    sndJoy();vibrate(60);
+    nwLinkStep=-1;nwRenderLink();
+    nwAdvance(4);
+  }else{
+    exFeedback("nwWriteFeedback","حاول مرة أخرى! راجع ترتيب الحروف واكتبها.",false);
+    sndWrong();
+  }
+}
+$("nwWriteCheck").addEventListener("click",nwCheckWrite);
+$("nwWriteInput").addEventListener("keydown",function(e){if(e.key==="Enter")nwCheckWrite();});
+$("nwLinkStep").addEventListener("click",function(){
+  ensureAudio();nwStopAuto();
+  if(nwLinkStep>=nwLetters.length-1){nwLinkStep=-1;nwRenderLink();return;}
+  nwLinkAdvance();
+});
+$("nwLinkAuto").addEventListener("click",function(){
+  ensureAudio();
+  if(nwLinkTimer){nwStopAuto();return;}
+  if(nwLinkStep>=nwLetters.length-1){nwLinkStep=-1;nwRenderLink();}
+  this.textContent="إيقاف الربط";
+  nwLinkTimer=setInterval(function(){
+    if(!nwLinkAdvance())nwStopAuto();
+  },1050);
+});
+$("nwLinkReplay").addEventListener("click",function(){
+  ensureAudio();nwStopAuto();nwLinkStep=-1;
+  exFeedback("nwDoneFeedback","",true);
+  $("nwAnother").style.display="none";
+  nwRenderLink();
+});
+$("nwSpeak").addEventListener("click",function(){
+  speakWordSlow(nwWord,$("nwMsg"));
+});
+$("nwAnother").addEventListener("click",function(){
+  nwStopAuto();nwToken++;
+  nwWord="";nwLetters=[];nwBuilt=[];nwLinkStep=-1;
+  $("nwInput").value="";
+  $("nwSep").innerHTML="";$("nwSepInfo").innerHTML="";
+  nwMsg("",true);
+  nwSetStep(0);
+  $("nwInput").focus();
+  window.scrollTo(0,0);
+});
+renderSavedLearnWords();
 
 /* ---- Learning path: listen -> shape -> link -> read -> write ---- */
 Array.prototype.forEach.call(document.querySelectorAll(".path-step"),function(b){
