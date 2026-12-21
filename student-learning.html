@@ -294,6 +294,26 @@ input,select{font-family:inherit;min-height:44px}
 .order-chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
 .order-chip{width:clamp(44px,12.5vw,62px);height:clamp(54px,15vw,70px);border:3px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:16px;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.65rem,7.5vw,2.2rem);font-weight:800;padding:0}
 .order-chip[disabled]{opacity:.3}
+/* «اكتب كذا ورتّب الحروف» */
+.cw-prompt{text-align:center;font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;font-size:clamp(2rem,9vw,3.3rem);font-weight:800;line-height:1.55;margin:4px 0 2px;overflow-wrap:anywhere}
+.cw-prompt .cw-target{color:var(--teal-dark);border-bottom:6px solid var(--amber);padding:0 6px}
+.cw-speak-row{display:flex;justify-content:center;margin:8px 0 2px}
+.cw-speak-row .btn{font-size:1.12rem;padding:12px 28px;border-radius:16px}
+.cw-label{text-align:center;font-weight:800;color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+.cw-slots,.cw-chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+.cw-slot{width:clamp(52px,14.5vw,70px);height:clamp(62px,17vw,80px);border:3px dashed var(--line);border-radius:17px;display:flex;align-items:center;justify-content:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.9rem,8.5vw,2.5rem);font-weight:800;background:var(--surface2);color:var(--teal-dark)}
+.cw-slot.filled{border-style:solid;border-color:var(--teal);background:var(--green-soft);animation:feedbackPop .35s ease}
+.cw-slot.next{border-color:var(--amber);background:var(--amber-soft)}
+.cw-chip{width:clamp(52px,14.5vw,70px);height:clamp(62px,17vw,80px);border:3px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:17px;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.9rem,8.5vw,2.5rem);font-weight:800;padding:0;transition:transform .12s,opacity .12s}
+.cw-chip:hover:not([disabled]){transform:translateY(-3px);border-color:var(--teal)}
+.cw-chip:active:not([disabled]){transform:scale(.95)}
+.cw-chip[disabled]{opacity:.28}
+.cw-chip.hint-glow{border-color:var(--green);background:var(--green-soft);color:var(--green);animation:cwHintPulse .55s ease-in-out infinite alternate}
+@keyframes cwHintPulse{from{transform:scale(1);box-shadow:0 0 0 0 rgba(29,157,102,.45)}to{transform:scale(1.13);box-shadow:0 0 0 9px rgba(29,157,102,0)}}
+.cw-chip.shake{animation:cwShake .45s ease;border-color:var(--red);background:var(--red-soft);color:var(--red)}
+@keyframes cwShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.cw-connected{text-align:center;margin-top:14px}
+.cw-connected .built-word{color:var(--teal-dark)}
 .ex-feedback{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(1.15rem,5.2vw,1.45rem);border-radius:14px;margin-top:12px;padding:8px 12px;font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.55}
 .ex-feedback.pop{animation:feedbackPop .5s ease}
 .steps-indicator{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0 2px}
@@ -413,7 +433,7 @@ input,select{font-family:inherit;min-height:44px}
       <button class="subject-card learn" id="goLearn">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><text x="50" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">بـ ـبـ ـب</text><path d="M28 68 Q50 58 72 68" stroke="#f2a81d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="68" r="5" fill="#f2a81d"/><circle cx="72" cy="68" r="5" fill="#f2a81d"/></svg>
         <div class="t">مكان التعليم</div>
-        <div class="d">أشكال الحروف وربط الكلمة، بلا مؤقت ولا حفرة</div>
+        <div class="d">أشكال الحروف، «اكتب كذا» ورتّب الحروف، وربط الكلمة</div>
       </button>
     </div>
   </section>
@@ -509,6 +529,7 @@ input,select{font-family:inherit;min-height:44px}
     <div class="learn-tabs" role="tablist">
       <button id="tabLetters" class="sel">أشكال الحرف</button>
       <button id="tabLink">ربط الكلمة</button>
+      <button id="tabCw">اكتب كذا ورتّب الحروف</button>
       <button id="tabExercise">تمرين صغير</button>
       <button id="tabNewWord">أضف كلمة جديدة</button>
     </div>
@@ -557,6 +578,55 @@ input,select{font-family:inherit;min-height:44px}
       </div>
     </div>
 
+    <div class="learn-panel" id="panelCw">
+      <div class="learn-card">
+        <p class="ex-title">اكتب كذا ورتّب الحروف</p>
+        <p class="ex-prompt">يكتب المعلم كلمة، فتظهر للطالب عبارة «اكتب: …» وحروفها مكتوبة في بطاقات مبعثرة، فيلمسها بالترتيب الصحيح حتى تتكوّن الكلمة.</p>
+        <div class="learn-input-row" style="margin-top:12px">
+          <div class="field">
+            <label for="cwInput">كلمة المعلم</label>
+            <input id="cwInput" type="text" placeholder="اكتب كلمة، مثل: كتاب" autocomplete="off">
+          </div>
+          <button class="btn primary" id="cwStart">اعرضها للطالب</button>
+        </div>
+        <p class="ex-prompt" style="margin-top:12px;font-weight:800">كلمات جاهزة:</p>
+        <div class="example-chips" id="cwExamples" aria-label="كلمات جاهزة لتمرين اكتب كذا"></div>
+        <p class="ex-prompt" style="margin-top:12px;font-weight:800">كلماتي المحفوظة:</p>
+        <div class="example-chips" id="cwSaved" aria-label="الكلمات المحفوظة لتمرين اكتب كذا"></div>
+        <div class="msg" id="cwMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="learn-card" id="cwStage">
+        <p class="cw-prompt">اكتب: <span class="cw-target" id="cwTarget"></span></p>
+        <div class="cw-speak-row">
+          <button class="btn amber" id="cwSpeak">اسمع الكلمة</button>
+        </div>
+        <p class="cw-label">رتّب الحروف هنا بالترتيب الصحيح:</p>
+        <div class="cw-slots" id="cwSlots" aria-label="خانات ترتيب الحروف"></div>
+        <p class="cw-label">المس الحروف المبعثرة:</p>
+        <div class="cw-chips" id="cwChips" aria-label="بطاقات الحروف المبعثرة"></div>
+        <div class="link-controls">
+          <button class="btn" id="cwUndo">حذف آخر حرف</button>
+          <button class="btn" id="cwShuffle">إعادة الترتيب / خلط الحروف</button>
+          <button class="btn amber" id="cwHint">تلميح</button>
+        </div>
+        <div class="ex-feedback" id="cwFeedback" aria-live="polite"></div>
+        <div class="cw-connected" id="cwConnected" style="display:none">
+          <p class="cw-label">وهكذا تُكتب الكلمة متصلة:</p>
+          <div class="built-box">
+            <div class="built-word" id="cwBuiltWord"></div>
+            <div class="built-hint" id="cwBuiltHint"></div>
+          </div>
+          <div class="learn-note" id="cwLinkNote" style="display:none"></div>
+          <div class="link-controls">
+            <button class="btn primary" id="cwGoLink">اربط الحروف خطوة خطوة</button>
+            <button class="btn amber" id="cwGoWrite">اكتبها بنفسك</button>
+            <button class="btn" id="cwAnother">كلمة أخرى</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="learn-panel" id="panelExercise">
       <div class="learn-card">
         <p class="ex-title">تمرين صغير بعد الربط</p>
@@ -583,7 +653,7 @@ input,select{font-family:inherit;min-height:44px}
         </div>
         <div class="ex-feedback" id="orderFeedback" aria-live="polite"></div>
       </div>
-      <div class="learn-card">
+      <div class="learn-card" id="exWriteCard">
         <p class="ex-title">٣ ـ اكتبها بنفسك</p>
         <p class="ex-prompt">اكتب الكلمة كاملة متصلة كما تعلمتها.</p>
         <div class="write-row">
@@ -715,6 +785,7 @@ input,select{font-family:inherit;min-height:44px}
         <li><b>أشكال الحرف:</b> اختر حرفاً من الشبكة أو اكتبه، فيعرض شكله منفصلاً وفي بداية الكلمة ووسطها وآخرها مع أمثلة ملوّنة، وينبّه للحروف التي لا تربط ما بعدها (ا د ذ ر ز و).</li>
         <li><b>ربط الكلمة:</b> اكتب كلمة أو اختر مثالاً جاهزاً، فتظهر حروفها منفصلة ثم ترتبط خطوة خطوة حتى تكتمل الكلمة كما تُكتب.</li>
         <li>مسار التعلم في الأعلى: <b>اسمع الصوت ← شاهد الشكل ← اربط الحروف ← اقرأ الكلمة ← اكتبها</b>. زر «اسمع» ينطق الحرف بأصواته القصيرة والمدودة (بَ بِ بُ با بو بي) وينطق الكلمة ومقاطعها ببطء بصوت الجهاز العربي إن توفر.</li>
+        <li><b>اكتب كذا ورتّب الحروف:</b> يكتب المعلم كلمة (أو يختار كلمة جاهزة أو محفوظة)، فيعرض البرنامج «اكتب: كتاب» مثلاً مع زر «اسمع الكلمة»، وحروف الكلمة في بطاقات كبيرة مبعثرة يلمسها الطالب بالترتيب الصحيح لتتكوّن في الخانات. فيه حذف آخر حرف، وإعادة الترتيب وخلط الحروف، وتلميح يكشف الحرف التالي، وعند الإكمال تظهر الكلمة متصلة ثم ينتقل إلى «اربط الحروف خطوة خطوة» و«إعادة المشهد» ثم «اكتبها بنفسك». الحروف المكررة لها بطاقات مستقلة، وكلمات المعلم تُحفظ على نفس الجهاز.</li>
         <li><b>تمرين صغير</b> اختياري بعد الربط: اختيار الكلمة المتصلة الصحيحة من ٣ أشكال، وترتيب حروف كلمة قصيرة باللمس، وكتابة الكلمة.</li>
         <li><b>أضف كلمة جديدة:</b> اكتب أي كلمة فتنفصل حروفها فوراً، ثم يمر الطالب بالترتيب: «اختر» الكلمة المتصلة، ثم «رتّبها» باللمس، ثم «اكتبها بنفسك»، ثم «اربط الحروف خطوة خطوة» مع «إعادة المشهد». الكلمات المضافة تُحفظ على نفس الجهاز ويمكن اختيارها أو حذفها.</li>
       </ul>
@@ -2385,10 +2456,12 @@ setLinkWord("كتاب");
 function showLearnPanel(which){
   $("tabLetters").classList.toggle("sel",which==="letters");
   $("tabLink").classList.toggle("sel",which==="link");
+  $("tabCw").classList.toggle("sel",which==="cw");
   $("tabExercise").classList.toggle("sel",which==="exercise");
   $("tabNewWord").classList.toggle("sel",which==="newword");
   $("panelLetters").classList.toggle("active",which==="letters");
   $("panelLink").classList.toggle("active",which==="link");
+  $("panelCw").classList.toggle("active",which==="cw");
   $("panelExercise").classList.toggle("active",which==="exercise");
   $("panelNewWord").classList.toggle("active",which==="newword");
   if(which!=="link")stopLinkAuto();
@@ -2396,6 +2469,7 @@ function showLearnPanel(which){
 }
 $("tabLetters").addEventListener("click",function(){showLearnPanel("letters");});
 $("tabLink").addEventListener("click",function(){showLearnPanel("link");});
+$("tabCw").addEventListener("click",function(){showLearnPanel("cw");});
 $("tabExercise").addEventListener("click",function(){showLearnPanel("exercise");});
 $("tabNewWord").addEventListener("click",function(){showLearnPanel("newword");});
 
@@ -2531,8 +2605,8 @@ function nwMsg(text,ok){
   var m=$("nwMsg");m.textContent=text||"";
   m.className="msg"+(text?(ok?" ok":" err"):"");
 }
-function renderSavedLearnWords(){
-  var box=$("nwSaved");box.innerHTML="";
+function renderSavedInto(boxId,onPick,onDelete){
+  var box=$(boxId);if(!box)return;box.innerHTML="";
   if(!learnWords.length){
     box.innerHTML="<span style=\"color:var(--muted);font-weight:600\">لا كلمات محفوظة بعد. أضف أول كلمة وستبقى هنا على هذا الجهاز.</span>";
     return;
@@ -2541,15 +2615,23 @@ function renderSavedLearnWords(){
     var wrap=document.createElement("span");wrap.className="saved-word";
     var b=document.createElement("button");b.textContent=w;
     b.setAttribute("aria-label","تعلّم كلمة "+w);
-    b.addEventListener("click",function(){startNewWord(w,false);});
+    b.addEventListener("click",function(){onPick(w);});
     var del=document.createElement("button");del.className="del";del.textContent="✕";
     del.setAttribute("aria-label","حذف كلمة "+w);
     del.addEventListener("click",function(){
       learnWords.splice(i,1);saveState();renderSavedLearnWords();
-      nwMsg("حُذفت «"+w+"» من الكلمات المحفوظة.",true);
+      onDelete(w);
     });
     wrap.appendChild(b);wrap.appendChild(del);box.appendChild(wrap);
   });
+}
+function renderSavedLearnWords(){
+  renderSavedInto("nwSaved",
+    function(w){startNewWord(w,false);},
+    function(w){nwMsg("حُذفت «"+w+"» من الكلمات المحفوظة.",true);});
+  renderSavedInto("cwSaved",
+    function(w){startCwWord(w,false);},
+    function(w){cwMsg("حُذفت «"+w+"» من الكلمات المحفوظة.",true);});
 }
 function nwSetStep(step){
   nwStep=step;
@@ -2811,6 +2893,199 @@ $("nwAnother").addEventListener("click",function(){
   window.scrollTo(0,0);
 });
 renderSavedLearnWords();
+
+/* ---- «اكتب كذا ورتّب الحروف»: teacher word, scattered letter cards ---- */
+var CW_EXAMPLES=["كتاب","باب","ماما","مدرسة","شمس","تفاح"];
+var cwWord="",cwLetters=[],cwChips=[],cwBuilt=[],cwDone=false,cwHintIdx=-1;
+function cwMsg(text,ok){
+  var m=$("cwMsg");if(!m)return;m.textContent=text||"";
+  m.className="msg"+(text?(ok?" ok":" err"):"");
+}
+function cwShuffleChips(){
+  var guard=0;
+  do{
+    cwChips=shuffle(cwLetters.map(function(ch){return{ch:ch};}));
+    guard++;
+  }while(cwChips.map(function(c){return c.ch;}).join("")===cwWord&&cwWord.length>2&&guard<30);
+}
+function cwRender(){
+  $("cwTarget").textContent=cwWord;
+  var slots=$("cwSlots");slots.innerHTML="";
+  cwLetters.forEach(function(_,i){
+    var d=document.createElement("span");
+    var filled=i<cwBuilt.length;
+    d.className="cw-slot"+(filled?" filled":(i===cwBuilt.length&&!cwDone?" next":""));
+    d.textContent=filled?cwChips[cwBuilt[i]].ch:"";
+    slots.appendChild(d);
+  });
+  var box=$("cwChips");box.innerHTML="";
+  cwChips.forEach(function(chip,i){
+    var b=document.createElement("button");
+    b.className="cw-chip"+(i===cwHintIdx?" hint-glow":"");
+    b.textContent=chip.ch;
+    b.disabled=cwDone||cwBuilt.indexOf(i)>=0;
+    b.setAttribute("aria-label","حرف "+chip.ch);
+    b.addEventListener("click",function(){cwPick(i,b);});
+    box.appendChild(b);
+  });
+  $("cwUndo").disabled=!cwBuilt.length;
+  $("cwHint").disabled=cwDone||cwBuilt.length>=cwLetters.length;
+  Array.prototype.forEach.call($("cwExamples").children,function(b){
+    b.classList.toggle("sel",b.getAttribute("data-word")===cwWord);
+  });
+}
+function cwPick(i,btn){
+  if(cwDone||cwBuilt.indexOf(i)>=0)return;
+  ensureAudio();
+  var expected=cwLetters[cwBuilt.length];
+  if(cwChips[i].ch!==expected){
+    btn.classList.remove("shake");void btn.getBoundingClientRect();
+    btn.classList.add("shake");
+    exFeedback("cwFeedback","حاول مرة أخرى! انظر إلى كلمة «"+cwWord+"» وفكّر: ما الحرف التالي؟",false);
+    sndWrong();
+    return;
+  }
+  cwHintIdx=-1;
+  cwBuilt.push(i);
+  beep(500+cwBuilt.length*70,.14,"sine",0,.32);
+  if(cwBuilt.length===cwLetters.length){
+    cwDone=true;
+    cwRender();
+    var p=praise();
+    exFeedback("cwFeedback",p+" رتّبت الحروف كلها صحيحة، فصارت الكلمة: "+cwWord,true);
+    sndJoy();vibrate([70,50,120]);
+    if(typeof speakPraise==="function")speakPraise(p+" رتّبت كلمة "+cwWord);
+    $("cwBuiltWord").textContent=cwWord;
+    $("cwBuiltHint").textContent="الحروف رتّبتها منفصلة، وهذه صورتها متصلة كما تُكتب في الحقيقة.";
+    var breakers=[];
+    cwLetters.slice(0,-1).forEach(function(ch){
+      if(NON_CONNECTORS.indexOf(ch)>=0&&breakers.indexOf(ch)<0)breakers.push(ch);
+    });
+    var note=$("cwLinkNote");
+    if(breakers.length){
+      note.style.display="";
+      note.textContent="لاحظ: حرف "+breakers.map(function(c){return "«"+c+"»";}).join(" و")+
+        " لا يربط الحرف الذي بعده، لذلك تنقطع الكلمة عنده كما في الكتابة الحقيقية.";
+    }else note.style.display="none";
+    $("cwConnected").style.display="";
+    setTimeout(function(){
+      $("cwConnected").scrollIntoView({behavior:"smooth",block:"center"});
+    },350);
+  }else{
+    exFeedback("cwFeedback",praise()+" أكمل، بقي "+(cwLetters.length-cwBuilt.length)+" من الحروف.",true);
+    cwRender();
+  }
+}
+function startCwWord(raw,saveIt){
+  ensureAudio();
+  var clean=String(raw||"").replace(/[ً-ٰٟـ\s]/g,"").split("").filter(function(c){
+    return /[ء-ي]/.test(c);
+  });
+  if(clean.length<2){
+    cwMsg("اكتب كلمة عربية من حرفين على الأقل، مثل: كتاب أو مدرسة.",false);
+    return false;
+  }
+  if(clean.length>12){
+    cwMsg("اختر كلمة أقصر (١٢ حرفاً على الأكثر) حتى تظهر البطاقات بوضوح.",false);
+    return false;
+  }
+  cwWord=clean.join("");cwLetters=clean;cwBuilt=[];cwDone=false;cwHintIdx=-1;
+  $("cwInput").value=cwWord;
+  if(saveIt){
+    var exists=learnWords.some(function(w){return normalizeAr(w)===normalizeAr(cwWord);});
+    if(exists){
+      cwMsg("«"+cwWord+"» محفوظة من قبل. هيّا: اكتبها ورتّب حروفها!",true);
+    }else{
+      learnWords.unshift(cwWord);
+      if(learnWords.length>60)learnWords=learnWords.slice(0,60);
+      saveState();renderSavedLearnWords();
+      cwMsg("حُفظت «"+cwWord+"» على هذا الجهاز. هيّا: اكتبها ورتّب حروفها!",true);
+    }
+  }else{
+    cwMsg("هيّا: اكتب «"+cwWord+"» ورتّب حروفها المبعثرة!",true);
+  }
+  cwShuffleChips();
+  exFeedback("cwFeedback","",true);
+  $("cwConnected").style.display="none";
+  cwRender();
+  return true;
+}
+(function initCwExamples(){
+  var box=$("cwExamples");
+  CW_EXAMPLES.forEach(function(w){
+    var b=document.createElement("button");
+    b.textContent=w;b.setAttribute("data-word",w);
+    b.addEventListener("click",function(){
+      if(startCwWord(w,false)){
+        $("cwStage").scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    });
+    box.appendChild(b);
+  });
+})();
+$("cwStart").addEventListener("click",function(){
+  if(startCwWord($("cwInput").value,true)){
+    $("cwStage").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
+$("cwInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("cwStart").click();
+});
+$("cwSpeak").addEventListener("click",function(){
+  ensureAudio();
+  speakWordSlow(cwWord,$("cwMsg"));
+});
+$("cwUndo").addEventListener("click",function(){
+  if(!cwBuilt.length)return;
+  cwBuilt.pop();cwDone=false;cwHintIdx=-1;
+  $("cwConnected").style.display="none";
+  exFeedback("cwFeedback","",true);
+  cwRender();
+});
+$("cwShuffle").addEventListener("click",function(){
+  ensureAudio();
+  cwBuilt=[];cwDone=false;cwHintIdx=-1;
+  $("cwConnected").style.display="none";
+  cwShuffleChips();
+  exFeedback("cwFeedback","خلطنا الحروف من جديد. هيّا رتّبها!",true);
+  sndTeachTones();
+  cwRender();
+});
+$("cwHint").addEventListener("click",function(){
+  if(cwDone||cwBuilt.length>=cwLetters.length)return;
+  ensureAudio();
+  var next=cwLetters[cwBuilt.length];
+  cwHintIdx=-1;
+  for(var i=0;i<cwChips.length;i++){
+    if(cwBuilt.indexOf(i)<0&&cwChips[i].ch===next){cwHintIdx=i;break;}
+  }
+  exFeedback("cwFeedback","تلميح: الحرف التالي هو «"+next+"»، انظر إلى البطاقة المضيئة والمسها.",true);
+  beep(880,.16,"sine",0,.3);
+  cwRender();
+});
+$("cwGoLink").addEventListener("click",function(){
+  ensureAudio();
+  if(setLinkWord(cwWord)){
+    showLearnPanel("link");
+    $("linkAuto").click();
+  }
+});
+$("cwGoWrite").addEventListener("click",function(){
+  ensureAudio();
+  setExerciseWord(cwWord);
+  showLearnPanel("exercise");
+  setTimeout(function(){
+    $("exWriteCard").scrollIntoView({behavior:"smooth",block:"start"});
+    $("exWriteInput").focus();
+  },80);
+});
+$("cwAnother").addEventListener("click",function(){
+  $("cwInput").value="";
+  $("cwInput").focus();
+  window.scrollTo(0,0);
+});
+startCwWord("كتاب",false);
+cwMsg("",true);
 
 /* ---- Learning path: listen -> shape -> link -> read -> write ---- */
 Array.prototype.forEach.call(document.querySelectorAll(".path-step"),function(b){
