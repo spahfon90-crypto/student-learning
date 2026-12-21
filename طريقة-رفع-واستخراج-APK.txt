@@ -1,0 +1,30 @@
+طريقة الرفع إلى GitHub واستخراج APK
+====================================
+
+1) أنشئ مستودعاً جديداً في GitHub باسم: student-learning
+2) فك ضغط ملف ZIP على جوالك، ولا ترفع ملف ZIP نفسه.
+3) في المستودع اضغط Add file ثم Upload files.
+4) ارفع محتويات المجلد كما هي، ثم اضغط Commit changes.
+
+يجب أن تظهر هذه المسارات بالضبط في جذر المستودع:
+student-learning.html
+طريقة-الاستخدام.txt
+طريقة-رفع-واستخراج-APK.txt
+resources/icon.png
+resources/splash.png
+.github/workflows/build-apk.yml
+
+تنبيه مهم:
+- لا تضع الملفات داخل مجلد إضافي.
+- إذا ظهرت icon.png وsplash.png في الجذر ولم تظهر داخل resources، أنشئ ملفاً باسم resources/.gitkeep من Add file ثم Create new file، ثم ادخل مجلد resources وارفع الصورتين داخله.
+- إذا لم يظهر مجلد .github من الجوال، أنشئ ملفاً باسم .github/workflows/build-apk.yml والصق فيه محتوى ملف build-apk.yml الموجود في الحزمة.
+
+استخراج APK:
+1) افتح تبويب Actions.
+2) اختر Build Student Learning APK.
+3) اضغط Run workflow ثم Run workflow.
+4) انتظر علامة الصح الخضراء.
+5) نزّل student-learning-apk، وفك ضغطه، وثبّت app-debug.apk على الجوال.
+6) إذا كان عندك تطبيق قديم بنفس الاسم ولم تتغير الأيقونة، احذف القديم أولاً ثم ثبّت الجديد.
+
+هذا APK تجريبي للتثبيت المباشر والتعليم، وليس نسخة موقعة للنشر في متجر Google Play.
