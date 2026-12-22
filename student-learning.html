@@ -92,7 +92,7 @@ input,select{font-family:inherit;min-height:44px}
 
 /* Stage cards */
 .subject-head{display:flex;align-items:center;gap:12px;margin:4px 0 4px}
-.subject-head h1{margin:0;font-size:clamp(1.6rem,5vw,2.2rem)}
+.subject-head h1{margin:0;font-size:clamp(1.25rem,4.5vw,1.6rem)}
 .hint{color:var(--muted);margin:0 0 14px}
 .stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .stage-card{
@@ -106,7 +106,8 @@ input,select{font-family:inherit;min-height:44px}
   background:var(--amber-soft);color:#8a5a00;font-weight:800;font-size:1.15rem;margin-bottom:8px;
 }
 @media (prefers-color-scheme:dark){.stage-card .num{color:var(--amber)}}
-.stage-card .st-title{display:block;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;margin:0 0 4px;font-size:1.3rem;line-height:1.35}
+.stage-card .st-title{display:block;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:700;margin:0 0 4px;font-size:1.18rem;line-height:1.35}
+.stage-card .goal{margin:0 0 6px;color:var(--teal-dark);font-weight:800;font-size:1rem;line-height:1.6;background:var(--green-soft);border-radius:12px;padding:6px 12px}
 .stage-card p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.55}
 .stage-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
 .stars{font-size:1.25rem;letter-spacing:2px;color:var(--amber)}
@@ -116,7 +117,31 @@ input,select{font-family:inherit;min-height:44px}
 
 /* Game */
 .game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.game-head h1{margin:0;font-size:clamp(1.25rem,4.5vw,1.7rem)}
+.game-head h1{margin:0;font-size:clamp(1.1rem,4vw,1.35rem)}
+#screen-game.active{display:flex;flex-direction:column}
+#screen-game .game-head{order:1}#screen-game .lesson-goal{order:2}#screen-game .prob-intro{order:3}
+#screen-game .timer-box{order:4}#screen-game .stones{order:5}#screen-game .qcard{order:6}
+#screen-game .feedback{order:7}#screen-game .scene{order:8}#screen-game .result{order:9}
+.lesson-goal{margin:6px 0 2px;background:var(--amber-soft);color:#8a5a00;font-weight:800;
+  font-size:clamp(1.02rem,4.2vw,1.2rem);line-height:1.6;border-radius:14px;padding:7px 14px}
+@media (prefers-color-scheme:dark){.lesson-goal{color:var(--amber)}}
+.goal-line{margin:2px 0 10px;color:var(--teal-dark);font-weight:800;font-size:1.05rem;line-height:1.65;
+  background:var(--green-soft);border-radius:12px;padding:7px 14px}
+.prob-intro{background:var(--surface);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:14px;margin-top:10px}
+.prob-intro h2{margin:0 0 4px;font-size:clamp(1.15rem,4.5vw,1.4rem);text-align:center}
+.prob-intro .prob-sub{text-align:center;color:var(--muted);margin:0 0 12px;font-weight:700;line-height:1.6}
+.bags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.bags{gap:7px}}
+.bag{border:3px solid var(--line);border-radius:18px;padding:10px 8px;text-align:center;background:var(--surface2)}
+.bag .bag-visual{border:3px solid var(--muted);border-top-width:9px;border-radius:10px 10px 26px 26px;
+  padding:12px 4px 14px;margin:0 auto 8px;max-width:150px;background:var(--surface)}
+.bag .dot{width:19px;height:19px;margin:2px}
+@media (max-width:560px){.bag .dot{width:15px;height:15px}}
+.bag .bag-word{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.4}
+.bag.certain .bag-word{color:var(--green)}.bag.possible .bag-word{color:#b96a00}.bag.impossible .bag-word{color:var(--red)}
+@media (prefers-color-scheme:dark){.bag.possible .bag-word{color:var(--amber)}}
+.bag p{margin:2px 0 0;font-size:clamp(.88rem,3.6vw,1rem);line-height:1.65;font-weight:700}
+.prob-start{display:block;margin:14px auto 2px;font-size:1.2rem;padding:12px 34px;border-radius:16px}
 .qcount{font-weight:700;color:var(--muted)}
 .timer-box{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
 .timer-num{font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;min-width:64px;text-align:center;
@@ -125,9 +150,9 @@ input,select{font-family:inherit;min-height:44px}
 .timer-track{flex:1;height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .timer-fill{height:100%;background:linear-gradient(90deg,var(--teal),#35c48d);border-radius:999px;transition:width .25s linear}
 .timer-fill.low{background:linear-gradient(90deg,var(--red),#f08080)}
-.stones{display:flex;gap:4px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+.stones{display:flex;gap:4px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
 .stone{
-  width:30px;height:28px;border-radius:50% 50% 46% 46%;background:var(--surface2);
+  width:27px;height:25px;border-radius:50% 50% 46% 46%;background:var(--surface2);
   border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
   font-weight:800;font-size:.9rem;color:var(--muted);
 }
@@ -140,8 +165,8 @@ input,select{font-family:inherit;min-height:44px}
   background:linear-gradient(180deg,var(--sky1),var(--sky2) 62%,transparent 62%);
   margin-top:8px;
 }
-.scene svg{display:block;width:100%;height:200px}
-@media (max-width:560px){.scene svg{height:132px}}
+.scene svg{display:block;width:100%;height:150px}
+@media (max-width:560px){.scene svg{height:104px}}
 .pit-fill{fill:var(--pit);transition:fill .15s}
 .plank{fill:#a9763f;transition:fill .15s,opacity .3s}
 .scene.fallen .plank{opacity:0}
@@ -170,8 +195,8 @@ input,select{font-family:inherit;min-height:44px}
 }
 #student.shake{animation:shake .45s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.feedback{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-weight:800;font-size:clamp(1.25rem,5.5vw,1.7rem);border-radius:16px;margin-top:10px;padding:8px 14px;
+.feedback{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:800;font-size:clamp(1.12rem,4.8vw,1.45rem);border-radius:16px;margin-top:8px;padding:8px 14px;
   font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.5}
 .feedback.pop{animation:feedbackPop .5s ease}
 @keyframes feedbackPop{0%{transform:scale(.82)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
@@ -187,12 +212,14 @@ input,select{font-family:inherit;min-height:44px}
 @media (prefers-color-scheme:dark){.feedback.bad{color:var(--amber)}}
 .feedback.fallmsg{background:var(--red-soft);color:var(--red)}
 .qcard{background:var(--surface);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
-  padding:15px;margin-top:8px}
+  padding:13px;margin-top:8px}
 .qtag{display:inline-block;background:var(--amber-soft);color:#8a5a00;font-weight:700;border-radius:999px;
   padding:2px 14px;font-size:.9rem;margin-bottom:8px}
 @media (prefers-color-scheme:dark){.qtag{color:var(--amber)}}
 .prompt{font-size:clamp(1.3rem,4.6vw,1.75rem);font-weight:700;line-height:1.7;margin:0}
 .prompt .big-word{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.35em;color:var(--teal-dark)}
+.prompt .read-word{display:block;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-size:clamp(2.6rem,11vw,4rem);font-weight:800;color:var(--teal-dark);line-height:1.5;margin:2px 0}
 .prompt .num-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:800}
 .prompt .underlined{border-bottom:5px solid var(--red);padding:0 2px;color:var(--red)}
 .dots{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px;flex-wrap:wrap}
@@ -200,7 +227,7 @@ input,select{font-family:inherit;min-height:44px}
 .dot.red{background:#e23b3b}.dot.blue{background:#2f7fe0}.dot.green{background:#2fae5f}
 .dot.yellow{background:#f5c518}.dot.white{background:#fff}
 .color-rows{display:block;margin-top:8px;font-size:1.05rem;line-height:2}
-.options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media (max-width:640px){.options{grid-template-columns:1fr}}
 .opt{
   background:var(--surface2);border:3px solid var(--line);border-radius:18px;color:var(--ink);
@@ -217,12 +244,42 @@ input,select{font-family:inherit;min-height:44px}
 .write-row input{flex:1;min-width:180px;border:3px solid var(--line);border-radius:16px;background:var(--surface2);
   color:var(--ink);padding:12px 16px;font-size:1.5rem;text-align:center;font-weight:700}
 .write-row .btn{font-size:1.15rem;padding:12px 26px;border-radius:16px}
+/* New grade-2 lessons: reading, words, sentence building, dictation, life maths */
+.read-text{display:block;background:var(--surface2);border:2px solid var(--line);border-radius:16px;
+  padding:10px 14px;margin:8px 0;font-size:clamp(1.25rem,4.8vw,1.55rem);line-height:1.9;font-weight:700}
+.speak-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.speak-row .btn{font-size:1.1rem;padding:10px 22px;border-radius:999px}
+.word-pic{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;
+  background:var(--amber-soft);color:#b96a00;font-size:1.9rem;vertical-align:middle;margin:0 6px;line-height:1}
+@media (prefers-color-scheme:dark){.word-pic{color:var(--amber)}}
+.chosen-line{min-height:58px;border:3px dashed var(--line);border-radius:16px;background:var(--surface2);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;margin-top:12px;
+  font-size:clamp(1.3rem,5vw,1.7rem);font-weight:800;color:var(--teal-dark)}
+.chosen-line:empty::before{content:"اضغط الكلمات بالترتيب…";color:var(--muted);font-size:1.05rem;font-weight:700}
+.word-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip-btn{border:3px solid var(--teal);background:var(--surface);color:var(--ink);border-radius:16px;
+  font-size:clamp(1.3rem,5.5vw,1.7rem);font-weight:800;padding:10px 18px;min-height:58px;
+  font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.4}
+.chip-btn:active{transform:scale(.97)}
+.chip-btn[disabled]{opacity:.3;border-color:var(--line)}
+.dict-word{display:block;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;
+  font-size:clamp(2.2rem,10vw,3.4rem);color:var(--teal-dark);line-height:1.6;margin:4px 0}
+.pic-row{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:6px 0;max-width:100%}
+.pic-row svg{width:34px;height:34px;flex:0 0 auto}
+.pic-label{font-weight:800;color:var(--muted);font-size:1rem;margin-inline-end:6px}
+.pattern-row{display:block;text-align:center;font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:6px;line-height:1.6;margin:6px 0;overflow-wrap:anywhere}
+.numline{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 2px}
+.bar-chart{display:flex;align-items:flex-end;gap:14px;justify-content:center;margin:12px 0 4px;max-width:100%}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;flex:1 1 0;max-width:110px}
+.bar-col .bar-fill{width:min(52px,100%);border-radius:10px 10px 0 0;border:2px solid rgba(0,0,0,.15)}
+.bar-col .bar-name{font-weight:800;font-size:1.02rem;line-height:1.4;text-align:center}
+.bar-col .bar-val{font-weight:800;color:var(--muted);font-size:.95rem}
+.opt.ltr{direction:ltr;unicode-bidi:isolate}
 
 /* Learning place */
-.learn-head h1{margin:4px 0 2px;font-size:clamp(1.7rem,5.5vw,2.3rem)}
-.learn-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.learn-tabs button{flex:1 1 42%;min-width:0;border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:12px 6px;font-size:clamp(1rem,4.6vw,1.15rem);font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;line-height:1.4}
-@media (min-width:700px){.learn-tabs button{flex:1 1 0}}
+.learn-head h1{margin:4px 0 2px;font-size:clamp(1.25rem,4.5vw,1.6rem)}
+.learn-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.learn-tabs button{min-width:0;border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 4px;font-size:clamp(.92rem,4vw,1.08rem);font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;line-height:1.35;min-height:50px}
 .learn-tabs button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
 @media (prefers-color-scheme:dark){.learn-tabs button.sel{color:#06231d}}
 .learn-panel{display:none}
@@ -270,16 +327,16 @@ input,select{font-family:inherit;min-height:44px}
 .link-controls .btn{font-size:clamp(1rem,4.6vw,1.15rem);padding:12px clamp(14px,5vw,26px);border-radius:16px;flex:1 1 auto}
 
 /* Learning path, listening, exercise */
-.learn-path{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0 2px}
-.path-step{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px clamp(8px,3vw,13px);font-weight:800;font-size:clamp(.85rem,3.8vw,.98rem);min-height:44px}
+.learn-path{display:flex;gap:3px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0 2px}
+.path-step{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px clamp(4px,1.8vw,12px);font-weight:800;font-size:clamp(.76rem,3.4vw,.95rem);min-height:38px;white-space:nowrap}
 .path-step:hover{border-color:var(--teal)}
-.path-arrow{color:var(--amber);font-weight:800;font-size:1.2rem}
+.path-arrow{color:var(--amber);font-weight:800;font-size:.95rem}
 .sound-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;margin:12px 0 4px}
 .sound-chip{border:2px solid var(--line);background:var(--amber-soft);color:var(--ink);border-radius:14px;padding:6px clamp(10px,4vw,18px);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.3rem,6vw,1.7rem);font-weight:800;line-height:1.5;min-height:52px}
 .sound-chip:hover{border-color:var(--amber)}
 .syllables{text-align:center;color:var(--muted);font-weight:700;font-size:1.08rem;margin-top:10px;line-height:1.8}
 .syllables b{color:var(--teal-dark);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.35em}
-.ex-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.35rem;font-weight:800;margin:0 0 4px}
+.ex-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.18rem;font-weight:800;margin:0 0 4px}
 .ex-prompt{font-size:1.15rem;line-height:1.8;margin:0}
 .ex-prompt .sep{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.25em,6vw,1.5em);font-weight:800;color:var(--teal-dark);overflow-wrap:anywhere}
 .ex-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
@@ -388,36 +445,36 @@ input,select{font-family:inherit;min-height:44px}
 .mt-controls .mt-step-btn{flex:1 1 170px;font-size:clamp(1.12rem,5vw,1.3rem)}
 /* sticks, bundles, head & hand */
 .mt-sticks-title{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:800;line-height:1.55;margin:2px 0 8px}
-.mt-groups{display:flex;flex-direction:column;gap:14px;align-items:center;padding:8px 2px 12px}
+.mt-groups{display:flex;flex-direction:column;gap:10px;align-items:center;padding:4px 2px 8px}
 .mt-group{text-align:center;max-width:100%}
 .mt-group .g-label{font-weight:800;color:var(--muted);margin-bottom:7px;font-size:1rem}
 .mt-bundles,.mt-ones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
-.mt-bundle{position:relative;width:56px;height:96px;border:3px solid var(--amber);border-radius:14px;background:var(--amber-soft);padding:7px 6px;display:flex;gap:2px;justify-content:center;transition:opacity .3s,border-color .3s,background .3s}
-.mt-bundle .mini{width:3.5px;border-radius:3px;background:linear-gradient(180deg,#d99a4e,#a9763f)}
-.mt-bundle .tie{position:absolute;left:3px;right:3px;top:42px;height:13px;border-radius:6px;background:var(--red);opacity:.9}
-.mt-bundle .b-num{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--amber);color:#3a2703;font-weight:800;font-size:.82rem;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}
-.mt-bundle.crossed{border-color:#e0231c;background:#f6e3da}
-.mt-bundle.crossed .mini{opacity:.4}
+.mt-bundle{position:relative;width:52px;height:82px;border:3px solid #1d9d66;border-radius:14px;background:#e2f5ea;padding:7px 6px;display:flex;gap:2px;justify-content:center;transition:opacity .3s,border-color .3s,background .3s}
+.mt-bundle .mini{width:3.5px;border-radius:3px;background:linear-gradient(180deg,#4ade80,#1d9d66)}
+.mt-bundle .tie{position:absolute;left:3px;right:3px;top:36px;height:13px;border-radius:6px;background:var(--amber);opacity:.95}
+.mt-bundle .b-num{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:#1d9d66;color:#fff;font-weight:800;font-size:.82rem;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}
+.mt-bundle.crossed{border-color:#1d9d66;background:#d3f0dd}
+.mt-bundle.crossed .mini{opacity:.55}
 .mt-bundle.crossed .tie{opacity:.45}
 .mt-bundle.crossed::after,.mt-stick.crossed::after{
   content:"";position:absolute;left:-6px;right:-6px;top:50%;height:9px;border-radius:5px;background:#e0231c;
   transform:rotate(-38deg);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 3px 7px rgba(0,0,0,.3);z-index:2;
 }
-.mt-sub-ones-hand{display:flex;flex-direction:column;gap:16px;width:100%;align-items:center}
-.mt-sub-hands .mt-hand-svg{width:min(190px,100%)}
-.mt-sub-hands.two .mt-hand-svg{width:min(152px,47%)}
+.mt-sub-ones-hand{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 22px;width:100%;align-items:flex-start;justify-content:center}
+.mt-sub-hands .mt-hand-svg{width:min(158px,100%)}
+.mt-sub-hands.two .mt-hand-svg{width:min(128px,47%)}
 .mt-hand-caption{font-weight:800;color:var(--muted);line-height:1.65;margin-top:4px;font-size:.95rem}
 .mt-hand-caption .red{color:var(--red)}
 .mt-hand-caption .green{color:var(--green)}
-.mt-bundle.counted{border-color:var(--green);background:var(--green-soft)}
+.mt-bundle.counted{border-color:#0f6b41;background:#bfe8cf}
 .mt-bundle.counted .b-num{background:var(--green);color:#fff}
 .mt-bundle.next{box-shadow:0 0 0 4px var(--amber-soft);border-color:var(--amber)}
-.mt-stick{position:relative;width:17px;height:96px;border-radius:9px;background:linear-gradient(180deg,#e0aa5e,#a9763f);border:2px solid #8a5f30;transition:opacity .3s,transform .3s,background .3s}
-.mt-stick.crossed{background:linear-gradient(180deg,#ecd9c4,#cbb59a);border-color:#b39a7d;transform:rotate(7deg)}
+.mt-stick{position:relative;width:18px;height:82px;border-radius:9px;background:linear-gradient(180deg,#4ade80,#1d9d66);border:2px solid #14714a;transition:opacity .3s,transform .3s,background .3s}
+.mt-stick.crossed{background:linear-gradient(180deg,#a7e8bf,#5cc98a);border-color:#1d9d66;transform:rotate(5deg)}
 .mt-stick.next{box-shadow:0 0 0 4px var(--amber-soft)}
-.mt-count-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.mt-count-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .mt-count-box{flex:1 1 120px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:8px 10px;text-align:center;min-width:0}
-.mt-count-box .v{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.9rem;font-weight:800;line-height:1.25;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+.mt-count-box .v{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.55rem;font-weight:800;line-height:1.25;color:var(--teal-dark);font-variant-numeric:tabular-nums}
 .mt-count-box .l{color:var(--muted);font-weight:700;font-size:.92rem}
 .mt-head-hand{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;padding:6px 2px 10px}
 @media (max-width:420px){.mt-head-hand{gap:7px}}
@@ -432,11 +489,45 @@ input,select{font-family:inherit;min-height:44px}
 .mt-thought::before{width:11px;height:11px;bottom:-30px;inset-inline-start:52px}
 .mt-face{display:block;margin:34px auto 0;width:118px;height:auto}
 .mt-hands{display:flex;gap:6px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
-.mt-hand-svg{width:min(168px,100%);height:auto}
-.mt-hands.two .mt-hand-svg{width:min(138px,47%)}
+.mt-hand-svg{width:min(152px,100%);height:auto}
+.mt-hands.two .mt-hand-svg{width:min(124px,47%)}
 .mt-hand-svg text{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800}
 .mt-hand-bundles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
 .mt-viz{scroll-margin-top:8px}
+/* Vertical borrowing subtraction */
+.mt-borrow-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;padding:6px 2px 8px}
+@media (max-width:420px){.mt-borrow-grid{gap:6px}}
+.mt-vert{position:relative;direction:ltr;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif}
+.mt-vert .cols{display:grid;grid-template-columns:64px 64px;justify-content:center;column-gap:6px}
+.mt-vert .col-lbl{font-size:.92rem;font-weight:800;color:var(--muted);direction:rtl;line-height:1.4}
+.mt-vert .digit{position:relative;font-size:3rem;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.mt-vert .digit.ones-hl{background:var(--amber-soft);border-radius:14px;box-shadow:inset 0 0 0 3px var(--amber)}
+.mt-vert .digit.tens-hl{background:var(--green-soft);border-radius:14px;box-shadow:inset 0 0 0 3px var(--green)}
+.mt-vert .digit .slash{position:absolute;left:2px;right:2px;top:52%;height:7px;border-radius:4px;background:#e0231c;transform:rotate(-32deg);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.mt-vert .annot{min-height:34px;font-size:1.35rem;font-weight:800;color:var(--green);line-height:1.3}
+.mt-vert .annot .newval{background:var(--green);color:#fff;border-radius:999px;padding:0 12px;display:inline-block;animation:feedbackPop .5s ease}
+.mt-vert .op-sign{position:absolute;left:calc(50% - 108px);top:118px;font-size:2.4rem;font-weight:800;color:var(--red)}
+.mt-vert .hline{width:150px;height:6px;border-radius:3px;background:var(--ink);margin:2px auto}
+.mt-vert .res-digit{font-size:3rem;font-weight:800;line-height:1.25;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+.mt-vert .res-digit.wait{color:var(--line)}
+.mt-vert .check-mark{color:var(--green);font-size:1.6rem;font-weight:800}
+.mt-climber{position:absolute;width:44px;height:52px;z-index:3;pointer-events:none}
+.mt-climber.at-ones{right:calc(50% - 104px);bottom:64px}
+.mt-climber.climbing{right:calc(50% - 104px);bottom:64px;animation:mtClimb 1.15s ease forwards}
+.mt-climber.at-tens{left:calc(50% - 104px);top:26px}
+@keyframes mtClimb{
+  0%{transform:translate(0,0) rotate(0)}
+  35%{transform:translate(-34px,-72px) rotate(-14deg)}
+  70%{transform:translate(-62px,-118px) rotate(10deg)}
+  100%{transform:translate(-66px,-142px) rotate(0)}
+}
+@media (prefers-reduced-motion:reduce){.mt-climber.climbing{animation-duration:.01ms}}
+.mt-borrow-sticks{text-align:center}
+.mt-borrow-sticks .g-label{font-weight:800;color:var(--muted);font-size:.92rem;margin:4px 0}
+.mt-borrow-sticks .mt-stick{width:13px;height:52px}
+.mt-borrow-sticks .mt-bundle{width:44px;height:56px}
+.mt-borrow-sticks .mt-bundle .tie{top:23px}
+.mt-borrow-sticks .mt-ones{gap:5px}
 @media (max-width:560px){
   #mtStageCard{padding:12px}
   .mt-op-display{font-size:2.15rem}
@@ -451,8 +542,40 @@ input,select{font-family:inherit;min-height:44px}
   #mtFeedback{min-height:40px;margin-top:8px;padding:6px 10px;font-size:1.08rem}
   .mt-controls{margin-top:10px;gap:8px}
   .mt-controls .btn{padding:11px 14px}
-  .mt-thought{min-width:104px;padding:12px 10px 9px}
-  .mt-face{width:96px;margin-top:30px}
+  .mt-thought{min-width:96px;padding:9px 8px 7px}
+  .mt-thought .n{font-size:2.2rem}
+  .mt-face{width:82px;margin-top:26px}
+  .mt-sticks-title{font-size:1.12rem;margin:0 0 4px}
+  .mt-stick{height:66px;width:16px}
+  .mt-bundle{height:66px;width:46px}
+  .mt-bundle .tie{top:28px}
+  .mt-hand-caption{font-size:.9rem;margin-top:2px}
+  .mt-count-box{padding:5px 8px}
+  .mt-chip{min-width:36px;font-size:1.12rem;padding:3px 6px}
+  .mt-line-svg{max-width:100%}
+  .mt-head-hand{padding:2px 0 4px}
+  .mt-side-label{margin-top:3px;font-size:.9rem}
+  .mt-sub-ones-hand{gap:2px 14px}
+  .mt-sub-ones-hand .mt-group{flex:1 1 132px;min-width:0}
+  .mt-group .g-label{margin-bottom:4px;font-size:.92rem}
+  .mt-bundles,.mt-ones{gap:7px}
+  .mt-method-tabs button{padding:7px 6px;font-size:1.02rem}
+  .mt-mode-seg button{padding:6px;font-size:.92rem}
+  .mt-controls .btn{flex:1 1 28%;padding:10px 8px}
+  .mt-controls .mt-step-btn{flex:1 1 52%}
+  .mt-info{font-size:1rem;line-height:1.55}
+  .mt-stage-box{padding:7px 6px 2px}
+  .mt-op-display{font-size:1.95rem;line-height:1.2}
+  .mt-sub-hands .mt-hand-svg{width:min(126px,100%)}
+  .mt-sub-hands.two .mt-hand-svg{width:min(104px,47%)}
+  .mt-hands .mt-hand-svg{width:min(128px,100%)}
+  .mt-hands.two .mt-hand-svg{width:min(106px,47%)}
+  .mt-stick{height:56px}
+  .mt-bundle{height:56px}
+  .mt-bundle .tie{top:23px}
+  .mt-count-box .v{font-size:1.3rem}
+  .mt-controls .btn{font-size:.98rem;padding:9px 6px}
+  #mtFeedback{min-height:36px}
 }
 
 /* Result */
@@ -531,6 +654,20 @@ input,select{font-family:inherit;min-height:44px}
 .report-item b{font-size:1.05rem}
 .empty-note{color:var(--muted);text-align:center;padding:14px 0}
 .row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* Level choice (grade 2 default / wider foundation) */
+.level-box{max-width:560px;margin:14px auto 2px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 16px;text-align:center;box-shadow:var(--shadow)}
+.level-box .lv-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.18rem}
+.level-box .seg{justify-content:center;margin:8px 0 2px}
+.level-box .seg button{flex:1 1 150px;font-size:1.08rem;padding:12px 10px;border-radius:14px}
+.level-box p{color:var(--muted);margin:6px 0 0;font-size:.97rem;line-height:1.65}
+.term-badge{background:var(--amber-soft);color:#8a5a00;font-weight:700;border-radius:999px;padding:3px 12px;font-size:.88rem}
+@media (prefers-color-scheme:dark){.term-badge{color:var(--amber)}}
+/* Pictures inside questions (clock, fraction, shape, coins) */
+.qpic{display:block;margin:10px auto 2px;width:min(170px,60vw);height:auto}
+.coin{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2a81d);border:3px solid #b96a00;color:#5c3d05;font-weight:800;font-size:.95rem;margin:3px;padding:2px;text-align:center;line-height:1.25;vertical-align:middle}
+.coin.small{min-width:44px;height:44px;font-size:.82rem;background:radial-gradient(circle at 35% 30%,#ffffff,#cfd8d3);border-color:#8fa39a;color:#37474f}
+.bar-measure{display:block;margin:10px auto 2px;max-width:340px}
+.bar-measure .bar{height:26px;border-radius:9px;margin:7px 0;color:#fff;font-weight:800;display:flex;align-items:center;padding:0 10px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -556,6 +693,14 @@ input,select{font-family:inherit;min-height:44px}
       <label for="studentName">اسم الطالب (اختياري)</label>
       <input id="studentName" type="text" placeholder="اكتب اسم الطالب هنا" autocomplete="off">
     </div>
+    <div class="level-box">
+      <div class="lv-title">المستوى</div>
+      <div class="seg" id="levelSegHome" role="group" aria-label="اختيار المستوى">
+        <button data-level="grade2">صف ثانٍ ابتدائي</button>
+        <button data-level="wide">تأسيس أوسع</button>
+      </div>
+      <p id="levelHint"></p>
+    </div>
     <div class="sound-test-row">
       <button class="btn amber" id="soundTestBtn">جرّب الصوت</button>
       <span class="sound-status" id="soundStatus" aria-live="polite"></span>
@@ -565,12 +710,12 @@ input,select{font-family:inherit;min-height:44px}
       <button class="subject-card arabic" id="goArabic">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><path d="M50 26 C40 18 26 17 18 20 V76 C26 73 40 74 50 82 C60 74 74 73 82 76 V20 C74 17 60 18 50 26 Z" fill="#fff"/><path d="M50 26 V82" stroke="#0d7a6a" stroke-width="3"/><text x="34" y="58" font-size="30" font-weight="800" fill="#0d7a6a" text-anchor="middle" font-family="sans-serif">ع</text><text x="67" y="58" font-size="24" font-weight="800" fill="#f2a81d" text-anchor="middle" font-family="sans-serif">ض</text></svg>
         <div class="t">اللغة العربية</div>
-        <div class="d">6 مراحل: اللام، التاء، الشدة، التنوين، المد، وأكثر</div>
+        <div class="d">١٢ مرحلة من لغتي: اللام، التاء، التنوين، أقرأ وأفهم، كلماتي، أركّب جملة، إملاء منظور وأكثر</div>
       </button>
       <button class="subject-card math" id="goMath">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><text x="30" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">7</text><text x="52" y="52" font-size="30" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">+</text><text x="74" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">5</text><rect x="28" y="62" width="44" height="6" rx="3" fill="#fff"/><text x="50" y="90" font-size="20" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">= 12</text></svg>
         <div class="t">الرياضيات</div>
-        <div class="d">4 مراحل: الآحاد والعشرات، الجمع والطرح حتى ٩٩، الاحتمال</div>
+        <div class="d">١٣ مرحلة: القيمة المنزلية، الجمع والطرح، الاحتمال، مسائل من حياتي، الأنماط، أقارن وأرتّب وأكثر</div>
       </button>
       <button class="subject-card learn" id="goLearn">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><text x="50" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">بـ ـبـ ـب</text><path d="M28 68 Q50 58 72 68" stroke="#f2a81d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="68" r="5" fill="#f2a81d"/><circle cx="72" cy="68" r="5" fill="#f2a81d"/></svg>
@@ -581,7 +726,7 @@ input,select{font-family:inherit;min-height:44px}
     <button class="mt-home-btn" id="goMathTeach">
       <span class="mt-home-text">
         <span class="t">تعليم الرياضيات</span>
-        <span class="d" style="display:block">خط الأعداد: الجمع يقفز لليمين تصاعديًا والطرح لليسار تنازليًا، والعصي تُشطَب في الطرح، والعدد الكبير في الرأس والثاني على اليد في الجمع.</span>
+        <span class="d" style="display:block">أمثلة صغيرة من ١ إلى ١٥: العملية فوق والعمل تحتها، خط الأعداد يقفز لليمين في الجمع ولليسار في الطرح، وأصابع وعصي خضراء تُشطَب بالأحمر.</span>
       </span>
       <svg viewBox="0 0 320 120" aria-hidden="true">
         <path d="M52 62 Q82 8 112 62" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8" stroke-linecap="round"/>
@@ -594,7 +739,7 @@ input,select{font-family:inherit;min-height:44px}
           <line x1="172" y1="68" x2="172" y2="88"/><line x1="232" y1="68" x2="232" y2="88"/>
         </g>
         <g fill="#fff" font-size="21" font-weight="800" text-anchor="middle" font-family="sans-serif">
-          <text x="52" y="114">34</text><text x="112" y="114">35</text><text x="172" y="114">36</text><text x="232" y="114">37</text>
+          <text x="52" y="114">7</text><text x="112" y="114">8</text><text x="172" y="114">9</text><text x="232" y="114">10</text>
         </g>
         <circle cx="232" cy="40" r="15" fill="#f2c49b"/>
         <path d="M217 37 a15 15 0 0 1 30 0 Z" fill="#0d7a6a"/>
@@ -606,7 +751,7 @@ input,select{font-family:inherit;min-height:44px}
   <!-- SUBJECT / STAGES -->
   <section class="screen" id="screen-subject">
     <div class="subject-head"><h1 id="subjectTitle"></h1></div>
-    <p class="hint">الترتيب المرقّم هو الترتيب المقترح، ويمكن للمعلم دخول أي مرحلة مباشرة لتناسب الدرس.</p>
+    <p class="hint">كل درس عنوانه صغير وهدفه تحته مباشرة، ويبدأ الدرس فورًا عند الضغط عليه. ويمكن للمعلم دخول أي مرحلة مباشرة.</p>
     <div class="stages" id="stageCards"></div>
     <button class="btn amber mt-subject-btn" id="mtSubjectBtn" style="display:none">تعليم الرياضيات بالصور: خط الأعداد والعصي واليد</button>
   </section>
@@ -617,7 +762,30 @@ input,select{font-family:inherit;min-height:44px}
       <h1 id="gameTitle"></h1>
       <div class="qcount" id="qCount"></div>
     </div>
-    <div class="timer-box" aria-label="المؤقت">
+    <p class="lesson-goal" id="gameGoal"></p>
+    <div class="prob-intro" id="probIntro" style="display:none">
+      <h2>انظر إلى الأكياس الثلاثة أولاً</h2>
+      <p class="prob-sub">نسحب كرة واحدة من كل كيس دون أن ننظر. ما الفرق بين أكيد وممكن ومستحيل؟</p>
+      <div class="bags">
+        <div class="bag certain">
+          <div class="bag-visual" aria-label="كيس فيه أربع كرات حمراء"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span></div>
+          <div class="bag-word">أكيد</div>
+          <p>كل الكرات حمراء، فسحب كرة حمراء <b>يحدث دائمًا</b>.</p>
+        </div>
+        <div class="bag possible">
+          <div class="bag-visual" aria-label="كيس فيه خمس كرات حمراء وكرة خضراء واحدة"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot green"></span></div>
+          <div class="bag-word">ممكن</div>
+          <p>5 حمراء وواحدة خضراء، فسحب الخضراء <b>ممكن</b>: قد يحدث وقد لا يحدث. وسحب الحمراء ممكن أيضًا، وهو <b>أكثر احتمالاً</b>.</p>
+        </div>
+        <div class="bag impossible">
+          <div class="bag-visual" aria-label="كيس فيه كرات حمراء وصفراء ولا توجد كرة زرقاء"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot yellow"></span><span class="dot yellow"></span></div>
+          <div class="bag-word">مستحيل</div>
+          <p>لا توجد كرة زرقاء، فسحب كرة زرقاء <b>لا يحدث أبدًا</b>.</p>
+        </div>
+      </div>
+      <button class="btn primary prob-start" id="probStart">فهمت، هيّا نبدأ</button>
+    </div>
+    <div class="timer-box" id="timerBox" aria-label="المؤقت">
       <div class="timer-num" id="timerNum">--:--</div>
       <div class="timer-track"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
       <div class="qcount" id="timerScopeLabel"></div>
@@ -670,6 +838,7 @@ input,select{font-family:inherit;min-height:44px}
     <div class="qcard" id="qcard">
       <span class="qtag" id="qTag" style="display:none"></span>
       <p class="prompt" id="prompt"></p>
+      <div id="qExtra"></div>
       <div class="options" id="options"></div>
       <div class="write-row" id="writeRow" style="display:none">
         <input id="writeInput" type="text" placeholder="اكتب إجابتك هنا" autocomplete="off">
@@ -683,7 +852,7 @@ input,select{font-family:inherit;min-height:44px}
   <section class="screen" id="screen-learn">
     <div class="learn-head">
       <h1>مكان التعليم</h1>
-      <p class="hint" style="margin-bottom:0">تعلّم بهدوء: أشكال الحرف في الكلمة، وكيف ترتبط الحروف لتكوّن كلمة، وتعليم الرياضيات بخط الأعداد والعصي واليد.</p>
+      <p class="goal-line" style="margin-bottom:0">هدفنا: أقرأ وأشارك من أول لحظة، خطوة خطوة وبهدوء.</p>
     </div>
     <nav class="learn-path" aria-label="مسار التعلم">
       <button class="path-step" data-path="listen">اسمع الصوت</button><span class="path-arrow">←</span>
@@ -703,6 +872,8 @@ input,select{font-family:inherit;min-height:44px}
 
     <div class="learn-panel active" id="panelLetters">
       <div class="learn-card">
+        <p class="ex-title">أشكال الحرف</p>
+        <p class="goal-line">هدفنا: أختار حرفًا وأرى شكله في أول الكلمة ووسطها وآخرها.</p>
         <div class="learn-input-row">
           <div class="field">
             <label for="letterInput">اكتب حرفاً واحداً</label>
@@ -718,6 +889,8 @@ input,select{font-family:inherit;min-height:44px}
 
     <div class="learn-panel" id="panelLink">
       <div class="learn-card">
+        <p class="ex-title">ربط الكلمة</p>
+        <p class="goal-line">هدفنا: أربط الحروف المنفصلة حتى أقرأ الكلمة كاملة.</p>
         <div class="learn-input-row">
           <div class="field">
             <label for="wordInput">اكتب كلمة لربط حروفها</label>
@@ -748,7 +921,7 @@ input,select{font-family:inherit;min-height:44px}
     <div class="learn-panel" id="panelCw">
       <div class="learn-card">
         <p class="ex-title">اكتب كذا ورتّب الحروف</p>
-        <p class="ex-prompt">يكتب المعلم كلمة، فتظهر للطالب عبارة «اكتب: …» وحروفها مكتوبة في بطاقات مبعثرة، فيلمسها بالترتيب الصحيح حتى تتكوّن الكلمة.</p>
+        <p class="goal-line">هدفنا: أقرأ «اكتب: …» ثم ألمس الحروف المبعثرة بالترتيب الصحيح حتى تتكوّن الكلمة.</p>
         <div class="learn-input-row" style="margin-top:12px">
           <div class="field">
             <label for="cwInput">كلمة المعلم</label>
@@ -797,6 +970,7 @@ input,select{font-family:inherit;min-height:44px}
     <div class="learn-panel" id="panelExercise">
       <div class="learn-card">
         <p class="ex-title">تمرين صغير بعد الربط</p>
+        <p class="goal-line">هدفنا: أختار الكلمة الصحيحة، ثم أرتّب حروفها، ثم أكتبها بنفسي.</p>
         <p class="ex-prompt">كلمة التمرين حروفها منفصلة: <span class="sep" id="exSep"></span></p>
         <div class="link-controls" style="justify-content:flex-start">
           <button class="btn small" id="exNewWord">كلمة جديدة</button>
@@ -834,7 +1008,7 @@ input,select{font-family:inherit;min-height:44px}
     <div class="learn-panel" id="panelNewWord">
       <div class="learn-card">
         <p class="ex-title">أضف كلمة جديدة</p>
-        <p class="ex-prompt">اكتب كلمة جديدة، فتنفصل حروفها أمام الطالب، ثم يمرّ بالخطوات: اختر، رتّبها، اكتبها بنفسك، ثم اربط الحروف خطوة خطوة.</p>
+        <p class="goal-line">هدفنا: أضيف كلمة جديدة وأتدرّب عليها: أختار، أرتّب، أكتب، ثم أربط الحروف.</p>
         <div class="learn-input-row" style="margin-top:12px">
           <div class="field">
             <label for="nwInput">الكلمة الجديدة</label>
@@ -909,11 +1083,12 @@ input,select{font-family:inherit;min-height:44px}
     <div class="learn-panel" id="panelMathTeach">
       <div class="learn-card mt-card-anchor" id="mtSetupCard">
         <p class="ex-title">تعليم الرياضيات</p>
-        <p class="ex-prompt">يدخل المعلم عملية جمع أو طرح تأسيسية حتى ٩٩، فيعرضها البرنامج بطريقتين: <b>خط الأعداد</b> (الجمع يقفز لليمين تصاعديًا، والطرح لليسار تنازليًا)، و<b>العصي واليد</b> (تشطيب العصي في الطرح، والعدد الكبير في الرأس والثاني على اليد في الجمع).</p>
+        <p class="goal-line">هدفنا: أرى العملية فوق والعمل تحتها، وأقفز وأعدّ بنفسي حتى أصل إلى النتيجة.</p>
+        <p class="ex-prompt">أمثلة جاهزة صغيرة من ١ إلى ١٥، وإدخال المعلم مفتوح حتى ٩٩: <b>خط الأعداد</b> يقفز لليمين في الجمع ولليسار في الطرح، و<b>العصي واليد الخضراء</b> تُشطَب بالأحمر في الطرح.</p>
         <div class="mt-setup-grid">
           <div class="field">
             <label for="mtA">العدد الأول</label>
-            <input id="mtA" type="text" inputmode="numeric" autocomplete="off" value="34" aria-label="العدد الأول">
+            <input id="mtA" type="text" inputmode="numeric" autocomplete="off" value="7" aria-label="العدد الأول">
           </div>
           <div class="field">
             <label id="mtOpLabel">العملية</label>
@@ -929,13 +1104,20 @@ input,select{font-family:inherit;min-height:44px}
         </div>
         <button class="btn primary mt-show-btn" id="mtShow">اعرض العملية</button>
         <div class="mt-examples" aria-label="أمثلة جاهزة">
-          <span class="lbl">أمثلة جاهزة:</span>
-          <button type="button" data-mt-example="34+5">34 + 5</button>
-          <button type="button" data-mt-example="47-6">47 − 6</button>
-          <button type="button" data-mt-example="32+24">32 + 24</button>
-          <button type="button" data-mt-example="58-24">58 − 24</button>
-          <button type="button" data-mt-example="45+30">45 + 30</button>
-          <button type="button" data-mt-example="76-35">76 − 35</button>
+          <span class="lbl">أمثلة جاهزة صغيرة:</span>
+          <button type="button" data-mt-example="7+5">7 + 5</button>
+          <button type="button" data-mt-example="12-4">12 − 4</button>
+          <button type="button" data-mt-example="9+6">9 + 6</button>
+          <button type="button" data-mt-example="15-7">15 − 7</button>
+          <button type="button" data-mt-example="8+4">8 + 4</button>
+          <button type="button" data-mt-example="13-5">13 − 5</button>
+        </div>
+        <div class="mt-examples" aria-label="أمثلة الطرح بالاستلاف">
+          <span class="lbl">الطرح بالاستلاف:</span>
+          <button type="button" data-mt-example="32-17" data-mt-method="borrow">32 − 17</button>
+          <button type="button" data-mt-example="41-18" data-mt-method="borrow">41 − 18</button>
+          <button type="button" data-mt-example="53-26" data-mt-method="borrow">53 − 26</button>
+          <button type="button" data-mt-example="47-23" data-mt-method="borrow">47 − 23 بلا استلاف</button>
         </div>
         <div class="msg" id="mtMsg" aria-live="polite"></div>
       </div>
@@ -946,6 +1128,7 @@ input,select{font-family:inherit;min-height:44px}
         <div class="mt-method-tabs" role="tablist" aria-label="طريقة العرض">
           <button type="button" id="mtMethodLine" class="sel">خط الأعداد</button>
           <button type="button" id="mtMethodSticks">العصي واليد</button>
+          <button type="button" id="mtMethodBorrow" style="display:none">الطرح بالاستلاف</button>
         </div>
         <div class="mt-mode-seg" role="group" aria-label="طريقة التحريك">
           <button type="button" id="mtModeStudent" class="sel">الطالب يقفز ويعدّ بنفسه</button>
@@ -959,6 +1142,10 @@ input,select{font-family:inherit;min-height:44px}
         <div class="mt-viz" id="mtVizSticks">
           <div class="mt-stage-box" id="mtSticksBox"></div>
           <p class="mt-info" id="mtSticksInfo" aria-live="polite"></p>
+        </div>
+        <div class="mt-viz" id="mtVizBorrow">
+          <div class="mt-stage-box" id="mtBorrowBox"></div>
+          <p class="mt-info" id="mtBorrowInfo" aria-live="polite"></p>
         </div>
 
         <div class="mt-trail" id="mtTrail" aria-label="العدّ خطوة خطوة"></div>
@@ -983,7 +1170,7 @@ input,select{font-family:inherit;min-height:44px}
       <p class="signature signature-modal">إعداد: عوض شامي — صاحب الفكرة</p>
       <h3>كيف نلعب؟</h3>
       <ul>
-        <li>كل مرحلة فيها <b>١٠ أسئلة مختلفة</b>، وكل سؤال له ٣ خيارات كبيرة (ما عدا أسئلة كتابة قليلة في المرحلة الخامسة من العربية).</li>
+        <li>كل مرحلة فيها <b>١٠ أسئلة مختلفة</b>، وللسؤال خيارات كبيرة يختار منها الطالب (خياران في درس اللام الشمسية والقمرية، وثلاثة في أكثر الأسئلة، وأسئلة كتابة قليلة في المرحلة الخامسة من العربية).</li>
         <li>الطالب واقف على منصة فوق حفرة، وتقدمه يظهر في الأحجار العشرة أعلى المشهد.</li>
         <li>الإجابة الصحيحة تعبر به خطوة إلى الأمام.</li>
         <li>الخطأ الأول في السؤال (أو انتهاء وقته) يجعل الحفرة والمنصة <b>صفراء متشققة</b>، ويبقى السؤال نفسه لمحاولة ثانية أخيرة.</li>
@@ -999,19 +1186,33 @@ input,select{font-family:inherit;min-height:44px}
       </ul>
       <h3>مراحل اللغة العربية</h3>
       <ul>
-        <li><b>١ ـ اللام الشمسية والقمرية:</b> بنك جاهز من ١٠٠ كلمة (٥٠ شمسية و٥٠ قمرية)، تظهر ١٠ كلمات مختلفة كل محاولة.</li>
-        <li><b>٢ ـ التاء المفتوحة والتاء المربوطة والهاء:</b> اختيار الكلمة التي تنتهي بالنوع المطلوب.</li>
-        <li><b>٣ ـ الحرف المشدد:</b> تمييز الكلمة التي فيها شدة، ومعرفة الحرف المشدد.</li>
-        <li><b>٤ ـ التنوين:</b> تنوين الفتح والضم والكسر بكلمات مضبوطة بالعلامات.</li>
-        <li><b>٥ ـ مرحلة مختلطة:</b> أدوات الاستفهام، حروف العطف، والمفرد والمثنى والجمع، وفيها أسئلة كتابة قصيرة تُقبل فيها فروق الهمزات والتشكيل البسيطة.</li>
+        <li>كل درس عنوانه صغير وتحته مباشرة سطر «هدفنا اليوم» بجملة قصيرة يقرأها الطالب، ثم يبدأ الدرس فورًا في الشاشة نفسها.</li>
+        <li><b>١ ـ اللام الشمسية والقمرية (وحدة أقاربي):</b> يقرأ الطالب الكلمة كبيرة بصوت عالٍ ثم يختار: لام شمسية أم قمرية؟ بنك جاهز من ١٠٠ كلمة، تظهر ١٠ كلمات مختلفة كل محاولة.</li>
+        <li><b>٢ ـ أصدقائي وجيراني: التاء المفتوحة والتاء المربوطة والهاء:</b> اختيار الكلمة التي تنتهي بالنوع المطلوب.</li>
+        <li><b>٣ ـ وطني السعودية: الحرف المشدد:</b> تمييز الكلمة التي فيها شدة، ومعرفة الحرف المشدد.</li>
+        <li><b>٤ ـ محاصيل من بلادي: التنوين:</b> تنوين الفتح والضم والكسر بكلمات مضبوطة بالعلامات.</li>
+        <li><b>٥ ـ مرحلة مختلطة:</b> أدوات الاستفهام، حروف العطف (الواو والفاء وثم في مستوى صف ثانٍ)، والمفرد والمثنى والجمع.</li>
         <li><b>٦ ـ المد بالألف والواو والياء:</b> اختيار الكلمة التي فيها مد بالألف أو بالواو أو بالياء، وفي كل سؤال كلمة من كل نوع.</li>
+        <li><b>٧ ـ المذكر والمؤنث:</b> تمييز الكلمة المذكرة والمؤنثة من بيئة الطالب (أقاربي وأصدقائي).</li>
+        <li><b>٨ ـ أسماء الإشارة وهمزة القطع والوصل:</b> هذا وهذه وهؤلاء، وهمزة القطع والوصل بمستوى بسيط.</li>
+        <li><b>٩ ـ أقرأ وأفهم:</b> نص قصير جدًا (جملتان أو ثلاث) من بيئة الطالب: الأقارب والجار والوطن والقمح، وسؤال فهم واحد، وزر «اسمع النص». يُفضّل ضبط الوقت على ٣ دقائق.</li>
+        <li><b>١٠ ـ كلماتي:</b> معنى الكلمة وضدها ومرادفها البسيط، بكلمات من وحدات لغتي وصور مرسومة.</li>
+        <li><b>١١ ـ أركّب جملة:</b> ترتيب كلمات مبعثرة بالضغط عليها لتكوين جملة مفيدة، وعلامتا الترقيم الأساسيتان: النقطة وعلامة الاستفهام.</li>
+        <li><b>١٢ ـ إملاء منظور:</b> تظهر الكلمة أو الجملة القصيرة، ينظر إليها الطالب ثم يخفيها ويكتبها من ذاكرته، والتصحيح لطيف يقارن حرفًا حرفًا. يُفضّل ضبط الوقت على ٣ دقائق.</li>
       </ul>
       <h3>مراحل الرياضيات</h3>
       <ul>
-        <li><b>١ ـ الآحاد والعشرات:</b> أعداد من خانتين حتى ٩٩ فقط، والرقم الذي تحته خط في الآحاد أو العشرات، والسؤال عن قيمته أو منزلته.</li>
-        <li><b>٢ ـ الجمع والطرح:</b> مستوى تأسيس حتى ٩٩: عدد من خانتين مع عدد من خانة واحدة أو خانتين، بلا نتائج سالبة وبلا إعادة تجميع أو استلاف، ومنها عدد مفقود أحياناً.</li>
-        <li><b>٣ ـ ممكن وغير ممكن:</b> أحداث من أكياس كرات وقرص دوار وحجر نرد.</li>
-        <li><b>٤ ـ أكثر احتمالاً وأقل احتمالاً:</b> مقارنة أكياس وأقراص بأعداد ملوّنة مرئية.</li>
+        <li><b>المستوى:</b> «صف ثانٍ ابتدائي» افتراضيًا على المنهج السعودي، و«تأسيس أوسع» اختياري للمعلم من الصفحة الأولى أو الإعدادات، ويُحفظ الاختيار.</li>
+        <li><b>١ ـ القيمة المنزلية والأنماط حتى ١٠٠:</b> آحاد وعشرات، ومقارنة وترتيب، وأنماط بسيطة.</li>
+        <li><b>٢ ـ طرائق الجمع والطرح:</b> العد التصاعدي والتنازلي، جمع العدد ونفسه، تكوين العشرة، العلاقة بين الجمع والطرح، والأعداد المفقودة، بأعداد صغيرة في مستوى صف ثانٍ.</li>
+        <li><b>٣ ـ أكيد وممكن ومستحيل:</b> يبدأ الدرس بثلاثة أكياس مرئية: كل الكرات حمراء فسحب الحمراء أكيد (يحدث دائمًا)، و5 حمراء وواحدة خضراء فسحب الخضراء ممكن (قد يحدث وقد لا يحدث) وسحب الحمراء ممكن وأكثر احتمالاً، ولا توجد زرقاء فسحب الزرقاء مستحيل (لا يحدث أبدًا). وبعد كل إجابة تعليل قصير.</li>
+        <li><b>٤ ـ أكثر احتمالاً وأقل احتمالاً:</b> مقارنة سهلة بين لونين ظاهرين.</li>
+        <li><b>٥ ـ تمثيل البيانات وقراءتها:</b> جدول صور بسيط يعدّ فيه الطالب ويقرأ ويقارن.</li>
+        <li><b>٦ إلى ٩ ـ فصل ثانٍ اختياري:</b> النقود والزمن (ساعة كاملة ونصف)، الكسور البسيطة بالصور (نصف وثلث وربع)، الأعداد حتى ١٠٠٠، والأشكال الهندسية بأضلاعها ورؤوسها والقياس. يفتح المعلم أي مرحلة مباشرة.</li>
+        <li><b>١٠ ـ مسائل من حياتي:</b> مسائل لفظية قصيرة جدًا بالصور (تفاح وأقلام وريالات)، جمع وطرح ضمن ٢٠، يختار الطالب العملية الصحيحة أولًا ثم الناتج.</li>
+        <li><b>١١ ـ الأنماط:</b> أنماط أشكال وألوان وأعداد قفزية بسيطة (٢، ٤، ٦…) يكمل الطالب ما يأتي بعدها.</li>
+        <li><b>١٢ ـ أقارن وأرتّب:</b> أكبر وأصغر وعلامتا &gt; و&lt;، وترتيب ثلاثة أعداد حتى ١٠٠ على خط أعداد مرسوم.</li>
+        <li><b>١٣ ـ أقرأ الصور والأعمدة:</b> جدول صور وأعمدة ملونة يقرأ منه الطالب الأكثر والأقل والمجموع والفرق.</li>
       </ul>
       <h3>مكان التعليم</h3>
       <ul>
@@ -1022,7 +1223,7 @@ input,select{font-family:inherit;min-height:44px}
         <li><b>اكتب كذا ورتّب الحروف:</b> يكتب المعلم كلمة (أو يختار كلمة جاهزة أو محفوظة)، فيعرض البرنامج «اكتب: كتاب» مثلاً مع زر «اسمع الكلمة»، وحروف الكلمة في بطاقات كبيرة مبعثرة يلمسها الطالب بالترتيب الصحيح لتتكوّن في الخانات. فيه حذف آخر حرف، وإعادة الترتيب وخلط الحروف، وتلميح يكشف الحرف التالي، وعند الإكمال تظهر الكلمة متصلة ثم ينتقل إلى «اربط الحروف خطوة خطوة» و«إعادة المشهد» ثم «اكتبها بنفسك». الحروف المكررة لها بطاقات مستقلة، وكلمات المعلم تُحفظ على نفس الجهاز.</li>
         <li><b>تمرين صغير</b> اختياري بعد الربط: اختيار الكلمة المتصلة الصحيحة من ٣ أشكال، وترتيب حروف كلمة قصيرة باللمس، وكتابة الكلمة.</li>
         <li><b>أضف كلمة جديدة:</b> اكتب أي كلمة فتنفصل حروفها فوراً، ثم يمر الطالب بالترتيب: «اختر» الكلمة المتصلة، ثم «رتّبها» باللمس، ثم «اكتبها بنفسك»، ثم «اربط الحروف خطوة خطوة» مع «إعادة المشهد». الكلمات المضافة تُحفظ على نفس الجهاز ويمكن اختيارها أو حذفها.</li>
-        <li><b>تعليم الرياضيات:</b> تبويب في مكان التعليم، وله زر بارز في الصفحة الأولى وزر في صفحة مراحل الرياضيات. يدخل المعلم عملية جمع أو طرح تأسيسية حتى ٩٩ بلا إعادة تجميع أو استلاف (أو يختار مثالاً جاهزاً مثل 34+5 و47−6 و32+24)، فيعرضها بطريقتين: <b>خط الأعداد</b> يقف فيه الطالب على العدد الأول ويقفز في الجمع لليمين تصاعديًا وفي الطرح لليسار تنازليًا مع عدّ كل قفزة، والعمليات الأكبر تقفز بالعشرات ثم الآحاد؛ و<b>العصي واليد</b> تُشطَّب فيه عصي العدد الثاني وأصابع اليد واحدة واحدة بخط أحمر مائل واضح في الطرح، وتبقى الأصابع غير المشطوبة هي الباقي حتى يظهر، وفي الجمع يوضع العدد الكبير في الرأس والثاني على الأصابع (وحزم العشرات إن زاد عن ١٠) ويُعدّ تصاعديًا حتى النتيجة. فيه وضعا «الطالب يقفز ويعدّ بنفسه» و«تحريك تلقائي»، وأزرار خطوة وتشغيل تلقائي وإعادة وعملية جديدة، ونطق عربي للعدّ إن توفر مع كتابته دائماً، وتعزيز «أحسنت/رائع» عند إتمام الطالب بنفسه.</li>
+        <li><b>تعليم الرياضيات:</b> تبويب في مكان التعليم، وله زر بارز في الصفحة الأولى وزر في صفحة مراحل الرياضيات. الأمثلة الجاهزة صغيرة من ١ إلى ١٥ (مثل 7+5 و12−4 و9+6 و15−7)، وإدخال المعلم مفتوح حتى ٩٩، وفيه طريقة «الطرح بالاستلاف» بالتسلق إلى الجارة العشرات. العملية فوق بخط كبير والعمل تحتها مباشرة في شاشة واحدة، فيعرضها بطريقتين: <b>خط الأعداد</b> يقف فيه الطالب على العدد الأول ويقفز في الجمع لليمين تصاعديًا وفي الطرح لليسار تنازليًا مع عدّ كل قفزة، والعمليات الأكبر تقفز بالعشرات ثم الآحاد؛ و<b>العصي واليد</b> الأصابع والعصي كلها خضراء، وتُشطَّب واحدة واحدة بخط أحمر واضح فقط في الطرح، وتبقى غير المشطوبة هي الباقي حتى يظهر، وفي الجمع يوضع العدد الكبير في الرأس والثاني على الأصابع (وحزم العشرات إن زاد عن ١٠) ويُعدّ تصاعديًا حتى النتيجة. فيه وضعا «الطالب يقفز ويعدّ بنفسه» و«تحريك تلقائي»، وأزرار خطوة وتشغيل تلقائي وإعادة وعملية جديدة، ونطق عربي للعدّ إن توفر مع كتابته دائماً، وتعزيز «أحسنت/رائع» عند إتمام الطالب بنفسه.</li>
       </ul>
       <h3>للمعلم</h3>
       <ul>
@@ -1040,6 +1241,12 @@ input,select{font-family:inherit;min-height:44px}
   <div class="modal">
     <div class="modal-head"><h2>الإعدادات</h2><button class="btn primary" data-close="settingsModal">انتهاء</button></div>
     <div class="modal-body">
+      <h3>المستوى</h3>
+      <div class="seg" id="levelSegSettings">
+        <button data-level="grade2">صف ثانٍ ابتدائي (المنهج السعودي)</button>
+        <button data-level="wide">تأسيس أوسع</button>
+      </div>
+      <p style="color:var(--muted);margin:4px 0 0">مستوى «صف ثانٍ» هو الافتراضي: أسئلة قصيرة وأعداد صغيرة على منهج لغتي والرياضيات للصف الثاني، ومراحل الفصل الثاني اختيارية يفتحها المعلم متى شاء. «تأسيس أوسع» يرجع بالأسئلة إلى النطاق الأكبر السابق. يُحفظ اختيارك على هذا الجهاز.</p>
       <h3>وقت المحاولة (يحدده المعلم)</h3>
       <div class="seg" id="timeSeg">
         <button data-min="1">دقيقة واحدة</button>
@@ -1206,7 +1413,8 @@ var NUMBER_TRIPLES=[
 ];
 
 /* ============ State ============ */
-var settings={minutes:1,scope:"stage",sound:true,vibration:true};
+var settings={minutes:1,scope:"stage",sound:true,vibration:true,level:"grade2"};
+function isGrade2(){return settings.level!=="wide";}
 var teacherWords=[]; /* {stage,cat,word} */
 var learnWords=[];   /* words added in the learning place, saved on this device */
 var progress={};     /* "arabic-1" -> best stars */
@@ -1215,19 +1423,34 @@ var currentSubject=null;
 var game=null;
 
 var SUBJECTS={
-  arabic:{title:"اللغة العربية",stages:[
-    {n:1,title:"اللام الشمسية والقمرية",desc:"اختر الكلمة التي لامها شمسية أو قمرية من بين ثلاث كلمات."},
-    {n:2,title:"التاء المفتوحة والمربوطة والهاء",desc:"ميّز نهاية الكلمة: تاء مفتوحة، أم تاء مربوطة، أم هاء."},
-    {n:3,title:"الحرف المشدد",desc:"تعرّف الكلمة التي فيها حرف مشدد، وحدّد الحرف المشدد فيها."},
-    {n:4,title:"التنوين",desc:"تنوين الفتح وتنوين الضم وتنوين الكسر بكلمات مضبوطة."},
-    {n:5,title:"الاستفهام والعطف والمفرد والمثنى والجمع",desc:"مرحلة مختلطة فيها اختيار وكتابة قصيرة."},
-    {n:6,title:"المد بالألف والواو والياء",desc:"اختر الكلمة التي فيها مد بالألف أو بالواو أو بالياء."}
+  arabic:{title:"اللغة العربية ـ لغتي صف ثانٍ",stages:[
+    {n:1,title:"اللام الشمسية والقمرية",goal:"أقرأ الكلمة وأعرف هل اللام شمسية أم قمرية",desc:"وحدة أقاربي: اقرأ الكلمة كبيرة بصوت عالٍ، ثم اختر نوع اللام."},
+    {n:2,title:"التاء المفتوحة والمربوطة والهاء",goal:"أقرأ آخر الكلمة وأميّز التاء من الهاء",desc:"وحدة أصدقائي وجيراني: ميّز نهاية الكلمة من بين ثلاث كلمات."},
+    {n:3,title:"الحرف المشدد",goal:"أجد الشدة وأعرف الحرف المشدد",desc:"وحدة وطني السعودية: تعرّف الكلمة التي فيها شدة وحدّد حرفها المشدد."},
+    {n:4,title:"التنوين",goal:"أقرأ آخر الكلمة وأعرف نوع التنوين",desc:"وحدة محاصيل من بلادي: تنوين الفتح والضم والكسر بكلمات مضبوطة."},
+    {n:5,title:"الاستفهام والعطف والمفرد والمثنى والجمع",goal:"أقرأ الجملة وأختار الكلمة المناسبة",desc:"أدوات الاستفهام، والعطف بالواو والفاء وثم، والمفرد والمثنى والجمع."},
+    {n:6,title:"المد بالألف والواو والياء",goal:"أقرأ الكلمة وأعرف حرف المد فيها",desc:"اختر الكلمة التي فيها مد بالألف أو بالواو أو بالياء."},
+    {n:7,title:"المذكر والمؤنث",goal:"أميّز الكلمة المذكرة من المؤنثة",desc:"من أهلك وأصدقائك وما حولك."},
+    {n:8,title:"أسماء الإشارة وهمزة القطع والوصل",goal:"أختار اسم الإشارة الصحيح وأميّز الهمزة",desc:"هذا وهذه وهؤلاء، وهمزة القطع والوصل بكلمات سهلة."},
+    {n:9,title:"أقرأ وأفهم",goal:"أقرأ نصًا قصيرًا وأجيب عن سؤال منه",desc:"نصوص قصيرة جدًا عن الأقارب والجار والوطن والقمح، مع زر «اسمع النص». يُفضّل وقت ٣ دقائق."},
+    {n:10,title:"كلماتي: المعنى والضد والمرادف",goal:"أعرف معنى الكلمة وضدها وما يشبهها",desc:"كلمات من بيئتك بصور مرسومة: ما معناها؟ ما ضدها؟ ما مرادفها؟"},
+    {n:11,title:"أركّب جملة",goal:"أرتّب الكلمات لتكوين جملة مفيدة",desc:"اضغط الكلمات المبعثرة بالترتيب الصحيح، وتعرّف النقطة وعلامة الاستفهام."},
+    {n:12,title:"إملاء منظور",goal:"أنظر إلى الكلمة ثم أكتبها من ذاكرتي",desc:"تظهر الكلمة، انظر إليها جيدًا ثم أخفِها واكتبها. يُفضّل وقت ٣ دقائق."}
   ]},
-  math:{title:"الرياضيات",stages:[
-    {n:1,title:"الآحاد والعشرات",desc:"القيمة المنزلية حتى ٩٩: قيمة الرقم الذي تحته خط في الآحاد أو العشرات، ومنزلته."},
-    {n:2,title:"الجمع والطرح حتى ٩٩",desc:"جمع وطرح تأسيسي: عدد من خانتين مع خانة أو خانتين، بلا إعادة تجميع."},
-    {n:3,title:"ممكن وغير ممكن",desc:"أحداث من أكياس كرات وقرص دوار وحجر نرد."},
-    {n:4,title:"أكثر احتمالاً وأقل احتمالاً",desc:"قارن الأكياس والأقراص وحدّد الأكثر والأقل احتمالاً."}
+  math:{title:"الرياضيات ـ صف ثانٍ",stages:[
+    {n:1,title:"القيمة المنزلية والأنماط حتى ١٠٠",goal:"أعرف الآحاد والعشرات وأكمل النمط",desc:"آحاد وعشرات، ومقارنة وترتيب الأعداد، وأنماط بسيطة.",term:"فصل أول"},
+    {n:2,title:"طرائق الجمع والطرح",goal:"أجمع وأطرح بالعدّ خطوة خطوة",desc:"العد تصاعديًا وتنازليًا، جمع العدد ونفسه، تكوين العشرة، والعدد المفقود.",term:"فصل أول"},
+    {n:3,title:"أكيد وممكن ومستحيل",goal:"أنظر إلى الكرات وأعرف: أكيد أم ممكن أم مستحيل؟",desc:"ثلاثة أكياس أولاً، ثم أسئلة بكرات ملونة قليلة وتعليل بعد كل إجابة.",term:"فصل أول"},
+    {n:4,title:"أكثر احتمالاً وأقل احتمالاً",goal:"أقارن الكرات وأعرف الأكثر والأقل احتمالاً",desc:"انظر إلى الكرات وقارن: أي لون أكثر احتمالاً؟",term:"فصل أول"},
+    {n:5,title:"تمثيل البيانات وقراءتها",goal:"أعدّ الصور وأقرأ الجدول",desc:"جدول صور بسيط: عدّ واقرأ وقارن بين الفواكه والألوان.",term:"فصل أول"},
+    {n:6,title:"النقود والزمن",goal:"أعدّ النقود وأقرأ الساعة",desc:"ريالات وهللات، والساعة الكاملة والنصف بصور واضحة.",term:"فصل ثانٍ ـ اختياري"},
+    {n:7,title:"الكسور البسيطة",goal:"أعرف النصف والثلث والربع",desc:"النصف والثلث والربع بصور ملونة.",term:"فصل ثانٍ ـ اختياري"},
+    {n:8,title:"الأعداد حتى ١٠٠٠",goal:"أعرف المئات والعشرات والآحاد",desc:"مئات وعشرات وآحاد، ومقارنة وأنماط سهلة.",term:"فصل ثانٍ ـ اختياري"},
+    {n:9,title:"الأشكال الهندسية والقياس",goal:"أعرف الشكل وأقيس الطول",desc:"مربع ودائرة ومثلث ومستطيل بأضلاعها ورؤوسها، وقياس الطول بالسنتيمتر.",term:"فصل ثانٍ ـ اختياري"},
+    {n:10,title:"مسائل من حياتي",goal:"أختار العملية ثم أحسب الناتج",desc:"مسائل قصيرة من حياتك بالصور: تفاح وأقلام وريالات، جمع وطرح ضمن ٢٠.",term:"فصل أول"},
+    {n:11,title:"الأنماط",goal:"ألاحظ النمط وأكمل ما يأتي بعده",desc:"أنماط أشكال وألوان، وأعداد تقفز: ٢، ٤، ٦… أكمل التالي.",term:"فصل أول"},
+    {n:12,title:"أقارن وأرتّب",goal:"أقارن الأعداد وأرتّبها على خط الأعداد",desc:"أكبر وأصغر، وعلامتا > و<، وترتيب ثلاثة أعداد حتى ١٠٠.",term:"فصل أول"},
+    {n:13,title:"أقرأ الصور والأعمدة",goal:"أعدّ الصور والأعمدة وأقرأ الأكثر والأقل",desc:"جدول صور وأعمدة ملونة: عدّ وقارن واجمع.",term:"فصل أول"}
   ]}
 };
 var CAT_LABELS={
@@ -1268,6 +1491,7 @@ function loadState(){
       if(s.scope==="stage"||s.scope==="question")settings.scope=s.scope;
       if(typeof s.sound==="boolean")settings.sound=s.sound;
       if(typeof s.vibration==="boolean")settings.vibration=s.vibration;
+      if(s.level==="grade2"||s.level==="wide")settings.level=s.level;
     }
     if(Array.isArray(data.teacherWords)){
       var seen={};
@@ -1290,7 +1514,7 @@ function loadState(){
       Object.keys(data.progress).forEach(function(k){
         var m=k.match(/^(arabic|math)-([1-9])$/);
         if(!m)return;
-        var maxStage=(m[1]==="arabic")?6:4;
+        var maxStage=(m[1]==="arabic")?8:9;
         if(parseInt(m[2],10)>maxStage)return;
         var stars=parseInt(data.progress[k],10);
         if(stars>=1&&stars<=3)clean[k]=stars;
@@ -1631,17 +1855,17 @@ function makeOptions(correct,distractors){
   return shuffle(opts);
 }
 function buildArabic1(){
-  var sunWords=sample(pool1("sun"),15),moonWords=sample(pool1("moon"),15);
-  var qs=[],si=0,mi=0;
-  for(var i=0;i<5;i++){
-    qs.push({tag:"اللام الشمسية والقمرية",
-      promptHtml:"اختر الكلمة التي لامها <b>شمسية</b>:",
-      options:makeOptions(sunWords[si++],[moonWords[mi++],moonWords[mi++]])});
-    qs.push({tag:"اللام الشمسية والقمرية",
-      promptHtml:"اختر الكلمة التي لامها <b>قمرية</b>:",
-      options:makeOptions(moonWords[mi++],[sunWords[si++],sunWords[si++]])});
-  }
-  return shuffle(qs);
+  var sunWords=sample(pool1("sun"),5),moonWords=sample(pool1("moon"),5);
+  var items=sunWords.map(function(w){return{word:w,sun:true};})
+    .concat(moonWords.map(function(w){return{word:w,sun:false};}));
+  return shuffle(items).map(function(it){
+    return {tag:"اقرأ ثم اختر",
+      promptHtml:"اقرأ الكلمة بصوت عالٍ:<span class=\"read-word\">"+esc(it.word)+"</span>هل اللام فيها شمسية أم قمرية؟",
+      options:makeOptions(it.sun?"لام شمسية":"لام قمرية",[it.sun?"لام قمرية":"لام شمسية"]),
+      why:it.sun?"في «"+it.word+"» لا ننطق اللام، ونشدّد الحرف الذي بعدها، فهي لام شمسية."
+                 :"في «"+it.word+"» ننطق اللام بوضوح، فهي لام قمرية.",
+      hint:"انطق الكلمة ببطء: هل تسمع صوت اللام؟"};
+  });
 }
 function buildArabic2(){
   var cats={open:pool2("open"),closed:pool2("closed"),ha:pool2("ha")};
@@ -1708,30 +1932,32 @@ function buildArabic6(){
 }
 function buildArabic5(){
   var qs=[];
+  var interrogPool=isGrade2()?INTERROG.filter(function(x){return ["مَن","ما","أين","متى","كم","هل"].indexOf(x.tool)>=0;}):INTERROG;
+  var conjPool=isGrade2()?CONJ.filter(function(x){return ["الواو (و)","الفاء (ف)","ثم"].indexOf(x.tool)>=0;}):CONJ;
   /* 3 interrogative */
-  sample(INTERROG,3).forEach(function(it,idx){
+  sample(interrogPool,3).forEach(function(it,idx){
     if(idx===0){
       var meanings=[];
-      INTERROG.forEach(function(x){if(x.meaning!==it.meaning&&meanings.indexOf(x.meaning)<0)meanings.push(x.meaning);});
+      interrogPool.forEach(function(x){if(x.meaning!==it.meaning&&meanings.indexOf(x.meaning)<0)meanings.push(x.meaning);});
       qs.push({tag:"أدوات الاستفهام",
         promptHtml:"على ماذا تدل أداة الاستفهام <span class=\"big-word\">"+esc(it.tool)+"</span>؟",
         options:makeOptions(it.meaning,sample(meanings,2))});
     }else{
-      var others2=sample(INTERROG.filter(function(x){return x.tool!==it.tool;}),2);
+      var others2=sample(interrogPool.filter(function(x){return x.tool!==it.tool;}),2);
       qs.push({tag:"أدوات الاستفهام",
         promptHtml:"اختر أداة الاستفهام المناسبة:<br><span class=\"big-word\">"+esc(it.sentence)+"</span>",
         options:makeOptions(it.tool,others2.map(function(o){return o.tool;}))});
     }
   });
   /* 3 conjunction */
-  sample(CONJ,3).forEach(function(it,idx){
+  sample(conjPool,3).forEach(function(it,idx){
     if(idx===0){
-      var others=sample(CONJ.filter(function(x){return x!==it;}),2);
+      var others=sample(conjPool.filter(function(x){return x!==it;}),2);
       qs.push({tag:"حروف العطف",
         promptHtml:"ماذا يعني حرف العطف <span class=\"big-word\">"+esc(it.tool)+"</span>؟",
         options:makeOptions(it.meaning,others.map(function(o){return o.meaning;}))});
     }else{
-      var others2=sample(CONJ.filter(function(x){return x.tool!==it.tool;}),2);
+      var others2=sample(conjPool.filter(function(x){return x.tool!==it.tool;}),2);
       var short=function(t){return t.replace(/\s*\(.*\)/,"");};
       qs.push({tag:"حروف العطف",
         promptHtml:"اختر حرف العطف المناسب:<br><span class=\"big-word\">"+esc(it.sentence)+"</span>",
@@ -1755,6 +1981,12 @@ function buildArabic5(){
           promptHtml:"ما "+kinds[target]+" كلمة <span class=\"big-word\">"+esc(tr[0])+"</span>؟",
           options:makeOptions(tr[target],others.map(function(o){return o[target];}))});
       }
+    }else if(isGrade2()){
+      var targetG=pick([1,2]);
+      var othersG=sample(NUMBER_TRIPLES.filter(function(x){return x!==tr;}),2);
+      qs.push({tag:"المفرد والمثنى والجمع",
+        promptHtml:"ما "+kinds[targetG]+" كلمة <span class=\"big-word\">"+esc(tr[0])+"</span>؟",
+        options:makeOptions(tr[targetG],othersG.map(function(o){return o[targetG];}))});
     }else{
       var target2=idx===2?1:2;
       var ans=tr[target2],alts=[];
@@ -1773,6 +2005,7 @@ function buildArabic5(){
    No hundreds or higher places anywhere in these two stages. */
 var PLACES=["الآحاد","العشرات"];
 function buildMath1(){
+  if(isGrade2())return buildMath1G2();
   var qs=[],used={};
   while(qs.length<10){
     var tens=randInt(1,9),ones=randInt(0,9);
@@ -1831,6 +2064,7 @@ function mathSubPair(twoDigitSecond){
   return {a:aTens*10+aOnes,b:bTens*10+bOnes};
 }
 function buildMath2(){
+  if(isGrade2())return buildMath2G2();
   var qs=[],used={};
   var kinds=["add21","add22","sub21","sub22","add21","add22","sub21","sub22","missingAdd","missingSub"];
   var ki=0,guard=0;
@@ -1866,8 +2100,16 @@ function dotsHtml(color,n){
 }
 var COLOR_AR={red:"حمراء",blue:"زرقاء",green:"خضراء",yellow:"صفراء",white:"بيضاء"};
 function buildMath3(){
+  if(isGrade2())return buildMath3G2();
   var qs=[],used={};
   function add(q){var k=q.promptHtml+q.options.map(function(o){return o.text;}).join("|");if(!used[k]){used[k]=1;qs.push(q);}}
+  /* the key example: 5 red + 1 green — green is possible, never impossible */
+  add({tag:"أكيد وممكن ومستحيل",
+    promptHtml:"كيس فيه 5 كرات حمراء وكرة واحدة خضراء. "+dotsHtml("red",5)+dotsHtml("green",1)+
+      "<br>نسحب كرة واحدة. حدث «سحب كرة خضراء» هو:",
+    options:makeOptions("ممكن",["أكيد","مستحيل"]),
+    why:"توجد كرة خضراء واحدة، فقد تخرج وقد لا تخرج؛ فهو ممكن وليس مستحيلًا. وسحب الحمراء ممكن أيضًا وأكثر احتمالاً.",
+    hint:"هل توجد كرة خضراء في الكيس؟"});
   var guard=0;
   while(qs.length<10&&guard++<300){
     var type=pick(["bagPossible","bagImpossible","bagClassify","dice","spinner"]);
@@ -1878,41 +2120,57 @@ function buildMath3(){
       var desc="كيس فيه "+n1+" كرات "+COLOR_AR[cols[0]]+" و"+n2+" كرات "+COLOR_AR[cols[1]]+". "+dotsHtml(cols[0],n1)+dotsHtml(cols[1],n2);
       if(type==="bagPossible"){
         var absent2=pick(["red","blue","green","yellow","white"].filter(function(c){return cols.indexOf(c)<0&&c!==absent;}));
-        add({tag:"ممكن وغير ممكن",promptHtml:desc+"<br>أي حدث <b>ممكن</b> عند سحب كرة واحدة؟",
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:desc+"<br>أي حدث <b>ممكن</b> عند سحب كرة واحدة؟",
           options:makeOptions("سحب كرة "+COLOR_AR[cols[0]],
-            ["سحب كرة "+COLOR_AR[absent],"سحب كرة "+COLOR_AR[absent2]])});
+            ["سحب كرة "+COLOR_AR[absent],"سحب كرة "+COLOR_AR[absent2]]),
+          why:"الكرة "+COLOR_AR[cols[0]]+" موجودة في الكيس، فقد تخرج وقد تخرج غيرها؛ فهو حدث ممكن.",
+          hint:"ابحث عن لون موجود فعلاً في الكيس."});
       }else{
-        add({tag:"ممكن وغير ممكن",promptHtml:desc+"<br>أي حدث <b>غير ممكن</b> عند سحب كرة واحدة؟",
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:desc+"<br>أي حدث <b>مستحيل</b> عند سحب كرة واحدة؟",
           options:makeOptions("سحب كرة "+COLOR_AR[absent],
-            ["سحب كرة "+COLOR_AR[cols[0]],"سحب كرة "+COLOR_AR[cols[1]]])});
+            ["سحب كرة "+COLOR_AR[cols[0]],"سحب كرة "+COLOR_AR[cols[1]]]),
+          why:"لا توجد كرة "+COLOR_AR[absent]+" في الكيس، فلن تخرج أبدًا؛ فهو حدث مستحيل.",
+          hint:"ابحث عن لون لا يوجد في الكيس أبدًا."});
       }
     }else if(type==="bagClassify"){
       var c1=pick(["red","blue","green"]),n=randInt(2,7);
       var mode=pick(["certain","impossible","possible"]);
       var other=pick(["red","blue","green","yellow"].filter(function(c){return c!==c1;}));
-      var desc2,event,ans;
+      var desc2,event,ans,why2;
       if(mode==="certain"){desc2="كيس فيه "+n+" كرات "+COLOR_AR[c1]+" فقط. "+dotsHtml(c1,n);
-        event="سحب كرة "+COLOR_AR[c1];ans="مؤكد";}
+        event="سحب كرة "+COLOR_AR[c1];ans="أكيد";
+        why2="كل الكرات "+COLOR_AR[c1]+"، فالكرة المسحوبة "+COLOR_AR[c1]+" دائمًا؛ فهو حدث أكيد.";}
       else if(mode==="impossible"){desc2="كيس فيه "+n+" كرات "+COLOR_AR[c1]+" فقط. "+dotsHtml(c1,n);
-        event="سحب كرة "+COLOR_AR[other];ans="غير ممكن";}
+        event="سحب كرة "+COLOR_AR[other];ans="مستحيل";
+        why2="لا توجد كرة "+COLOR_AR[other]+" في الكيس، فلن تخرج أبدًا؛ فهو حدث مستحيل.";}
       else{var m=randInt(1,5);desc2="كيس فيه "+n+" كرات "+COLOR_AR[c1]+" و"+m+" كرات "+COLOR_AR[other]+". "+dotsHtml(c1,n)+dotsHtml(other,m);
-        event="سحب كرة "+COLOR_AR[c1];ans="ممكن";}
-      add({tag:"ممكن وغير ممكن",promptHtml:desc2+"<br>حدث «"+event+"» هو حدث:",
-        options:makeOptions(ans,["ممكن","غير ممكن","مؤكد"].filter(function(x){return x!==ans;}))});
+        event="سحب كرة "+COLOR_AR[c1];ans="ممكن";
+        why2="في الكيس لونان، فقد تخرج كرة "+COLOR_AR[c1]+" وقد تخرج غيرها؛ فهو حدث ممكن وليس أكيدًا.";}
+      add({tag:"أكيد وممكن ومستحيل",promptHtml:desc2+"<br>حدث «"+event+"» هو حدث:",
+        options:makeOptions(ans,["أكيد","ممكن","مستحيل"].filter(function(x){return x!==ans;})),
+        why:why2,hint:"انظر: هل كل الكرات بلون واحد، أم توجد ألوان أخرى؟"});
     }else if(type==="dice"){
       var mode2=pick(["impossible","possible","certain","classify"]);
       if(mode2==="impossible"){
-        add({tag:"ممكن وغير ممكن",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، أي حدث <b>غير ممكن</b>؟",
-          options:makeOptions("ظهور العدد 7",["ظهور عدد زوجي","ظهور العدد 3"])});
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، أي حدث <b>مستحيل</b>؟",
+          options:makeOptions("ظهور العدد 7",["ظهور عدد زوجي","ظهور العدد 3"]),
+          why:"أوجه النرد من 1 إلى 6، فلا يوجد وجه 7؛ فظهوره مستحيل.",
+          hint:"ما أكبر عدد على حجر النرد؟"});
       }else if(mode2==="possible"){
-        add({tag:"ممكن وغير ممكن",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، أي حدث <b>ممكن</b>؟",
-          options:makeOptions("ظهور عدد فردي",["ظهور العدد 8","ظهور العدد 0"])});
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، أي حدث <b>ممكن</b>؟",
+          options:makeOptions("ظهور عدد فردي",["ظهور العدد 8","ظهور العدد 0"]),
+          why:"في النرد أعداد فردية (1 و3 و5)، فقد تظهر وقد لا تظهر؛ فهو حدث ممكن.",
+          hint:"ابحث عن حدث يوجد فعلاً على أوجه النرد."});
       }else if(mode2==="certain"){
-        add({tag:"ممكن وغير ممكن",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، أي حدث <b>مؤكد</b>؟",
-          options:makeOptions("ظهور عدد أقل من 7",["ظهور العدد 6","ظهور عدد زوجي"])});
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، أي حدث <b>أكيد</b>؟",
+          options:makeOptions("ظهور عدد أقل من 7",["ظهور العدد 6","ظهور عدد زوجي"]),
+          why:"كل أوجه النرد (1 إلى 6) أقل من 7، فيحدث دائمًا؛ فهو حدث أكيد.",
+          hint:"ابحث عن حدث يحدث في كل رمية مهما كان الوجه."});
       }else{
-        add({tag:"ممكن وغير ممكن",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، حدث «ظهور العدد 9» هو حدث:",
-          options:makeOptions("غير ممكن",["ممكن","مؤكد"])});
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:"عند رمي حجر نرد (أوجهه من 1 إلى 6)، حدث «ظهور العدد 9» هو حدث:",
+          options:makeOptions("مستحيل",["أكيد","ممكن"]),
+          why:"لا يوجد وجه 9 على النرد، فلن يظهر أبدًا؛ فهو حدث مستحيل.",
+          hint:"هل يوجد وجه 9 على حجر النرد؟"});
       }
     }else{
       var cols2=sample(["red","blue","green","yellow"],3);
@@ -1921,19 +2179,24 @@ function buildMath3(){
       var desc3="قرص دوّار أقسامه: "+cols2.map(function(c,i){return counts[i]+" "+COLOR_AR[c];}).join("، ")+". "+
         cols2.map(function(c,i){return dotsHtml(c,counts[i]);}).join("");
       if(Math.random()<.5){
-        add({tag:"ممكن وغير ممكن",promptHtml:desc3+"<br>عند تدوير القرص، أي حدث <b>غير ممكن</b>؟",
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:desc3+"<br>عند تدوير القرص، أي حدث <b>مستحيل</b>؟",
           options:makeOptions("الوقوف على اللون "+COLOR_AR[absent3],
-            ["الوقوف على اللون "+COLOR_AR[cols2[0]],"الوقوف على اللون "+COLOR_AR[cols2[1]]])});
+            ["الوقوف على اللون "+COLOR_AR[cols2[0]],"الوقوف على اللون "+COLOR_AR[cols2[1]]]),
+          why:"اللون "+COLOR_AR[absent3]+" غير موجود في القرص، فلن يقف عليه المؤشر أبدًا؛ فهو حدث مستحيل.",
+          hint:"ابحث عن لون غير موجود في القرص."});
       }else{
-        add({tag:"ممكن وغير ممكن",promptHtml:desc3+"<br>عند تدوير القرص، أي حدث <b>ممكن</b>؟",
+        add({tag:"أكيد وممكن ومستحيل",promptHtml:desc3+"<br>عند تدوير القرص، أي حدث <b>ممكن</b>؟",
           options:makeOptions("الوقوف على اللون "+COLOR_AR[cols2[2]],
-            ["الوقوف على اللون "+COLOR_AR[absent3],"الوقوف على لون غير موجود في القرص"])});
+            ["الوقوف على اللون "+COLOR_AR[absent3],"الوقوف على لون غير موجود في القرص"]),
+          why:"اللون "+COLOR_AR[cols2[2]]+" موجود في القرص، فقد يقف عليه المؤشر وقد لا يقف؛ فهو حدث ممكن.",
+          hint:"ابحث عن لون موجود فعلاً في القرص."});
       }
     }
   }
   return shuffle(qs).slice(0,10);
 }
 function buildMath4(){
+  if(isGrade2())return buildMath4G2();
   var qs=[],used={};
   function add(q){var k=q.promptHtml;if(!used[k]){used[k]=1;qs.push(q);}}
   var guard=0;
@@ -1977,6 +2240,959 @@ function buildMath4(){
   }
   return shuffle(qs).slice(0,10);
 }
+/* ============ Grade-2 (Saudi curriculum) + new stages ============ */
+function nearSmallOptions(ans,maxV){
+  var set=[ans],guard=0;
+  while(set.length<3&&guard++<80){
+    var v=ans+pick([1,-1,2,-2,10,-10]);
+    if(v>=0&&v<=(maxV||100)&&set.indexOf(v)<0)set.push(v);
+  }
+  return makeOptions(String(ans),set.slice(1).map(String));
+}
+function numPrompt(t){return "<span class=\"num-ltr big-word\">"+t+"</span>";}
+
+/* لغتي ٧: المذكر والمؤنث */
+var GENDER_PAIRS=[["أب","أم"],["أخ","أخت"],["معلم","معلمة"],["طالب","طالبة"],["ولد","بنت"],
+  ["جد","جدة"],["خال","خالة"],["عم","عمة"],["طبيب","طبيبة"],["مهندس","مهندسة"]];
+var GENDER_MASC=["حصان","جمل","قلم","كتاب","باب","كرسي"];
+var GENDER_FEM=["مدرسة","شجرة","سيارة","حديقة","نافذة","قطة"];
+function buildArabic7(){
+  var qs=[];
+  var pairs=sample(GENDER_PAIRS,6);
+  pairs.forEach(function(pr,i){
+    if(i<2){
+      qs.push({tag:"المذكر والمؤنث",
+        promptHtml:"كلمة <span class=\"big-word\">"+pr[0]+"</span> هي:",
+        options:makeOptions("مذكر",["مؤنث","مثنى"])});
+      qs.push({tag:"المذكر والمؤنث",
+        promptHtml:"كلمة <span class=\"big-word\">"+pr[1]+"</span> هي:",
+        options:makeOptions("مؤنث",["مذكر","جمع"])});
+    }else if(i<4){
+      var others=sample(GENDER_PAIRS.filter(function(x){return x!==pr;}),2);
+      qs.push({tag:"المذكر والمؤنث",
+        promptHtml:"ما مؤنث كلمة <span class=\"big-word\">"+pr[0]+"</span>؟",
+        options:makeOptions(pr[1],others.map(function(o){return o[1];}))});
+    }else{
+      var others2=sample(GENDER_PAIRS.filter(function(x){return x!==pr;}),2);
+      qs.push({tag:"المذكر والمؤنث",
+        promptHtml:"ما مذكر كلمة <span class=\"big-word\">"+pr[1]+"</span>؟",
+        options:makeOptions(pr[0],others2.map(function(o){return o[0];}))});
+    }
+  });
+  var masc=sample(GENDER_MASC,2),fem=sample(GENDER_FEM,2);
+  qs.push({tag:"المذكر والمؤنث",promptHtml:"اختر الكلمة <b>المذكرة</b>:",
+    options:makeOptions(masc[0],[fem[0],fem[1]])});
+  qs.push({tag:"المذكر والمؤنث",promptHtml:"اختر الكلمة <b>المؤنثة</b>:",
+    options:makeOptions(fem[0],[masc[0],masc[1]])});
+  return shuffle(qs).slice(0,10);
+}
+
+/* لغتي ٨: أسماء الإشارة وهمزة القطع والوصل (بسيط) */
+var DEMO_ITEMS=[
+  {word:"كتاب",ans:"هذا"},{word:"قلم",ans:"هذا"},{word:"طالب",ans:"هذا"},{word:"باب",ans:"هذا"},
+  {word:"مدرسة",ans:"هذه"},{word:"شجرة",ans:"هذه"},{word:"سيارة",ans:"هذه"},{word:"طالبة",ans:"هذه"},
+  {word:"طلاب",ans:"هؤلاء"},{word:"معلمون",ans:"هؤلاء"},{word:"أصدقاء",ans:"هؤلاء"}
+];
+var HAMZA_QAT=["أكلَ","أخذَ","أسد","أرنب","أحمد","أمي","أبي"];
+var HAMZA_WASL=["اكتب","العب","اشرب","افتح","استمع","المدرسة","الكتاب","القلم"];
+function buildArabic8(){
+  var qs=[];
+  sample(DEMO_ITEMS,5).forEach(function(it){
+    qs.push({tag:"أسماء الإشارة",
+      promptHtml:"اختر اسم الإشارة المناسب:<br><span class=\"big-word\">___ "+it.word+"</span>",
+      options:makeOptions(it.ans,["هذا","هذه","هؤلاء"].filter(function(x){return x!==it.ans;}))});
+  });
+  var qat=sample(HAMZA_QAT,5),wasl=sample(HAMZA_WASL,5);
+  for(var i=0;i<3;i++){
+    qs.push({tag:"همزة القطع والوصل",
+      promptHtml:"اختر الكلمة التي همزتها <b>همزة قطع</b> (تُنطق دائمًا):",
+      options:makeOptions(qat[i],[wasl[i],wasl[(i+1)%5]])});
+  }
+  for(var j=0;j<2;j++){
+    qs.push({tag:"همزة القطع والوصل",
+      promptHtml:"اختر الكلمة التي همزتها <b>همزة وصل</b>:",
+      options:makeOptions(wasl[j+2],[qat[j+3],qat[(j+4)%5]])});
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* رياضيات صف ثانٍ ١: قيمة منزلية ومقارنة وترتيب وأنماط حتى ١٠٠ */
+function buildMath1G2(){
+  var qs=[],used={};
+  function add(q){if(!used[q.promptHtml]){used[q.promptHtml]=1;qs.push(q);}}
+  var guard=0;
+  while(qs.length<10&&guard++<300){
+    var type=pick(["place","value","compare","order","pattern","tensOnes"]);
+    if(type==="place"||type==="value"){
+      var tens=randInt(1,9),ones=randInt(1,9),num=tens*10+ones,pos=randInt(0,1);
+      var digit=pos===1?tens:ones,str=String(num),idx=pos===1?0:1;
+      var shown=str.slice(0,idx)+"<span class=\"underlined\">"+str[idx]+"</span>"+str.slice(idx+1);
+      if(type==="place"){
+        add({tag:"القيمة المنزلية حتى ١٠٠",
+          promptHtml:"في العدد "+numPrompt(shown)+" الرقم الذي تحته خط في منزلة:",
+          options:makeOptions(PLACES[pos],[PLACES[1-pos],"المئات"])});
+      }else{
+        var val=pos===1?digit*10:digit;
+        add({tag:"القيمة المنزلية حتى ١٠٠",
+          promptHtml:"في العدد "+numPrompt(shown)+" ما قيمة الرقم الذي تحته خط؟",
+          options:nearSmallOptions(val,100)});
+      }
+    }else if(type==="compare"){
+      var a=randInt(11,99),b=randInt(11,99);
+      if(a===b)continue;
+      var big=Math.max(a,b),small=Math.min(a,b),askBig=Math.random()<.5;
+      var other=askBig?small:big,third=other+(askBig?-3:3);
+      if(third<1||third>100||third===(askBig?big:small))continue;
+      add({tag:"مقارنة الأعداد",
+        promptHtml:"أي عدد هو <b>"+(askBig?"الأكبر":"الأصغر")+"</b>؟",
+        options:makeOptions(String(askBig?big:small),[String(other),String(third)])});
+    }else if(type==="order"){
+      var n=randInt(12,97),after=Math.random()<.5;
+      add({tag:"ترتيب الأعداد",
+        promptHtml:"ما العدد الذي يأتي <b>"+(after?"بعد":"قبل")+"</b> العدد "+numPrompt(n)+" مباشرة؟",
+        options:nearSmallOptions(after?n+1:n-1,100)});
+    }else if(type==="pattern"){
+      var step=pick([2,5,10]),start=step===10?randInt(1,5)*10:randInt(1,20);
+      var seq=[start,start+step,start+2*step],ans=start+3*step;
+      if(ans>100)continue;
+      add({tag:"الأنماط",
+        promptHtml:"أكمل النمط:<br>"+numPrompt(seq.join(" ، ")+" ، ؟"),
+        options:nearSmallOptions(ans,100)});
+    }else{
+      var t2=randInt(1,9),o2=randInt(0,9),num2=t2*10+o2;
+      if(Math.random()<.5){
+        add({tag:"الآحاد والعشرات",
+          promptHtml:"العدد "+numPrompt(num2)+" فيه كم عشرة؟",
+          options:nearSmallOptions(t2,20)});
+      }else{
+        add({tag:"الآحاد والعشرات",
+          promptHtml:numPrompt(t2+" عشرات و"+o2+" آحاد")+"<br>ما هذا العدد؟",
+          options:nearSmallOptions(num2,100)});
+      }
+    }
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* رياضيات صف ثانٍ ٢: طرائق الجمع والطرح بأعداد صغيرة */
+function buildMath2G2(){
+  var qs=[],used={};
+  function add(tag,prompt,ans){
+    if(used[prompt])return;used[prompt]=1;
+    qs.push({tag:tag,promptHtml:prompt,options:nearSmallOptions(ans,30)});
+  }
+  var guard=0;
+  while(qs.length<10&&guard++<300){
+    var type=pick(["countOn","double","makeTen","countBack","relation","missing","tens"]);
+    if(type==="countOn"){
+      var a=randInt(5,9),b=randInt(2,6);
+      add("العد التصاعدي","ابدأ من "+a+" وعدّ تصاعديًا:<br>"+numPrompt(a+" + "+b+" = ؟"),a+b);
+    }else if(type==="double"){
+      var d=randInt(3,9);
+      add("جمع العدد ونفسه","اجمع العدد ونفسه:<br>"+numPrompt(d+" + "+d+" = ؟"),d+d);
+    }else if(type==="makeTen"){
+      var a2=randInt(7,9),b2=randInt(11-a2,9);
+      add("تكوين العشرة","كوّن عشرة أولاً ثم أكمل:<br>"+numPrompt(a2+" + "+b2+" = ؟"),a2+b2);
+    }else if(type==="countBack"){
+      var a3=randInt(9,15),b3=randInt(2,7);
+      add("العد التنازلي","ابدأ من "+a3+" وعدّ تنازليًا:<br>"+numPrompt(a3+" − "+b3+" = ؟"),a3-b3);
+    }else if(type==="relation"){
+      var x=randInt(4,9),y=randInt(3,6),sum=x+y;
+      if(Math.random()<.5){
+        add("العلاقة بين الجمع والطرح",
+          "إذا كان "+numPrompt(x+" + "+y+" = "+sum)+"<br>فما ناتج "+numPrompt(sum+" − "+y+" = ؟"),x);
+      }else{
+        add("العلاقة بين الجمع والطرح",
+          "إذا كان "+numPrompt(sum+" − "+x+" = "+y)+"<br>فما ناتج "+numPrompt(y+" + "+x+" = ؟"),sum);
+      }
+    }else if(type==="missing"){
+      var a4=randInt(4,9),m=randInt(2,7);
+      if(Math.random()<.5){
+        add("العدد المفقود","ما العدد المفقود؟<br>"+numPrompt(a4+" + □ = "+(a4+m)),m);
+      }else{
+        add("العدد المفقود","ما العدد المفقود؟<br>"+numPrompt((a4+m)+" − □ = "+a4),m);
+      }
+    }else{
+      var t=randInt(2,8)*10,o=randInt(1,9);
+      if(Math.random()<.5){
+        add("جمع العشرات","احسب:<br>"+numPrompt(t+" + "+o+" = ؟"),t+o);
+      }else{
+        add("طرح العشرات","احسب:<br>"+numPrompt((t+o)+" − "+o+" = ؟"),t);
+      }
+    }
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* رياضيات صف ثانٍ ٣: أكيد وممكن ومستحيل ـ كرات قليلة وصور واضحة */
+function bagHtml(colsCounts){
+  var h="<span class=\"color-rows\">";
+  colsCounts.forEach(function(cc){
+    h+=cc[1]+" كرات "+COLOR_AR[cc[0]]+" "+dotsHtml(cc[0],cc[1])+"<br>";
+  });
+  return h+"</span>";
+}
+function buildMath3G2(){
+  var qs=[],used={};
+  function add(q){var k=q.promptHtml+q.options.map(function(o){return o.text;}).join("|");
+    if(!used[k]){used[k]=1;qs.push(q);}}
+  var everyday=[
+    {event:"تشرق الشمس في الصباح",ans:"أكيد",why:"الشمس تشرق كل صباح، فيحدث دائمًا؛ فهو أكيد."},
+    {event:"يطير السمك في السماء",ans:"مستحيل",why:"السمك يعيش في الماء ولا يطير في السماء أبدًا؛ فهو مستحيل."},
+    {event:"ينزل المطر اليوم",ans:"ممكن",why:"المطر قد ينزل اليوم وقد لا ينزل؛ فهو ممكن."},
+    {event:"ألعب مع صديقي اليوم",ans:"ممكن",why:"قد ألعب مع صديقي اليوم وقد لا ألعب؛ فهو ممكن."}
+  ];
+  sample(everyday,2).forEach(function(ev){
+    add({tag:"أكيد وممكن ومستحيل",
+      promptHtml:"حدث: «"+ev.event+"»<br>هذا الحدث:",
+      options:makeOptions(ev.ans,["أكيد","ممكن","مستحيل"].filter(function(x){return x!==ev.ans;})),
+      why:ev.why,hint:"فكّر: هل يحدث دائمًا، أم أبدًا، أم أحيانًا؟"});
+  });
+  /* the key example: 5 red + 1 green */
+  add({tag:"أكيد وممكن ومستحيل",
+    promptHtml:"كيس فيه:"+bagHtml([["red",5],["green",1]])+
+      "نسحب كرة واحدة. حدث «سحب كرة خضراء» هو:",
+    options:makeOptions("ممكن",["أكيد","مستحيل"]),
+    why:"توجد كرة خضراء واحدة، فقد تخرج وقد لا تخرج؛ فهو ممكن وليس مستحيلًا.",
+    hint:"هل توجد كرة خضراء في الكيس؟"});
+  add({tag:"أكيد وممكن ومستحيل",
+    promptHtml:"كيس فيه:"+bagHtml([["red",5],["green",1]])+
+      "نسحب كرة واحدة. حدث «سحب كرة حمراء» هو:",
+    options:makeOptions("ممكن",["أكيد","مستحيل"]),
+    why:"الحمراء أكثر، فسحبها ممكن وأكثر احتمالاً، لكنه ليس أكيدًا لأن الخضراء قد تخرج.",
+    hint:"هل كل الكرات حمراء، أم توجد كرة بلون آخر؟"});
+  var guard=0;
+  while(qs.length<10&&guard++<300){
+    var cols=sample(["red","blue","green","yellow"],2);
+    var absent=pick(["red","blue","green","yellow","white"].filter(function(c){return cols.indexOf(c)<0;}));
+    var mode=pick(["certain","impossible","possible","choosePossible","chooseImpossible"]);
+    if(mode==="certain"||mode==="impossible"){
+      var n=randInt(2,4);
+      var eventColor=mode==="certain"?cols[0]:absent;
+      add({tag:"أكيد وممكن ومستحيل",
+        promptHtml:"كيس فيه:"+bagHtml([[cols[0],n]])+
+          "نسحب كرة واحدة. حدث «سحب كرة "+COLOR_AR[eventColor]+"» هو:",
+        options:makeOptions(mode==="certain"?"أكيد":"مستحيل",
+          mode==="certain"?["ممكن","مستحيل"]:["أكيد","ممكن"]),
+        why:mode==="certain"
+          ?"كل الكرات "+COLOR_AR[cols[0]]+"، فالكرة المسحوبة "+COLOR_AR[cols[0]]+" دائمًا؛ فهو أكيد."
+          :"لا توجد كرة "+COLOR_AR[absent]+" في الكيس، فلن تخرج أبدًا؛ فهو مستحيل.",
+        hint:"انظر إلى ألوان الكرات في الكيس كلها."});
+    }else if(mode==="possible"){
+      var n1=randInt(1,3),n2=randInt(1,3);
+      add({tag:"أكيد وممكن ومستحيل",
+        promptHtml:"كيس فيه:"+bagHtml([[cols[0],n1],[cols[1],n2]])+
+          "نسحب كرة واحدة. حدث «سحب كرة "+COLOR_AR[cols[0]]+"» هو:",
+        options:makeOptions("ممكن",["أكيد","مستحيل"]),
+        why:"في الكيس لونان، فقد تخرج كرة "+COLOR_AR[cols[0]]+" وقد تخرج غيرها؛ فهو ممكن وليس أكيدًا.",
+        hint:"هل كل الكرات بلون واحد، أم توجد كرة بلون آخر؟"});
+    }else if(mode==="choosePossible"){
+      var m1=randInt(1,3),m2=randInt(1,3);
+      var absent2=pick(["red","blue","green","yellow","white"].filter(function(c){return cols.indexOf(c)<0&&c!==absent;}));
+      add({tag:"أكيد وممكن ومستحيل",
+        promptHtml:"كيس فيه:"+bagHtml([[cols[0],m1],[cols[1],m2]])+
+          "نسحب كرة واحدة. أي حدث <b>ممكن</b>؟",
+        options:makeOptions("سحب كرة "+COLOR_AR[cols[0]],
+          ["سحب كرة "+COLOR_AR[absent],"سحب كرة "+COLOR_AR[absent2]]),
+        why:"الكرة "+COLOR_AR[cols[0]]+" موجودة في الكيس، فقد تخرج وقد تخرج غيرها؛ فهو ممكن.",
+        hint:"ابحث عن لون موجود فعلاً في الكيس."});
+    }else{
+      var k1=randInt(1,3),k2=randInt(1,3);
+      add({tag:"أكيد وممكن ومستحيل",
+        promptHtml:"كيس فيه:"+bagHtml([[cols[0],k1],[cols[1],k2]])+
+          "نسحب كرة واحدة. أي حدث <b>مستحيل</b>؟",
+        options:makeOptions("سحب كرة "+COLOR_AR[absent],
+          ["سحب كرة "+COLOR_AR[cols[0]],"سحب كرة "+COLOR_AR[cols[1]]]),
+        why:"لا توجد كرة "+COLOR_AR[absent]+" في الكيس، فلن تخرج أبدًا؛ فهو مستحيل.",
+        hint:"ابحث عن لون لا يوجد في الكيس أبدًا."});
+    }
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* رياضيات صف ثانٍ ٤: أكثر وأقل احتمالاً ـ لونان وفرق واضح */
+function buildMath4G2(){
+  var qs=[],used={};
+  function add(q){if(!used[q.promptHtml]){used[q.promptHtml]=1;qs.push(q);}}
+  var guard=0;
+  while(qs.length<10&&guard++<300){
+    var cols=sample(["red","blue","green","yellow"],2);
+    var many=randInt(4,5),few=randInt(1,2);
+    var counts=Math.random()<.5?[many,few]:[few,many];
+    var askMost=Math.random()<.5;
+    var best=askMost?(counts[0]>counts[1]?0:1):(counts[0]<counts[1]?0:1);
+    add({tag:"أكثر وأقل احتمالاً",
+      promptHtml:"كيس فيه:"+bagHtml([[cols[0],counts[0]],[cols[1],counts[1]]])+
+        "نسحب كرة واحدة. سحب أي لون هو <b>"+(askMost?"الأكثر احتمالاً":"الأقل احتمالاً")+"</b>؟",
+      options:makeOptions("كرة "+COLOR_AR[cols[best]],
+        ["كرة "+COLOR_AR[cols[1-best]],"اللونان متساويان"]),
+      why:askMost
+        ?"كرات اللون "+COLOR_AR[cols[best]]+" أكثر ("+counts[best]+" مقابل "+counts[1-best]+")، فسحبها أكثر احتمالاً."
+        :"كرات اللون "+COLOR_AR[cols[best]]+" أقل ("+counts[best]+" مقابل "+counts[1-best]+")، فسحبها أقل احتمالاً، لكنه ممكن لأنها موجودة.",
+      hint:"عدّ كرات كل لون وقارن بينهما."});
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* فصل ثانٍ ٥: النقود والزمن */
+function coinHtml(v,small){return "<span class=\"coin"+(small?" small":"")+"\">"+v+"</span>";}
+function clockSvg(hour,half){
+  var hAng=((hour%12)+(half?.5:0))*30,mAng=half?180:0;
+  function hand(ang,len,w,color){
+    var r=ang*Math.PI/180;
+    return "<line x1=\"60\" y1=\"60\" x2=\""+(60+len*Math.sin(r)).toFixed(1)+"\" y2=\""+
+      (60-len*Math.cos(r)).toFixed(1)+"\" stroke=\""+color+"\" stroke-width=\""+w+
+      "\" stroke-linecap=\"round\"/>";
+  }
+  var ticks="";
+  for(var i=0;i<12;i++){
+    var r2=i*30*Math.PI/180;
+    ticks+="<circle cx=\""+(60+47*Math.sin(r2)).toFixed(1)+"\" cy=\""+(60-47*Math.cos(r2)).toFixed(1)+
+      "\" r=\""+(i%3===0?4:2.5)+"\" fill=\"#0d7a6a\"/>";
+  }
+  return "<svg class=\"qpic\" viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"ساعة تشير إلى "+
+    hour+(half?" ونصف":" تمامًا")+"\">"+
+    "<circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#ffffff\" stroke=\"#f2a81d\" stroke-width=\"6\"/>"+
+    ticks+hand(hAng,30,8,"#17332e")+hand(mAng,44,6,"#d64541")+
+    "<circle cx=\"60\" cy=\"60\" r=\"6\" fill=\"#17332e\"/></svg>";
+}
+function buildMath5(){
+  var qs=[],used={};
+  function add(q){if(!used[q.promptHtml]){used[q.promptHtml]=1;qs.push(q);}}
+  var guard=0;
+  while(qs.length<5&&guard++<200){
+    var type=pick(["sum","change","halala","count"]);
+    if(type==="sum"){
+      var a=pick([1,5,10]),b=pick([1,5,10]);
+      add({tag:"النقود",
+        promptHtml:"معك:"+coinHtml(a+" ريال")+coinHtml(b+" ريال")+"<br>كم معك كله؟",
+        options:makeOptions((a+b)+" ريال",[(a+b+1)+" ريال",Math.max(1,a+b-1)+" ريال"])});
+    }else if(type==="change"){
+      var price=randInt(2,8);
+      add({tag:"النقود",
+        promptHtml:"اشتريت قلمًا بـ"+price+" ريالات، ودفعت "+coinHtml("10 ريال")+
+          "<br>كم يرجع لك؟",
+        options:makeOptions((10-price)+" ريال",[(11-price)+" ريال",Math.max(0,9-price)+" ريال"])});
+    }else if(type==="halala"){
+      add({tag:"النقود",
+        promptHtml:"الريال الواحد فيه كم هللة؟"+coinHtml("1 ريال"),
+        options:makeOptions("100 هللة",["10 هللات","50 هللة"])});
+    }else{
+      var n=randInt(2,4);
+      var coins="";for(var i=0;i<n;i++)coins+=coinHtml("5 ريال");
+      add({tag:"النقود",
+        promptHtml:"عدّ النقود:"+coins+"<br>كم المجموع؟",
+        options:makeOptions((n*5)+" ريال",[(n*5+5)+" ريال",(n*5-5)+" ريال"])});
+    }
+  }
+  var hours=sample([1,2,3,4,5,6,7,8,9,10,11,12],5);
+  hours.forEach(function(h,i){
+    var half=i%2===1;
+    var ans=h+(half?" ونصف":" تمامًا");
+    var wrong1=h+(half?" تمامًا":" ونصف");
+    var wrong2=(h===12?1:h+1)+(half?" ونصف":" تمامًا");
+    add({tag:"الزمن",
+      promptHtml:"كم الساعة في الصورة؟"+clockSvg(h,half),
+      options:makeOptions(ans,[wrong1,wrong2])});
+  });
+  return shuffle(qs).slice(0,10);
+}
+
+/* فصل ثانٍ ٦: الكسور البسيطة بالصور */
+function fractionSvg(parts,colored){
+  var cx=60,cy=60,r=52,paths="";
+  for(var i=0;i<parts;i++){
+    var a1=(i/parts)*2*Math.PI-Math.PI/2,a2=((i+1)/parts)*2*Math.PI-Math.PI/2;
+    var x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    var fill=i<colored?"#f2a81d":"#ffffff";
+    if(parts===2){
+      paths+="<path d=\"M"+cx+" "+cy+" L"+x1.toFixed(1)+" "+y1.toFixed(1)+
+        " A"+r+" "+r+" 0 0 1 "+x2.toFixed(1)+" "+y2.toFixed(1)+" Z\" fill=\""+fill+
+        "\" stroke=\"#0d7a6a\" stroke-width=\"4\"/>";
+    }else{
+      paths+="<path d=\"M"+cx+" "+cy+" L"+x1.toFixed(1)+" "+y1.toFixed(1)+
+        " A"+r+" "+r+" 0 0 1 "+x2.toFixed(1)+" "+y2.toFixed(1)+" Z\" fill=\""+fill+
+        "\" stroke=\"#0d7a6a\" stroke-width=\"4\"/>";
+    }
+  }
+  return "<svg class=\"qpic\" viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"شكل مقسم إلى "+
+    parts+" أجزاء متساوية، الملون منها "+colored+"\">"+paths+"</svg>";
+}
+function buildMath6(){
+  var names={2:"النصف",3:"الثلث",4:"الربع"};
+  var qs=[];
+  [2,3,4,2,3,4].forEach(function(parts){
+    qs.push({tag:"الكسور البسيطة",
+      promptHtml:"ما الكسر الملون في الصورة؟"+fractionSvg(parts,1),
+      options:makeOptions(names[parts],
+        [2,3,4].filter(function(p){return p!==parts;}).map(function(p){return names[p];}))});
+  });
+  qs.push({tag:"الكسور البسيطة",
+    promptHtml:"النصف يعني جزءًا واحدًا من:",
+    options:makeOptions("جزأين متساويين",["ثلاثة أجزاء متساوية","أربعة أجزاء متساوية"])});
+  qs.push({tag:"الكسور البسيطة",
+    promptHtml:"الربع يعني جزءًا واحدًا من:",
+    options:makeOptions("أربعة أجزاء متساوية",["جزأين متساويين","ثلاثة أجزاء متساوية"])});
+  qs.push({tag:"الكسور البسيطة",
+    promptHtml:"قسمنا بيتزا إلى ٣ أجزاء متساوية وأخذنا جزءًا واحدًا. أخذنا:",
+    options:makeOptions("الثلث",["النصف","الربع"])});
+  qs.push({tag:"الكسور البسيطة",
+    promptHtml:"أي كسر أكبر: النصف أم الربع؟",
+    options:makeOptions("النصف",["الربع","متساويان"])});
+  return shuffle(qs).slice(0,10);
+}
+
+/* فصل ثانٍ ٧: الأعداد حتى ١٠٠٠ */
+function buildMath7(){
+  var qs=[],used={};
+  function add(q){if(!used[q.promptHtml]){used[q.promptHtml]=1;qs.push(q);}}
+  var guard=0;
+  while(qs.length<10&&guard++<300){
+    var type=pick(["hundreds","compose","compare","pattern","order"]);
+    if(type==="hundreds"){
+      var h=randInt(1,9),t=randInt(0,9),o=randInt(0,9),num=h*100+t*10+o;
+      var str=String(num);
+      var shown="<span class=\"underlined\">"+str[0]+"</span>"+str.slice(1);
+      if(Math.random()<.5){
+        add({tag:"الأعداد حتى ١٠٠٠",
+          promptHtml:"في العدد "+numPrompt(shown)+" الرقم الذي تحته خط في منزلة:",
+          options:makeOptions("المئات",["العشرات","الآحاد"])});
+      }else{
+        add({tag:"الأعداد حتى ١٠٠٠",
+          promptHtml:"في العدد "+numPrompt(shown)+" ما قيمة الرقم الذي تحته خط؟",
+          options:makeOptions(String(h*100),[String(h*10),String(h)])});
+      }
+    }else if(type==="compose"){
+      var h2=randInt(1,9),t2=randInt(0,9),o2=randInt(0,9),num2=h2*100+t2*10+o2;
+      add({tag:"الأعداد حتى ١٠٠٠",
+        promptHtml:numPrompt(h2+" مئات و"+t2+" عشرات و"+o2+" آحاد")+"<br>ما هذا العدد؟",
+        options:makeOptions(String(num2),[String(num2+10),String(Math.max(100,num2-10))])});
+    }else if(type==="compare"){
+      var a=randInt(101,999),b=randInt(101,999);
+      if(a===b)continue;
+      var big=Math.max(a,b),small=Math.min(a,b),askBig=Math.random()<.5;
+      var third=(askBig?small:big)+(askBig?-10:10);
+      add({tag:"مقارنة الأعداد حتى ١٠٠٠",
+        promptHtml:"أي عدد هو <b>"+(askBig?"الأكبر":"الأصغر")+"</b>؟",
+        options:makeOptions(String(askBig?big:small),
+          [String(askBig?small:big),String(third)])});
+    }else if(type==="pattern"){
+      var step=pick([10,100]),start=step===100?randInt(1,5)*100:randInt(10,60)*10;
+      var ans=start+3*step;
+      if(ans>1000)continue;
+      add({tag:"الأنماط",
+        promptHtml:"أكمل النمط:<br>"+numPrompt(start+" ، "+(start+step)+" ، "+(start+2*step)+" ، ؟"),
+        options:makeOptions(String(ans),[String(ans+step),String(ans-step)])});
+    }else{
+      var n=randInt(102,998),after=Math.random()<.5;
+      add({tag:"ترتيب الأعداد حتى ١٠٠٠",
+        promptHtml:"ما العدد الذي يأتي <b>"+(after?"بعد":"قبل")+"</b> العدد "+numPrompt(n)+" مباشرة؟",
+        options:makeOptions(String(after?n+1:n-1),
+          [String(after?n+2:n-2),String(after?n-1:n+1)])});
+    }
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* فصل ثانٍ ٨: الأشكال الهندسية والقياس */
+function shapeSvg(kind){
+  var inner="";
+  if(kind==="square")inner="<rect x=\"30\" y=\"25\" width=\"70\" height=\"70\" rx=\"6\" fill=\"#2f7fe0\"/>";
+  else if(kind==="rectangle")inner="<rect x=\"15\" y=\"35\" width=\"100\" height=\"55\" rx=\"6\" fill=\"#1d9d66\"/>";
+  else if(kind==="triangle")inner="<path d=\"M65 18 L112 98 L18 98 Z\" fill=\"#f2a81d\"/>";
+  else inner="<circle cx=\"65\" cy=\"60\" r=\"42\" fill=\"#e2574c\"/>";
+  return "<svg class=\"qpic\" viewBox=\"0 0 130 115\" role=\"img\" aria-label=\"شكل هندسي\">"+inner+"</svg>";
+}
+function buildMath8(){
+  var shapes=[["square","مربع",4],["rectangle","مستطيل",4],["triangle","مثلث",3],["circle","دائرة",0]];
+  var qs=[];
+  shapes.forEach(function(sh){
+    qs.push({tag:"الأشكال الهندسية",
+      promptHtml:"ما اسم هذا الشكل؟"+shapeSvg(sh[0]),
+      options:makeOptions(sh[1],
+        sample(shapes.filter(function(x){return x!==sh;}),2).map(function(x){return x[1];}))});
+  });
+  qs.push({tag:"الأشكال الهندسية",
+    promptHtml:"كم ضلعًا للمثلث؟"+shapeSvg("triangle"),
+    options:makeOptions("3 أضلاع",["4 أضلاع","5 أضلاع"])});
+  qs.push({tag:"الأشكال الهندسية",
+    promptHtml:"أي شكل ليس له أضلاع؟",
+    options:makeOptions("الدائرة",["المربع","المثلث"])});
+  qs.push({tag:"الأشكال الهندسية",
+    promptHtml:"كم ضلعًا للمربع؟"+shapeSvg("square"),
+    options:makeOptions("4 أضلاع",["3 أضلاع","5 أضلاع"])});
+  qs.push({tag:"الأشكال الهندسية",
+    promptHtml:"كم رأسًا (زاوية) للمثلث؟"+shapeSvg("triangle"),
+    options:makeOptions("3 رؤوس",["4 رؤوس","رأسان"])});
+  qs.push({tag:"الأشكال الهندسية",
+    promptHtml:"كم رأسًا (زاوية) للمستطيل؟"+shapeSvg("rectangle"),
+    options:makeOptions("4 رؤوس",["3 رؤوس","5 رؤوس"])});
+  qs.push({tag:"الأشكال الهندسية",
+    promptHtml:"أي شكل ليس له رؤوس؟"+shapeSvg("circle"),
+    options:makeOptions("الدائرة",["المثلث","المربع"])});
+  var len=pick([5,6,7,8,9,10]);
+  qs.push({tag:"القياس",
+    promptHtml:"قلم طوله "+len+" سنتيمترات، ومسطرة طولها 15 سنتيمترًا. أيهما أطول؟",
+    options:makeOptions("المسطرة",["القلم","متساويان"])});
+  qs.push({tag:"القياس",
+    promptHtml:"نقيس طول الكتاب بـ:",
+    options:makeOptions("السنتيمتر",["الريال","الساعة"])});
+  var a=randInt(4,7),b=a+randInt(3,5);
+  qs.push({tag:"القياس",
+    promptHtml:"أي شريط أطول؟<span class=\"bar-measure\">"+
+      "<span class=\"bar\" style=\"width:"+(a*9)+"%;background:#2f7fe0\">الشريط الأزرق</span>"+
+      "<span class=\"bar\" style=\"width:"+(b*9)+"%;background:#1d9d66\">الشريط الأخضر</span></span>",
+    options:makeOptions("الشريط الأخضر",["الشريط الأزرق","متساويان"])});
+  return shuffle(qs).slice(0,10);
+}
+
+
+/* فصل أول ٥: تمثيل البيانات وقراءتها ـ جدول صور بسيط */
+function buildMathData(){
+  var sets=[
+    {title:"الفاكهة المفضلة عند الطلاب",items:[["التفاح","red"],["الموز","yellow"],["العنب","green"]]},
+    {title:"اللون المفضل عند الطلاب",items:[["الأحمر","red"],["الأزرق","blue"],["الأخضر","green"]]},
+    {title:"اللعبة المفضلة عند الطلاب",items:[["الكرة","blue"],["السيارة","red"],["الطائرة","yellow"]]}
+  ];
+  var qs=[],used={};
+  function add(q){if(!used[q.promptHtml]){used[q.promptHtml]=1;qs.push(q);}}
+  var guard=0;
+  while(qs.length<10&&guard++<200){
+    var set=pick(sets);
+    var counts=shuffle([randInt(4,6),randInt(2,3),1]);
+    var rows=set.items.map(function(it,i){
+      return it[0]+": "+dotsHtml(it[1],counts[i])+" ("+counts[i]+")";
+    }).join("<br>");
+    var table="جدول «"+set.title+"»:<span class=\"color-rows\">"+rows+"</span>";
+    var type=pick(["count","most","least","total","diff"]);
+    var best=counts.indexOf(Math.max.apply(null,counts));
+    var worst=counts.indexOf(Math.min.apply(null,counts));
+    if(type==="count"){
+      var i=randInt(0,2);
+      add({tag:"تمثيل البيانات وقراءتها",
+        promptHtml:table+"كم طالبًا اختار <b>"+set.items[i][0]+"</b>؟",
+        options:nearSmallOptions(counts[i],15)});
+    }else if(type==="most"){
+      add({tag:"تمثيل البيانات وقراءتها",
+        promptHtml:table+"ما الأكثر اختيارًا؟",
+        options:makeOptions(set.items[best][0],
+          set.items.filter(function(x,j){return j!==best;}).map(function(x){return x[0];}))});
+    }else if(type==="least"){
+      add({tag:"تمثيل البيانات وقراءتها",
+        promptHtml:table+"ما الأقل اختيارًا؟",
+        options:makeOptions(set.items[worst][0],
+          set.items.filter(function(x,j){return j!==worst;}).map(function(x){return x[0];}))});
+    }else if(type==="total"){
+      var total=counts[0]+counts[1]+counts[2];
+      add({tag:"تمثيل البيانات وقراءتها",
+        promptHtml:table+"كم عدد الطلاب كلهم؟",
+        options:nearSmallOptions(total,20)});
+    }else{
+      var diff=counts[best]-counts[worst];
+      add({tag:"تمثيل البيانات وقراءتها",
+        promptHtml:table+"كم يزيد <b>"+set.items[best][0]+"</b> عن <b>"+set.items[worst][0]+"</b>؟",
+        options:nearSmallOptions(diff,15)});
+    }
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* ============ New grade-2 lessons (age 7-8, Saudi curriculum) ============ */
+/* Small drawn pictures (inline SVG, no emoji) for the new lessons */
+function picSvg(kind){
+  var inner="";
+  if(kind==="apple")inner="<circle cx=\"20\" cy=\"25\" r=\"13\" fill=\"#e2574c\"/>"+
+    "<rect x=\"19\" y=\"6\" width=\"3\" height=\"9\" rx=\"1.5\" fill=\"#7a4a21\"/>"+
+    "<ellipse cx=\"27\" cy=\"10\" rx=\"7\" ry=\"4\" fill=\"#2fae5f\" transform=\"rotate(-25 27 10)\"/>";
+  else if(kind==="orange")inner="<circle cx=\"20\" cy=\"24\" r=\"14\" fill=\"#f28c28\"/>"+
+    "<ellipse cx=\"25\" cy=\"9\" rx=\"6\" ry=\"3.5\" fill=\"#2fae5f\" transform=\"rotate(-20 25 9)\"/>";
+  else if(kind==="ball")inner="<circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#2f7fe0\"/>"+
+    "<path d=\"M6 14 Q20 22 34 14\" stroke=\"#ffffff\" stroke-width=\"4\" fill=\"none\"/>"+
+    "<path d=\"M6 27 Q20 19 34 27\" stroke=\"#f2a81d\" stroke-width=\"4\" fill=\"none\"/>";
+  else if(kind==="book")inner="<rect x=\"7\" y=\"6\" width=\"26\" height=\"30\" rx=\"3\" fill=\"#0d7a6a\"/>"+
+    "<rect x=\"12\" y=\"11\" width=\"16\" height=\"4\" rx=\"2\" fill=\"#ffffff\"/>"+
+    "<rect x=\"12\" y=\"19\" width=\"16\" height=\"4\" rx=\"2\" fill=\"#ffd94d\"/>";
+  else if(kind==="pencil")inner="<g transform=\"rotate(30 20 20)\">"+
+    "<rect x=\"15\" y=\"5\" width=\"10\" height=\"22\" rx=\"2\" fill=\"#f2a81d\"/>"+
+    "<path d=\"M15 27 L25 27 L20 37 Z\" fill=\"#f2c49b\"/>"+
+    "<path d=\"M18.4 33 L21.6 33 L20 37 Z\" fill=\"#37474f\"/></g>";
+  else if(kind==="star")inner="<polygon points=\"20,4 24.5,15.5 37,16 27,24 30.5,36 20,29 9.5,36 13,24 3,16 15.5,15.5\" fill=\"#f2a81d\" stroke=\"#b96a00\" stroke-width=\"1.5\"/>";
+  else if(kind==="flower")inner="<circle cx=\"20\" cy=\"11\" r=\"7\" fill=\"#e98bb5\"/>"+
+    "<circle cx=\"11\" cy=\"19\" r=\"7\" fill=\"#e98bb5\"/><circle cx=\"29\" cy=\"19\" r=\"7\" fill=\"#e98bb5\"/>"+
+    "<circle cx=\"14\" cy=\"29\" r=\"7\" fill=\"#e98bb5\"/><circle cx=\"26\" cy=\"29\" r=\"7\" fill=\"#e98bb5\"/>"+
+    "<circle cx=\"20\" cy=\"20\" r=\"6\" fill=\"#ffd94d\"/>";
+  else if(kind==="bird")inner="<ellipse cx=\"19\" cy=\"25\" rx=\"13\" ry=\"10\" fill=\"#2f7fe0\"/>"+
+    "<circle cx=\"30\" cy=\"15\" r=\"7\" fill=\"#2f7fe0\"/>"+
+    "<path d=\"M36 15 L40 17 L36 19 Z\" fill=\"#f2a81d\"/>"+
+    "<ellipse cx=\"17\" cy=\"25\" rx=\"8\" ry=\"5\" fill=\"#7db8f0\" transform=\"rotate(-20 17 25)\"/>"+
+    "<circle cx=\"32\" cy=\"13\" r=\"1.8\" fill=\"#17332e\"/>";
+  else inner="<circle cx=\"20\" cy=\"20\" r=\"14\" fill=\"#2fae5f\"/>";
+  return "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\">"+inner+"</svg>";
+}
+function picRow(kind,n,label){
+  var h="<span class=\"pic-row\">";
+  if(label)h+="<span class=\"pic-label\">"+esc(label)+"</span>";
+  for(var i=0;i<n;i++)h+=picSvg(kind);
+  return h+"</span>";
+}
+
+/* لغتي ٩: أقرأ وأفهم ـ نصوص قصيرة جدًا من بيئة الطالب */
+var READ_TEXTS=[
+  {icon:"♥",text:"زارَنا جَدّي في المساءِ. أحضرَ معهُ تَمرًا لذيذًا. جلسْنا حولَهُ وسمعْنا منهُ قصةً جميلةً.",
+   q:"ماذا أحضرَ الجدُّ معهُ؟",ans:"تمرًا لذيذًا",wrong:["كتابًا جديدًا","لعبةً كبيرةً"],
+   why:"قال النص: أحضر معه تمرًا لذيذًا."},
+  {icon:"⌂",text:"جارُنا أبو سامي رجلٌ طيّبٌ. يسقي الشجرةَ أمامَ بيتِنا كلَّ صباحٍ. نشكرُهُ ونبتسمُ لهُ.",
+   q:"ماذا يفعلُ الجارُ كلَّ صباحٍ؟",ans:"يسقي الشجرة",wrong:["يقرأ الكتاب","يلعب بالكرة"],
+   why:"قال النص: يسقي الشجرة أمام بيتنا كل صباح."},
+  {icon:"⚑",text:"عَلَمُ بلادي لونُهُ أخضرُ. أحبُّ وطني السعوديةَ. أحافظُ على نظافةِ مدرستي وشارعي.",
+   q:"ما لونُ عَلَمِ بلادي؟",ans:"أخضر",wrong:["أحمر","أزرق"],
+   why:"قال النص: علم بلادي لونه أخضر."},
+  {icon:"✿",text:"زرعَ الفلّاحُ القمحَ في الحقلِ. سقاهُ بالماءِ فكبرَ وصارَ لونُهُ ذهبيًّا. من القمحِ نصنعُ الخبزَ.",
+   q:"ماذا نصنعُ من القمحِ؟",ans:"الخبز",wrong:["العصير","الحليب"],
+   why:"قال النص: من القمح نصنع الخبز."},
+  {icon:"☀",text:"في الصباحِ تُعدُّ أمي الفطورَ. أضعُ الحليبَ على الطاولةِ. آكلُ مع أختي قبلَ الذهابِ إلى المدرسةِ.",
+   q:"ماذا تُعدُّ الأمُّ في الصباحِ؟",ans:"الفطور",wrong:["العشاء","الحلوى"],
+   why:"قال النص: في الصباح تعد أمي الفطور."},
+  {icon:"★",text:"لعبَ خالدٌ مع صديقِهِ سامي بالكرةِ في الحديقةِ. ثم شربا الماءَ وجلسا تحتَ الشجرةِ.",
+   q:"أينَ لعبَ خالدٌ وسامي؟",ans:"في الحديقة",wrong:["في المكتبة","في السوق"],
+   why:"قال النص: لعبا بالكرة في الحديقة."},
+  {icon:"▦",text:"ذهبتْ نورةُ إلى المدرسةِ مبكّرةً. قرأتْ درسَها مع المعلّمةِ. ثم كتبتْ في دفترِها بخطٍّ جميلٍ.",
+   q:"مع مَن قرأتْ نورةُ درسَها؟",ans:"مع المعلمة",wrong:["مع جارتها","مع جدتها"],
+   why:"قال النص: قرأت درسها مع المعلمة."},
+  {icon:"☂",text:"نزلَ المطرُ على الحديقةِ. شربتِ الأزهارُ الماءَ وفرحتْ. في الصباحِ صارتِ الأزهارُ جميلةً.",
+   q:"على ماذا نزلَ المطرُ؟",ans:"على الحديقة",wrong:["على البحر","على الجبل"],
+   why:"قال النص: نزل المطر على الحديقة."},
+  {icon:"☾",text:"قبلَ النومِ تحكي لي جدّتي قصةً قصيرةً. أستمعُ إليها بهدوءٍ. ثم أنامُ وأنا سعيدٌ.",
+   q:"ماذا تحكي الجدّةُ قبلَ النومِ؟",ans:"قصة قصيرة",wrong:["درسًا طويلًا","أغنية صاخبة"],
+   why:"قال النص: تحكي لي جدتي قصة قصيرة."},
+  {icon:"♣",text:"النخلةُ شجرةٌ طويلةٌ في بلادي. تعطينا التمرَ الحلوَ. نجلسُ في ظلِّها في يومٍ حارٍّ.",
+   q:"ماذا تعطينا النخلةُ؟",ans:"التمر الحلو",wrong:["التفاح الأحمر","العنب الأخضر"],
+   why:"قال النص: تعطينا التمر الحلو."},
+  {icon:"❀",text:"في مكتبةِ المدرسةِ كتبٌ كثيرةٌ. اختارَ عمرُ قصةً عن الحيواناتِ. قرأَها بهدوءٍ ثم أعادَها إلى مكانِها.",
+   q:"عن ماذا كانتْ قصةُ عمرَ؟",ans:"عن الحيوانات",wrong:["عن السيارات","عن البحر"],
+   why:"قال النص: اختار عمر قصة عن الحيوانات."},
+  {icon:"⌂",text:"رأى سامي جارتَهُ تحملُ حقيبةً ثقيلةً. ساعدَها وحملَ الحقيبةَ معها. شكرتْهُ الجارةُ وابتسمتْ.",
+   q:"ماذا حملَ سامي مع جارتِهِ؟",ans:"الحقيبة الثقيلة",wrong:["الكتاب الكبير","الكرة الصغيرة"],
+   why:"قال النص: حمل الحقيبة معها."}
+];
+function buildArabic9(){
+  return sample(READ_TEXTS,10).map(function(it){
+    return {tag:"أقرأ وأفهم",
+      promptHtml:"اقرأ النص بهدوء:<span class=\"read-text\"><span class=\"word-pic\" aria-hidden=\"true\">"+
+        it.icon+"</span>"+esc(it.text)+"</span>"+esc(it.q),
+      options:makeOptions(it.ans,it.wrong),
+      why:it.why,
+      hint:"ارجع إلى النص وابحث عن الجواب فيه.",
+      speakText:it.text+" "+it.q};
+  });
+}
+
+/* لغتي ١٠: كلماتي ـ المعنى والضد والمرادف */
+var WORD_MEANINGS=[
+  ["جار","⌂","من يسكن قرب بيتنا","من يبيع الخبز في السوق","من يسافر بعيدًا"],
+  ["وطن","⚑","بلدي الذي أعيش فيه وأحبه","المدرسة التي أدرس فيها","الحديقة القريبة من بيتي"],
+  ["محصول","✿","ما يخرج من الأرض كالقمح والتمر","ما نشتريه من السوق","ما نكتبه في الدفتر"],
+  ["مكتبة","▦","مكان فيه كتب كثيرة نقرأها","مكان نلعب فيه بالكرة","مكان نشتري منه الخبز"],
+  ["صديق","♥","من ألعب معه وأحبه ويساعدني","من لا أعرفه أبدًا","من يسكن في مدينة بعيدة"],
+  ["عَلَم","⚑","راية ملونة تدل على بلدي","كتاب أقرأ فيه درسي","باب كبير في المدرسة"],
+  ["حديقة","❀","مكان فيه شجر وأزهار نلعب فيه","مكان فيه سيارات كثيرة","غرفة ننام فيها"],
+  ["مطر","☂","ماء ينزل من السماء","نور يأتي من الشمس","هواء يحرّك الشجر"]
+];
+var WORD_ANTONYMS=[["كبير","صغير"],["سعيد","حزين"],["ساخن","بارد"],["طويل","قصير"],
+  ["فوق","تحت"],["داخل","خارج"],["يفتح","يغلق"],["قوي","ضعيف"],["واسع","ضيّق"],
+  ["نشيط","كسول"],["ممتلئ","فارغ"],["يضحك","يبكي"]];
+var WORD_SYNONYMS=[["سعيد","فَرِح","حزين","غاضب"],["كبير","ضخم","صغير","قصير"],
+  ["بيت","منزل","مدرسة","حديقة"],["أب","والد","أخ","صديق"],
+  ["صديق","صاحب","جار","معلم"],["سريع","مُسرع","بطيء","هادئ"]];
+function buildArabic10(){
+  var qs=[];
+  sample(WORD_MEANINGS,4).forEach(function(m){
+    qs.push({tag:"كلماتي ـ المعنى",
+      promptHtml:"<span class=\"word-pic\" aria-hidden=\"true\">"+m[1]+"</span>ما معنى كلمة <span class=\"big-word\">"+m[0]+"</span>؟",
+      options:makeOptions(m[2],[m[3],m[4]]),
+      why:"معنى «"+m[0]+"»: "+m[2]+"."});
+  });
+  sample(WORD_ANTONYMS,3).forEach(function(pr){
+    var others=sample(WORD_ANTONYMS.filter(function(x){return x!==pr;}),2);
+    qs.push({tag:"كلماتي ـ الضد",
+      promptHtml:"ما ضدُّ كلمة <span class=\"big-word\">"+pr[0]+"</span>؟",
+      options:makeOptions(pr[1],others.map(function(o){return o[1];})),
+      why:"ضد «"+pr[0]+"» هو «"+pr[1]+"»."});
+  });
+  sample(WORD_SYNONYMS,3).forEach(function(s){
+    qs.push({tag:"كلماتي ـ المرادف",
+      promptHtml:"ما مرادفُ كلمة <span class=\"big-word\">"+s[0]+"</span>؟ (كلمة تشبهها في المعنى)",
+      options:makeOptions(s[1],[s[2],s[3]]),
+      why:"«"+s[1]+"» تشبه «"+s[0]+"» في المعنى."});
+  });
+  return shuffle(qs).slice(0,10);
+}
+
+/* لغتي ١١: أركّب جملة + علامات الترقيم الأساسية */
+var SENTENCE_ORDERS=[
+  ["أحبُّ","جدّي","وجدّتي"],["يلعبُ","سامي","مع","صديقِهِ"],
+  ["زرعَ","الفلّاحُ","القمحَ"],["أقرأُ","قصةً","قبلَ","النومِ"],
+  ["تساعدُ","أمي","جارتَنا"],["العلمُ","السعوديُّ","أخضرُ"],
+  ["أشربُ","الحليبَ","صباحًا"],["يرسمُ","خالدٌ","شجرةً","كبيرةً"],
+  ["أذهبُ","إلى","المدرسةِ","مبكّرًا"],["نلعبُ","في","الحديقةِ"]
+];
+var PUNCT_ITEMS=[
+  ["أينَ كتابُكَ","؟","جملة نسأل فيها، فنضع في آخرها علامة الاستفهام ؟"],
+  ["أحبُّ أمي",".","جملة نخبر فيها، فنضع في آخرها نقطة ."],
+  ["هل تحبُّ القراءةَ","؟","بدأت الجملة بـ«هل» فهي سؤال، وآخرها ؟"],
+  ["زرعَ الفلّاحُ القمحَ",".","جملة نخبر فيها عن الفلاح، وآخرها نقطة ."],
+  ["متى نذهبُ إلى المدرسةِ","؟","«متى» أداة سؤال عن الوقت، وآخر الجملة ؟"],
+  ["العلمُ السعوديُّ أخضرُ",".","جملة نخبر فيها عن العلم، وآخرها نقطة ."]
+];
+function buildArabic11(){
+  var qs=[];
+  sample(SENTENCE_ORDERS,7).forEach(function(words){
+    qs.push({tag:"أركّب جملة",
+      promptHtml:"رتّب الكلمات لتكوين جملة مفيدة، واضغطها بالترتيب:",
+      order:words.slice(),
+      why:"الجملة الصحيحة: "+words.join(" ")+".",
+      hint:"من الذي يفعل؟ ابدأ بالفعل أو بالاسم الذي نتكلم عنه."});
+  });
+  sample(PUNCT_ITEMS,3).forEach(function(it){
+    qs.push({tag:"علامات الترقيم",
+      promptHtml:"ما العلامة المناسبة في آخر الجملة؟<br><span class=\"big-word\">"+esc(it[0])+" ___</span>",
+      options:makeOptions(it[1],[".","؟","،"].filter(function(x){return x!==it[1];})),
+      why:it[2]});
+  });
+  return shuffle(qs).slice(0,10);
+}
+
+/* لغتي ١٢: إملاء منظور ـ انظر ثم أخفِ واكتب */
+var DICTATION_ITEMS=["كتاب","مدرسة","الشمس","القمر","صديقي","جدّتي","وطني",
+  "القمح","حديقة","أقرأ","أكتب الدرس","أحب وطني","جاري","العلم"];
+function buildArabic12(){
+  return sample(DICTATION_ITEMS,10).map(function(text){
+    return {tag:"إملاء منظور",
+      promptHtml:"انظر إلى الكلمة جيدًا واحفظ شكل حروفها، ثم اضغط «أخفِها واكتب»:",
+      dictation:text,
+      writing:{answer:text,alts:[]},
+      why:"الكتابة الصحيحة: «"+text+"».",
+      hint:"تذكّر شكل الحروف التي رأيتها."};
+  });
+}
+
+/* رياضيات ١٠: مسائل من حياتي ـ اختر العملية ثم الناتج (ضمن ٢٠) */
+function near20Options(ans){
+  var set=[ans],guard=0;
+  while(set.length<3&&guard++<60){
+    var v=ans+pick([1,-1,2,-2]);
+    if(v>=0&&v<=Math.max(20,ans+2)&&set.indexOf(v)<0)set.push(v);
+  }
+  return makeOptions(String(ans),set.slice(1).map(String));
+}
+function buildMath10(){
+  var names=["سامي","خالد","عمر","يوسف","فهد","رامي"];
+  var qs=[],used={},guard=0;
+  while(qs.length<10&&guard++<300){
+    var name=pick(names),type=pick(["addApple","subPencil","addBall","subBird","addMoney","subMoney","addPage","subOrange"]);
+    var a,b,ans,add,text,pics;
+    if(type==="addApple"){a=randInt(3,9);b=randInt(2,9);if(a+b>20)continue;add=true;
+      text="مع "+name+" "+a+" تفاحات، اشترى "+b+" تفاحات أخرى. كم تفاحة صارت معه؟";
+      pics=picRow("apple",a,"معه:")+picRow("apple",b,"اشترى:");}
+    else if(type==="subPencil"){a=randInt(7,10);b=randInt(2,6);add=false;
+      text="عند "+name+" "+a+" قلمًا، أعطى صديقه "+b+" أقلام. كم قلمًا بقي عنده؟";
+      pics=picRow("pencil",a,"عنده:");}
+    else if(type==="addBall"){a=randInt(4,10);b=randInt(2,8);if(a+b>20)continue;add=true;
+      text="في الصندوق "+a+" كرات، وضع "+name+" فيه "+b+" كرات أخرى. كم كرة صارت في الصندوق؟";
+      pics=picRow("ball",a,"في الصندوق:")+picRow("ball",b,"أضاف:");}
+    else if(type==="subBird"){a=randInt(6,10);b=randInt(2,5);add=false;
+      text="على الشجرة "+a+" عصافير، طار منها "+b+". كم عصفورًا بقي على الشجرة؟";
+      pics=picRow("bird",a,"العصافير:");}
+    else if(type==="addMoney"){a=randInt(3,12);b=randInt(2,8);if(a+b>20)continue;add=true;
+      text="مع "+name+" "+a+" ريالات، أعطاه أبوه "+b+" ريالات. كم ريالًا صار معه؟";
+      pics=coinHtml(a+" ريال")+coinHtml(b+" ريال");}
+    else if(type==="subMoney"){a=pick([10,12,15,20]);b=randInt(2,9);add=false;
+      text="معك "+a+" ريالًا، اشتريت لعبة بـ"+b+" ريالات. كم ريالًا بقي معك؟";
+      pics=coinHtml(a+" ريال");}
+    else if(type==="addPage"){a=randInt(3,8);b=randInt(2,8);add=true;
+      text="قرأ "+name+" "+a+" صفحات صباحًا، و"+b+" صفحات مساءً. كم صفحة قرأ كلها؟";
+      pics=picRow("book",a,"صباحًا:")+picRow("book",b,"مساءً:");}
+    else{a=randInt(7,10);b=randInt(2,6);add=false;
+      text="عند "+name+" "+a+" برتقالة، أكل منها "+b+". كم برتقالة بقيت عنده؟";
+      pics=picRow("orange",a,"عنده:");}
+    ans=add?a+b:a-b;
+    if(used[text])continue;used[text]=1;
+    var opCorrect=a+(add?" + ":" − ")+b;
+    var opWrong1=a+(add?" − ":" + ")+b;
+    var opWrong2=b+" − "+a;
+    if(opWrong2===opWrong1)opWrong2=(a+1)+(add?" + ":" − ")+b;
+    qs.push({tag:"مسائل من حياتي",
+      promptHtml:esc(text)+pics+"ما العملية الصحيحة؟",
+      twoStep:{
+        opOptions:makeOptions(opCorrect,[opWrong1,opWrong2]),
+        opWhy:add?"زدنا على ما معنا، فالعملية جمع (+)":"نقصنا مما معنا، فالعملية طرح (−)",
+        resultPrompt:"أحسنت! العملية: <span class=\"num-ltr big-word\">"+opCorrect+"</span><br>كم الناتج؟",
+        resultOptions:near20Options(ans)},
+      why:(add?"جمعنا: ":"طرحنا: ")+opCorrect+" = "+ans+".",
+      hint:add?"هل صار العدد أكبر أم أصغر؟":"هل بقي معنا أكثر أم أقل؟"});
+  }
+  return qs.slice(0,10);
+}
+
+/* رياضيات ١١: الأنماط ـ أشكال وألوان وأعداد قفزية */
+function buildMath11(){
+  var qs=[];
+  var shapePats=[
+    {seq:["●","▲","●","▲","●"],ans:"▲",wrong:["●","■"],why:"النمط يتناوب: دائرة، مثلث، دائرة، مثلث… فالتالي مثلث."},
+    {seq:["■","●","■","●","■"],ans:"●",wrong:["■","▲"],why:"النمط يتناوب: مربع، دائرة… فالتالي دائرة."},
+    {seq:["★","♥","★","♥","★"],ans:"♥",wrong:["★","●"],why:"النمط يتناوب: نجمة، قلب… فالتالي قلب."},
+    {seq:["●","●","▲","●","●"],ans:"▲",wrong:["●","■"],why:"دائرتان ثم مثلث، ويتكرر النمط، فالتالي مثلث."},
+    {seq:["▲","■","●","▲","■"],ans:"●",wrong:["▲","■"],why:"مثلث، مربع، دائرة، ويتكرر النمط، فالتالي دائرة."},
+    {seq:["♥","♥","★","♥","♥"],ans:"★",wrong:["♥","●"],why:"قلبان ثم نجمة، ويتكرر النمط، فالتالي نجمة."}
+  ];
+  var colors={"●":"#e2574c","▲":"#2f7fe0","■":"#2fae5f","★":"#f2a81d","♥":"#e98bb5"};
+  sample(shapePats,5).forEach(function(p){
+    var row=p.seq.map(function(s){
+      return "<span style=\"color:"+colors[s]+"\">"+s+"</span>";
+    }).join(" ")+" <span style=\"color:var(--muted)\">؟</span>";
+    qs.push({tag:"الأنماط",
+      promptHtml:"ما الشكل الذي يأتي بعد ذلك في النمط؟<span class=\"pattern-row\">"+row+"</span>",
+      options:makeOptions(p.ans,p.wrong),why:p.why,
+      hint:"انظر كيف يتكرر النمط من البداية."});
+  });
+  var numPats=[
+    {start:2,step:2},{start:5,step:5},{start:10,step:10},{start:3,step:3},
+    {start:20,step:-2},{start:20,step:-5},{start:4,step:2},{start:1,step:2}
+  ];
+  sample(numPats,5).forEach(function(p){
+    var seq=[p.start,p.start+p.step,p.start+2*p.step];
+    var ans=p.start+3*p.step;
+    qs.push({tag:"الأنماط",
+      promptHtml:"أكمل النمط، ما العدد التالي؟<br>"+numPrompt(seq.join(" ، ")+" ، ؟"),
+      options:near20Options(ans>20?ans:ans),
+      why:"النمط يقفز "+Math.abs(p.step)+" كل مرة، فالتالي "+ans+".",
+      hint:"كم يزيد العدد (أو ينقص) في كل قفزة؟"});
+  });
+  return shuffle(qs).slice(0,10);
+}
+
+/* رياضيات ١٢: أقارن وأرتّب ـ حتى ١٠٠ على خط الأعداد */
+function numLineSvg(vals){
+  var h="<svg class=\"numline\" viewBox=\"0 0 340 78\" role=\"img\" aria-label=\"خط أعداد من صفر إلى مئة\">"+
+    "<line x1=\"18\" y1=\"52\" x2=\"322\" y2=\"52\" stroke=\"#0d7a6a\" stroke-width=\"4\" stroke-linecap=\"round\"/>"+
+    "<path d=\"M322 52 L308 44 L308 60 Z\" fill=\"#0d7a6a\"/>";
+  [0,50,100].forEach(function(t){
+    var x=18+t/100*292;
+    h+="<line x1=\""+x+"\" y1=\"44\" x2=\""+x+"\" y2=\"60\" stroke=\"#0d7a6a\" stroke-width=\"3\"/>"+
+      "<text x=\""+x+"\" y=\"76\" font-size=\"14\" font-weight=\"700\" fill=\"#5b6b66\" text-anchor=\"middle\">"+t+"</text>";
+  });
+  var cols=["#e2574c","#2f7fe0","#f2a81d"];
+  vals.forEach(function(v,i){
+    var x=(18+v/100*292).toFixed(1);
+    h+="<circle cx=\""+x+"\" cy=\"52\" r=\"9\" fill=\""+cols[i%3]+"\" stroke=\"#ffffff\" stroke-width=\"3\"/>"+
+      "<text x=\""+x+"\" y=\"32\" font-size=\"19\" font-weight=\"800\" fill=\""+cols[i%3]+"\" text-anchor=\"middle\">"+v+"</text>";
+  });
+  return h+"</svg>";
+}
+function buildMath12(){
+  var qs=[],used={},guard=0;
+  while(qs.length<4&&guard++<200){
+    var a=randInt(5,95),b=Math.random()<.2?a:randInt(5,95);
+    var key="c"+a+"-"+b;if(used[key])continue;used[key]=1;
+    var ans=a>b?">":(a<b?"<":"=");
+    qs.push({tag:"أقارن الأعداد",
+      promptHtml:"قارن بين العددين على خط الأعداد، ما العلامة الصحيحة؟"+numLineSvg([a,b])+
+        numPrompt(a+" ___ "+b),
+      options:makeOptions(ans,[">","<","="].filter(function(x){return x!==ans;})),
+      ltrOptions:true,
+      why:a===b?"العددان متساويان، فالعلامة =.":
+        "العدد الأكبر يقع على يمين خط الأعداد، و"+Math.max(a,b)+" أكبر من "+Math.min(a,b)+".",
+      hint:"العدد الذي على اليمين في خط الأعداد هو الأكبر."});
+  }
+  guard=0;
+  while(qs.length<7&&guard++<200){
+    var set3=sample([12,25,34,47,58,63,76,89,41,70,19,95],3);
+    var key2="b"+set3.join("-");if(used[key2])continue;used[key2]=1;
+    var askBig=Math.random()<.5;
+    var target=askBig?Math.max.apply(null,set3):Math.min.apply(null,set3);
+    qs.push({tag:"أقارن الأعداد",
+      promptHtml:"انظر إلى خط الأعداد: أي عدد هو <b>"+(askBig?"الأكبر":"الأصغر")+"</b>؟"+numLineSvg(set3),
+      options:makeOptions(String(target),
+        set3.filter(function(x){return x!==target;}).map(String)),
+      why:(askBig?"الأكبر هو الأبعد إلى اليمين: ":"الأصغر هو الأقرب إلى اليسار: ")+target+"."});
+  }
+  guard=0;
+  while(qs.length<10&&guard++<200){
+    var set4=sample([8,15,23,31,44,52,67,74,86,93,29,60],3);
+    var key3="o"+set4.join("-");if(used[key3])continue;used[key3]=1;
+    var asc=Math.random()<.5;
+    var sorted=set4.slice().sort(function(x,y){return asc?x-y:y-x;});
+    var reversed=sorted.slice().reverse();
+    var swapped=[sorted[0],sorted[2],sorted[1]];
+    qs.push({tag:"أرتّب الأعداد",
+      promptHtml:"رتّب الأعداد "+(asc?"من الأصغر إلى الأكبر":"من الأكبر إلى الأصغر")+":"+numLineSvg(set4),
+      options:makeOptions(sorted.join(" ، "),
+        [reversed.join(" ، "),swapped.join(" ، ")]),
+      ltrOptions:true,
+      why:"الترتيب الصحيح: "+sorted.join(" ، ")+".",
+      hint:"ابحث أولًا عن "+(asc?"أصغر":"أكبر")+" عدد على خط الأعداد."});
+  }
+  return shuffle(qs).slice(0,10);
+}
+
+/* رياضيات ١٣: أقرأ الصور والأعمدة */
+function buildMath13(){
+  var picSets=[
+    {title:"الفاكهة واللعب التي اختارها الطلاب",items:[["التفاح","apple"],["الكرات","ball"],["الكتب","book"]]},
+    {title:"أشياء جميلة عدّها الطلاب",items:[["الأزهار","flower"],["النجوم","star"],["الأقلام","pencil"]]}
+  ];
+  var barSets=[
+    {title:"العصير المفضل",items:[["البرتقال","#f28c28"],["التفاح","#e2574c"],["العنب","#6d4c9f"]]},
+    {title:"اللعبة المفضلة",items:[["الكرة","#2f7fe0"],["السيارة","#e2574c"],["الطائرة","#2fae5f"]]}
+  ];
+  function freshCounts(){
+    var pool=shuffle([2,3,4,5,6,7]);
+    return [pool[0],pool[1],pool[2]];
+  }
+  function ask(qs,used,html,items,counts,type,tag){
+    var best=counts.indexOf(Math.max.apply(null,counts));
+    var worst=counts.indexOf(Math.min.apply(null,counts));
+    var total=counts[0]+counts[1]+counts[2];
+    var q=null;
+    if(type==="most")q={tag:tag,promptHtml:html+"ما الأكثر؟",
+      options:makeOptions(items[best][0],items.filter(function(x,j){return j!==best;}).map(function(x){return x[0];})),
+      why:"الأكثر هو "+items[best][0]+" وعدده "+counts[best]+"."};
+    else if(type==="least")q={tag:tag,promptHtml:html+"ما الأقل؟",
+      options:makeOptions(items[worst][0],items.filter(function(x,j){return j!==worst;}).map(function(x){return x[0];})),
+      why:"الأقل هو "+items[worst][0]+" وعدده "+counts[worst]+"."};
+    else if(type==="total")q={tag:tag,promptHtml:html+"كم العدد كله؟",
+      options:near20Options(total),
+      why:"نجمع: "+counts.join(" + ")+" = "+total+"."};
+    else if(type==="diff")q={tag:tag,promptHtml:html+"كم يزيد <b>"+items[best][0]+"</b> عن <b>"+items[worst][0]+"</b>؟",
+      options:near20Options(counts[best]-counts[worst]),
+      why:counts[best]+" − "+counts[worst]+" = "+(counts[best]-counts[worst])+"."};
+    else{var i=randInt(0,2);q={tag:tag,promptHtml:html+"كم عدد <b>"+items[i][0]+"</b>؟",
+      options:near20Options(counts[i]),
+      why:"عدد "+items[i][0]+" هو "+counts[i]+"."};}
+    var k=q.promptHtml+q.options.map(function(o){return o.text;}).join("|");
+    if(!used[k]){used[k]=1;qs.push(q);}
+  }
+  var qs=[],used={},types=["most","least","total","diff","count"],guard=0;
+  while(qs.length<5&&guard++<200){
+    var set=pick(picSets),counts=freshCounts();
+    var rows=set.items.map(function(it,i){return picRow(it[1],counts[i],it[0]+":");}).join("");
+    ask(qs,used,"جدول الصور «"+set.title+"»، كل صورة تعني واحدًا:"+rows,
+      set.items,counts,pick(types),"أقرأ الصور");
+  }
+  guard=0;
+  while(qs.length<10&&guard++<200){
+    var bset=pick(barSets),bcounts=freshCounts();
+    var cols=bset.items.map(function(it,i){
+      return "<span class=\"bar-col\"><span class=\"bar-val\">"+bcounts[i]+"</span>"+
+        "<span class=\"bar-fill\" style=\"height:"+(bcounts[i]*17)+"px;background:"+it[1]+"\"></span>"+
+        "<span class=\"bar-name\">"+it[0]+"</span></span>";
+    }).join("");
+    ask(qs,used,"أعمدة «"+bset.title+"»:<span class=\"bar-chart\">"+cols+"</span>",
+      bset.items,bcounts,pick(types),"أقرأ الأعمدة");
+  }
+  return shuffle(qs).slice(0,10);
+}
+
 function buildQuestions(subject,stage){
   if(subject==="arabic"){
     if(stage===1)return buildArabic1();
@@ -1984,12 +3200,27 @@ function buildQuestions(subject,stage){
     if(stage===3)return buildArabic3();
     if(stage===4)return buildArabic4();
     if(stage===6)return buildArabic6();
+    if(stage===7)return buildArabic7();
+    if(stage===8)return buildArabic8();
+    if(stage===9)return buildArabic9();
+    if(stage===10)return buildArabic10();
+    if(stage===11)return buildArabic11();
+    if(stage===12)return buildArabic12();
     return buildArabic5();
   }
   if(stage===1)return buildMath1();
   if(stage===2)return buildMath2();
   if(stage===3)return buildMath3();
-  return buildMath4();
+  if(stage===4)return buildMath4();
+  if(stage===5)return buildMathData();
+  if(stage===6)return buildMath5();
+  if(stage===7)return buildMath6();
+  if(stage===8)return buildMath7();
+  if(stage===10)return buildMath10();
+  if(stage===11)return buildMath11();
+  if(stage===12)return buildMath12();
+  if(stage===13)return buildMath13();
+  return buildMath8();
 }
 
 /* ============ Navigation ============ */
@@ -2021,7 +3252,9 @@ function renderStages(){
     var extra="";
     if(currentSubject==="arabic"&&st.n===1)extra="<span class=\"bank-badge\">بنك الكلمات: "+bankCount1()+" كلمة</span>";
     if(currentSubject==="arabic"&&st.n===6)extra="<span class=\"bank-badge\">بنك الكلمات: "+bankCount6()+" كلمة</span>";
-    card.innerHTML="<span class=\"num\">"+st.n+"</span><span class=\"st-title\">"+esc(st.title)+"</span><p>"+esc(st.desc)+"</p>"+
+    if(st.term)extra+="<span class=\"term-badge\">"+esc(st.term)+"</span>";
+    card.innerHTML="<span class=\"num\">"+st.n+"</span><span class=\"st-title\">"+esc(st.title)+"</span>"+
+      "<p class=\"goal\">هدفنا اليوم: "+esc(st.goal||st.desc)+"</p><p>"+esc(st.desc)+"</p>"+
       "<div class=\"meta\"><span class=\"stars\" aria-label=\"النجوم "+stars+" من 3\">"+starsHtml+"</span>"+
       (stars>0?"<span class=\"done-badge\">أنجزتها من قبل</span>":"")+extra+"</div>";
     card.addEventListener("click",function(){startStage(currentSubject,st.n);});
@@ -2050,7 +3283,7 @@ $("backBtn").addEventListener("click",function(){
 
 /* ============ Game engine ============ */
 var timerInt=null;
-function startStage(subject,stage){
+function startStage(subject,stage,skipIntro){
   unlockSounds();ensureAudio();stopLinkAuto();stopMathAuto();stopSpeech();
   currentSubject=subject;
   game={
@@ -2070,11 +3303,30 @@ function startStage(subject,stage){
   $("scene").classList.remove("warn","fallen");
   $("fallBanner").classList.remove("show");
   var st=SUBJECTS[subject].stages[stage-1];
-  $("gameTitle").textContent=SUBJECTS[subject].title+" ـ المرحلة "+stage+": "+st.title;
+  $("gameTitle").textContent="المرحلة "+stage+": "+st.title;
+  $("gameGoal").textContent="هدفنا اليوم: "+(st.goal||st.desc);
   $("timerScopeLabel").textContent=(game.scope==="stage")?"للمرحلة كاملة":"لكل سؤال";
-  renderStones();renderQuestion();startTimer();
+  setFeedback("","");
+  renderStones();renderQuestion();
+  var showIntro=(subject==="math"&&stage===3&&!skipIntro);
+  setProbIntro(showIntro);
+  if(!showIntro)startTimer();
   if(document.querySelector(".modal-back.open"))pauseGame();
 }
+function setProbIntro(show){
+  $("probIntro").style.display=show?"":"none";
+  $("qcard").style.display=show?"none":"";
+  $("feedback").style.display=show?"none":"";
+  $("scene").style.display=show?"none":"";
+  $("timerBox").style.display=show?"none":"";
+  $("stones").style.display=show?"none":"";
+  if(game)game.intro=!!show;
+}
+$("probStart").addEventListener("click",function(){
+  if(!game||!game.intro)return;
+  setProbIntro(false);
+  setFeedback("","");renderQuestion();startTimer();
+});
 function renderStones(){
   var box=$("stones");box.innerHTML="";
   for(var i=0;i<10;i++){
@@ -2104,6 +3356,92 @@ function burstStars(){
   });
   setTimeout(function(){box.innerHTML="";},1700);
 }
+function renderOptions(list,ltr){
+  var opts=$("options");opts.innerHTML="";opts.style.display="grid";
+  list.forEach(function(o){
+    var b=document.createElement("button");
+    b.className="opt"+(ltr?" ltr":"");b.textContent=o.text;
+    if(o.text.length>22)b.style.fontSize="1.12rem";
+    else if(o.text.length>13)b.style.fontSize="1.35rem";
+    b.addEventListener("click",function(){answerOption(b,o);});
+    opts.appendChild(b);
+  });
+}
+/* أركّب جملة: اضغط الكلمات المبعثرة بالترتيب */
+function renderOrderQuestion(q,extra){
+  var chosen=document.createElement("div");
+  chosen.className="chosen-line";chosen.setAttribute("aria-live","polite");
+  var chips=document.createElement("div");chips.className="word-chips";
+  var row=document.createElement("div");row.className="speak-row";
+  var undo=document.createElement("button");
+  undo.className="btn";undo.textContent="احذف آخر كلمة";
+  row.appendChild(undo);
+  extra.appendChild(chosen);extra.appendChild(chips);extra.appendChild(row);
+  var shuffled=shuffle(q.order),guard=0;
+  while(shuffled.join(" ")===q.order.join(" ")&&guard++<20)shuffled=shuffle(q.order);
+  var chipBtns=[];
+  function refresh(){
+    chosen.textContent=game.orderChosen.join(" ");
+    chipBtns.forEach(function(b,i){
+      b.disabled=game.orderChosenIdx.indexOf(i)>=0||game.locked;
+    });
+    undo.disabled=!game.orderChosen.length||game.locked;
+  }
+  game.orderChosen=[];game.orderChosenIdx=[];
+  shuffled.forEach(function(word,i){
+    var b=document.createElement("button");
+    b.className="chip-btn";b.textContent=word;
+    b.addEventListener("click",function(){
+      if(!game||game.locked||game.finished||b.disabled)return;
+      game.orderChosen.push(word);game.orderChosenIdx.push(i);
+      refresh();
+      if(game.orderChosen.length===q.order.length){
+        if(game.orderChosen.join(" ")===q.order.join(" ")){
+          chipBtns.forEach(function(x){x.disabled=true;});undo.disabled=true;
+          onCorrect();
+        }else{
+          onWrong(false);
+          if(game&&!game.finished&&game.attemptsOnQ<2){
+            game.orderChosen=[];game.orderChosenIdx=[];refresh();
+          }
+        }
+      }
+    });
+    chipBtns.push(b);chips.appendChild(b);
+  });
+  undo.addEventListener("click",function(){
+    if(!game||game.locked||game.finished)return;
+    game.orderChosen.pop();game.orderChosenIdx.pop();refresh();
+  });
+  refresh();
+}
+/* إملاء منظور: تظهر الكلمة ثم تختفي فيكتبها الطالب */
+function renderDictationQuestion(q,extra){
+  var word=document.createElement("span");
+  word.className="dict-word";word.textContent=q.dictation;
+  var row=document.createElement("div");row.className="speak-row";
+  var hideBtn=document.createElement("button");
+  hideBtn.className="btn primary";hideBtn.textContent="أخفِها واكتب";
+  var speakBtn=document.createElement("button");
+  speakBtn.className="btn";speakBtn.textContent="🔊 اسمع الكلمة";
+  row.appendChild(hideBtn);row.appendChild(speakBtn);
+  extra.appendChild(word);extra.appendChild(row);
+  $("writeInput").value="";$("writeInput").disabled=false;$("writeCheck").disabled=false;
+  var token=game,idx=game.idx,hidden=false;
+  function hide(){
+    if(hidden||game!==token||game.idx!==idx||game.finished)return;
+    hidden=true;
+    word.textContent="؟ ؟ ؟";
+    hideBtn.disabled=true;hideBtn.textContent="اكتبها الآن من ذاكرتك";
+    $("writeRow").style.display="flex";
+  }
+  hideBtn.addEventListener("click",hide);
+  speakBtn.addEventListener("click",function(){
+    if(typeof speakArabic==="function")
+      speakArabic([q.dictation],{rate:.7,explicit:true,fallbackTones:false});
+  });
+  setTimeout(hide,9000);
+}
 function renderQuestion(){
   var q=game.questions[game.idx];
   game.attemptsOnQ=0;game.locked=false;
@@ -2112,19 +3450,31 @@ function renderQuestion(){
   if(q.tag){tag.style.display="";tag.textContent=q.tag;}else tag.style.display="none";
   $("prompt").innerHTML=q.promptHtml;
   var opts=$("options");opts.innerHTML="";
-  $("writeRow").style.display=q.writing?"flex":"none";
-  opts.style.display=q.writing?"none":"grid";
-  if(q.writing){
-    $("writeInput").value="";$("writeInput").disabled=false;$("writeCheck").disabled=false;
-  }else{
-    q.options.forEach(function(o){
-      var b=document.createElement("button");
-      b.className="opt";b.textContent=o.text;
-      if(o.text.length>22)b.style.fontSize="1.12rem";
-      else if(o.text.length>13)b.style.fontSize="1.35rem";
-      b.addEventListener("click",function(){answerOption(b,o);});
-      opts.appendChild(b);
+  var extra=$("qExtra");extra.innerHTML="";
+  game.phase=q.twoStep?"op":null;
+  game.orderChosen=[];
+  $("writeRow").style.display=(q.writing&&!q.dictation)?"flex":"none";
+  opts.style.display=(q.writing||q.order)?"none":"grid";
+  if(q.speakText){
+    var row=document.createElement("div");row.className="speak-row";
+    var sb=document.createElement("button");
+    sb.className="btn primary";sb.textContent="🔊 اسمع النص";
+    sb.addEventListener("click",function(){
+      if(typeof speakArabic==="function")
+        speakArabic([q.speakText],{rate:.8,explicit:true,fallbackTones:false});
     });
+    row.appendChild(sb);extra.appendChild(row);
+  }
+  if(q.order){
+    renderOrderQuestion(q,extra);
+  }else if(q.dictation){
+    renderDictationQuestion(q,extra);
+  }else if(q.writing){
+    $("writeInput").value="";$("writeInput").disabled=false;$("writeCheck").disabled=false;
+  }else if(q.twoStep){
+    renderOptions(q.twoStep.opOptions,true);
+  }else{
+    renderOptions(q.options,q.ltrOptions);
   }
   $("scene").classList.remove("warn","fallen");
   $("fallBanner").classList.remove("show");
@@ -2140,17 +3490,20 @@ function onCorrect(){
   game.locked=true;game.alarmSuppressUntil=Date.now()+4000;
   sndCorrect();vibrate(60);burstStars();
   var praiseText=praise();
-  setFeedback(praiseText+" إجابة صحيحة، عبرت خطوة","good");
+  var why=(game.questions[game.idx]&&game.questions[game.idx].why)||"";
+  setFeedback(praiseText+" إجابة صحيحة، عبرت خطوة"+(why?" — "+why:""),"good");
   if(typeof speakPraise==="function")speakPraise(praiseText);
   var st=$("student");st.classList.remove("hop");void st.getBoundingClientRect();st.classList.add("hop");
   game.idx++;
   renderStones();
   var token=game;
+  var delay=why?2600:950;
+  game.explainUntil=Date.now()+delay;
   setTimeout(function(){
     if(game!==token||game.finished)return;
     if(game.idx>=10)finishStage();
     else{setFeedback("","");renderQuestion();}
-  },950);
+  },delay);
 }
 function onWrong(isTimeout){
   game.errors++;game.attemptsOnQ++;
@@ -2163,7 +3516,9 @@ function onWrong(isTimeout){
   sndWarning();
   $("scene").classList.add("warn");
   var st=$("student");st.classList.remove("shake");void st.getBoundingClientRect();st.classList.add("shake");
-  setFeedback(isTimeout?"انتهى الوقت! حاول مرة أخرى، بقيت محاولة واحدة":"حاول مرة أخرى! انتبه، بقيت محاولة واحدة","bad");
+  var hint=(!isTimeout&&game.questions[game.idx]&&game.questions[game.idx].hint)||"";
+  setFeedback(isTimeout?"انتهى الوقت! حاول مرة أخرى، بقيت محاولة واحدة":
+    "حاول مرة أخرى! "+(hint?hint+" ":"")+"بقيت محاولة واحدة","bad");
   if(isTimeout){
     /* second chance gets a fresh clock */
     game.remaining=game.minutes*60;game.total=game.minutes*60;resetDeadline();updateTimerUI();
@@ -2171,6 +3526,21 @@ function onWrong(isTimeout){
 }
 function answerOption(btn,opt){
   if(!game||game.locked||game.finished)return;
+  var q=game.questions[game.idx];
+  if(q.twoStep&&game.phase==="op"){
+    if(opt.correct){
+      game.phase="result";
+      btn.classList.add("correct");
+      sndCorrect();vibrate(40);
+      setFeedback(q.twoStep.opWhy+" — الآن احسب الناتج","good");
+      $("prompt").innerHTML=q.twoStep.resultPrompt;
+      renderOptions(q.twoStep.resultOptions,true);
+    }else{
+      btn.classList.add("wrong");btn.disabled=true;
+      onWrong(false);
+    }
+    return;
+  }
   if(opt.correct){
     btn.classList.add("correct");
     Array.prototype.forEach.call($("options").children,function(b){b.disabled=true;});
@@ -2194,7 +3564,22 @@ function checkWriting(){
     onCorrect();
   }else{
     onWrong(false);
-    if(game&&!game.finished&&game.attemptsOnQ<2)$("writeInput").select();
+    if(game&&!game.finished&&game.attemptsOnQ<2){
+      if(q.dictation){
+        /* gentle letter-by-letter comparison, without revealing the answer */
+        var raw=$("writeInput").value.replace(/[ً-ٰٟ\s]/g,"").split("");
+        var target=q.dictation.replace(/[ً-ٰٟ\s]/g,"").split("");
+        var marks=raw.map(function(ch,i){
+          var okCh=target[i]&&normalizeAr(ch)===normalizeAr(target[i]);
+          return ch+(okCh?"✓":"✗");
+        }).join(" ");
+        setFeedback("قارن حرفًا حرفًا: "+marks+
+          (raw.length<target.length?" — كتابتك أقصر، ينقصها حرف":
+           raw.length>target.length?" — كتابتك أطول، فيها حرف زائد":"")+
+          ". أصلح ما عليه ✗، بقيت محاولة واحدة","bad");
+      }
+      $("writeInput").select();
+    }
   }
 }
 function elapsedSeconds(){
@@ -2224,7 +3609,8 @@ function fallAndRestart(isTimeout){
   scene.classList.remove("warn");
   scene.classList.add("fallen");
   $("fallBanner").classList.add("show");
-  setFeedback("سقط في الحفرة! لا بأس، حاول مرة أخرى من البداية","fallmsg");
+  var fallWhy=(game.questions[game.idx]&&game.questions[game.idx].why)||"";
+  setFeedback("سقط في الحفرة! لا بأس، حاول مرة أخرى من البداية"+(fallWhy?" — "+fallWhy:""),"fallmsg");
   $("student").classList.remove("hop","shake");
   $("student").classList.add("fall");
   Array.prototype.forEach.call($("options").children,function(b){b.disabled=true;});
@@ -2234,7 +3620,7 @@ function fallAndRestart(isTimeout){
   /* stay fallen inside the pit long enough to be seen, then restart */
   setTimeout(function(){
     if(game===token&&$("screen-game").classList.contains("active")){
-      startStage(subject,stage);
+      startStage(subject,stage,true);
       setFeedback("بدأنا من جديد بأسئلة مختلفة. ركّز يا بطل!","bad");
     }
   },2900);
@@ -2294,6 +3680,7 @@ function startTimer(){
   timerInt=setInterval(function(){
     if(!game||game.finished||game.paused)return;
     var now=Date.now();
+    if(game.explainUntil&&now<game.explainUntil){game.lastTick=now;return;}
     var elapsed=(now-(game.lastTick||now))/1000;
     game.lastTick=now;
     var step=Math.max(elapsed,0.2);
@@ -2325,7 +3712,7 @@ function updateTimerUI(){
   num.classList.toggle("low",low);fill.classList.toggle("low",low);
 }
 function pauseGame(){
-  if(game&&!game.finished&&!game.paused){
+  if(game&&!game.finished&&!game.paused&&game.deadline&&!game.intro){
     game.paused=true;game.pauseStart=Date.now();
     game.remaining=Math.max(0,(game.deadline-Date.now())/1000);
   }
@@ -2376,6 +3763,21 @@ segSelect("timeSeg","data-min",settings.minutes);
 segSelect("scopeSeg","data-scope",settings.scope);
 segSelect("soundSeg","data-sound",settings.sound?"on":"off");
 segSelect("vibSeg","data-vib",settings.vibration?"on":"off");
+function syncLevelUI(){
+  segSelect("levelSegHome","data-level",settings.level);
+  segSelect("levelSegSettings","data-level",settings.level);
+  $("levelHint").textContent=isGrade2()?
+    "أسئلة قصيرة وأعداد صغيرة على منهج لغتي والرياضيات للصف الثاني، ومراحل الفصل الثاني اختيارية.":
+    "نطاق تأسيسي أوسع بأعداد أكبر، للمعلم متى احتاجه.";
+}
+function setLevel(v){
+  settings.level=(v==="wide")?"wide":"grade2";
+  saveState();syncLevelUI();
+  if(currentSubject&&$("screen-subject").classList.contains("active"))renderStages();
+}
+segWire("levelSegHome","data-level",setLevel);
+segWire("levelSegSettings","data-level",setLevel);
+syncLevelUI();
 
 /* ============ Teacher word bank ============ */
 function refreshCatOptions(){
@@ -3726,8 +5128,8 @@ Array.prototype.forEach.call(document.querySelectorAll(".path-step"),function(b)
    while in addition with the hand the bigger number goes in the head
    and the smaller is counted on the fingers, so the step counts can
    differ (e.g. 5 + 34). Nothing here is saved; it is a teaching board. */
-var mt={a:34,b:5,op:"+",result:39,method:"line",mode:"student",lo:32,hi:41,
-        steps:{line:[],sticks:[]},idx:{line:0,sticks:0},manual:{line:0,sticks:0}};
+var mt={a:7,b:5,op:"+",result:12,method:"line",mode:"student",lo:5,hi:14,
+        steps:{line:[],sticks:[],borrow:[]},idx:{line:0,sticks:0,borrow:0},manual:{line:0,sticks:0,borrow:0}};
 var mtOpDraft="+";
 var mtAutoTimer=null;
 function stopMathAuto(){
@@ -3751,14 +5153,12 @@ function mtParseNum(v){
   return parseInt(s,10);
 }
 function mtValidate(a,op,b){
-  if(isNaN(a)||isNaN(b))return "اكتب العدد الأول والعدد الثاني أرقاماً، مثل 34 و5.";
-  if(a<1||a>99||b<1||b>99)return "الأعداد في هذا الدرس من 1 إلى 99 فقط.";
-  if(op==="+"&&a+b>99)return "النتيجة أكبر من 99. اختر عملية تأسيسية نتيجتها حتى 99، مثل 34 + 5.";
-  if(op==="-"&&b>a)return "في الطرح التأسيسي يكون العدد الأول أكبر من الثاني أو يساويه، مثل 47 − 6.";
+  if(isNaN(a)||isNaN(b))return "اكتب العدد الأول والعدد الثاني أرقاماً، مثل 7 و5.";
+  if(a<1||a>99||b<1||b>99)return "إدخال المعلم مفتوح من 1 إلى 99، والأمثلة الجاهزة صغيرة من 1 إلى 15.";
+  if(op==="+"&&a+b>99)return "النتيجة أكبر من 99. اختر عملية نتيجتها حتى 99، مثل 7 + 5.";
+  if(op==="-"&&b>a)return "في الطرح يكون العدد الأول أكبر من الثاني أو يساويه، مثل 12 − 4.";
   if(op==="+"&&(a%10)+(b%10)>9)
-    return "هذه العملية فيها إعادة تجميع في الآحاد، ودرسنا التأسيسي بلا إعادة تجميع. جرّب مثل 34 + 5 أو 32 + 24.";
-  if(op==="-"&&(a%10)<(b%10))
-    return "هذه العملية فيها استلاف في الآحاد، ودرسنا التأسيسي بلا استلاف. جرّب مثل 47 − 6 أو 58 − 24.";
+    return "هذه العملية فيها إعادة تجميع في الآحاد، ودرسنا بلا إعادة تجميع. جرّب مثل 7 + 5 أو 9 + 6.";
   return "";
 }
 /* Small amounts jump/count one by one; larger amounts go by tens
@@ -3777,6 +5177,18 @@ function mtBuildSteps(start,amount,sign){
     for(var o=0;o<ones;o++)push(1,"one");
   }
   return steps;
+}
+function mtBorrowNeeded(){return mt.op==="-"&&(mt.a%10)<(mt.b%10);}
+function mtBuildBorrowSteps(a,b){
+  var aT=Math.floor(a/10),aO=a%10,bT=Math.floor(b/10),bO=b%10,result=a-b;
+  if(aO>=bO){
+    return [{kind:"ones",from:a,to:aT*10+(aO-bO),delta:bO},
+            {kind:"tens",from:aT*10+(aO-bO),to:result,delta:bT*10}];
+  }
+  return [{kind:"check",from:a,to:a,delta:0},
+          {kind:"borrow",from:a,to:a,delta:10},
+          {kind:"ones",from:a,to:(aT-1)*10+(aO+10-bO),delta:bO},
+          {kind:"tens",from:(aT-1)*10+(aO+10-bO),to:result,delta:bT*10}];
 }
 function mtMethodStart(method){
   if(method==="line"||mt.op==="-")return mt.a;
@@ -3808,6 +5220,10 @@ function mtPromptFeedback(){
     exFeedback("mtFeedback",mt.op==="+"?
       "هيّا يا بطل: اضغط «اقفز لليمين» وعدّ مع كل قفزة.":
       "هيّا يا بطل: اضغط «اقفز لليسار» وعدّ مع كل قفزة.",true);
+  }else if(method==="borrow"){
+    exFeedback("mtFeedback",mtBorrowNeeded()?
+      "هيّا يا بطل: انظر أولاً إلى خانة الآحاد، واضغط «خطوة».":
+      "هيّا يا بطل: الآحاد فوق تكفي، ننقص مباشرة بلا استلاف.",true);
   }else if(mt.op==="-"){
     exFeedback("mtFeedback","هيّا يا بطل: اشطب العصي والأصابع بخط أحمر واحدة واحدة وعدّ الباقي.",true);
   }else{
@@ -3822,8 +5238,10 @@ function setMathTeach(a,op,b,scrollStage){
   mt.steps.sticks=(op==="-")
     ?mtBuildSteps(a,b,-1)
     :mtBuildSteps(Math.max(a,b),Math.min(a,b),1);
-  mt.idx={line:0,sticks:0};
-  mt.manual={line:0,sticks:0};
+  mt.steps.borrow=(op==="-")?mtBuildBorrowSteps(a,b):[];
+  if(op==="+"&&mt.method==="borrow")mt.method="line";
+  mt.idx={line:0,sticks:0,borrow:0};
+  mt.manual={line:0,sticks:0,borrow:0};
   var lo0=Math.min(a,mt.result),hi0=Math.max(a,mt.result);
   if(b<=10){
     mt.lo=Math.max(0,lo0-2);mt.hi=Math.min(99,hi0+2);
@@ -3848,6 +5266,12 @@ function mtStepLabel(){
   if(method==="line"){
     if(next.kind==="ten")return mt.op==="+"?"اقفز عشرة لليمين":"اقفز عشرة لليسار";
     return mt.op==="+"?"اقفز لليمين خطوة":"اقفز لليسار خطوة";
+  }
+  if(method==="borrow"){
+    if(next.kind==="check")return "انظر إلى الآحاد";
+    if(next.kind==="borrow")return "تسلّق واستعر عشرة";
+    if(next.kind==="ones")return "انقص الآحاد";
+    return "انقص العشرات";
   }
   if(mt.op==="-")return next.kind==="ten"?"اشطب حزمة عشرة":"اشطب عصا وإصبعًا";
   return next.kind==="ten"?"عدّ حزمة عشرة":"عدّ إصبعاً";
@@ -3885,10 +5309,7 @@ function mtSticksInfoHtml(){
   var idx=mt.idx.sticks,total=mt.steps.sticks.length,cur=mtMethodCurrent("sticks");
   if(mt.op==="-"){
     if(idx===0){
-      return "عندنا <b>"+mt.a+"</b> عصا"+(mt.a>=10?" في حزم عشرات وعصي آحاد":"")+
-        ". نشطب <b>"+mt.b+"</b> "+(mt.b===1?"عصا":"عصي")+
-        (mt.b>=10?"، حزم العشرات أولاً ثم الآحاد":" واحدة واحدة")+
-        " بخط أحمر على العصي والأصابع، والأصابع غير المشطوبة هي الباقي الذي نعدّه.";
+      return "نشطب <b>"+mt.b+"</b> من <b>"+mt.a+"</b> واحدة واحدة بالأحمر، وغير المشطوب هو الباقي.";
     }
     if(mtMethodDone("sticks")){
       return "شطبنا <b>"+mt.b+"</b> وبقي <b>"+mt.result+"</b> عصا. إذن <span dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">"+
@@ -3898,9 +5319,7 @@ function mtSticksInfoHtml(){
   }
   var big=Math.max(mt.a,mt.b),small=Math.min(mt.a,mt.b);
   if(idx===0){
-    return "العدد الكبير <b>"+big+"</b> في الرأس، والعدد الثاني <b>"+small+"</b> "+
-      (small>=10?"في حزم عشرات وعلى اليد":"على اليد")+
-      ". نعدّ تصاعديًا من "+big+" حتى نصل إلى النتيجة.";
+    return "الكبير <b>"+big+"</b> في الرأس، والثاني <b>"+small+"</b> على اليد. نعدّ تصاعديًا.";
   }
   if(mtMethodDone("sticks")){
     return "أكملنا العدّ من "+big+" ووصلنا إلى <b>"+mt.result+"</b>. إذن <span dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">"+
@@ -3985,10 +5404,12 @@ function mtBundleHtml(state){
    removed gets a clear red diagonal slash, exactly like a crossed
    stick, and the unslashed fingers are the remainder to count. */
 function mtHandSvg(counted,total,offset,mode,crossTarget){
-  var tops=[54,36,28,40,60];
-  var label=mode==="sub"?"يد الطرح: الأصابع المشطوبة بخط أحمر وغير المشطوبة هي الباقي":"يد للعدّ";
+  /* All fingers and the palm are green, simple and friendly for a
+     grade-2 child; the only red anywhere is the crossing-out slash. */
+  var tops=[56,38,30,42,62];
+  var label=mode==="sub"?"يد خضراء: الأصابع المشطوبة بخط أحمر وغير المشطوبة هي الباقي":"يد خضراء للعدّ";
   var h="<svg class=\"mt-hand-svg\" viewBox=\"-6 0 192 192\" role=\"img\" aria-label=\""+label+"\">";
-  h+="<rect x=\"0\" y=\"98\" width=\"25\" height=\"60\" rx=\"12\" transform=\"rotate(26 12 128)\" fill=\"#f2c49b\" stroke=\"#d99a6c\" stroke-width=\"3\"/>";
+  h+="<rect x=\"0\" y=\"98\" width=\"26\" height=\"60\" rx=\"13\" transform=\"rotate(26 13 128)\" fill=\"#5cc98a\" stroke=\"#14714a\" stroke-width=\"3\"/>";
   for(var i=0;i<5;i++){
     var x=28+i*30,top=tops[i],gi=offset+i,state;
     if(mode==="sub"){
@@ -3996,28 +5417,27 @@ function mtHandSvg(counted,total,offset,mode,crossTarget){
     }else{
       state=i<counted?"counted":(i<total?"next":"extra");
     }
-    if(state==="extra")top+=28;
-    var fill=state==="counted"?"#1d9d66":state==="remain"?"#bfe8cf":
-      state==="crossed"?"#e9ded2":state==="extra"?"#cfd8d3":"#f2c49b";
-    var stroke=state==="counted"||state==="remain"?"#14714a":
-      state==="crossed"?"#e0231c":state==="extra"?"#9db3ab":"#f2a81d";
-    h+="<rect x=\""+x+"\" y=\""+top+"\" width=\"25\" height=\""+(126-top)+"\" rx=\"12\" fill=\""+fill+
-      "\" stroke=\""+stroke+"\" stroke-width=\"4\""+
-      (state==="extra"?" opacity=\".5\"":state==="crossed"?" opacity=\".72\"":"")+ "/>";
+    if(state==="extra")top+=30;
+    var fill=state==="counted"?"#1d9d66":state==="extra"?"#a7e8bf":"#8fe3ae";
+    var stroke=state==="extra"?"#5cc98a":"#14714a";
+    h+="<rect x=\""+x+"\" y=\""+top+"\" width=\"26\" height=\""+(128-top)+"\" rx=\"13\" fill=\""+fill+
+      "\" stroke=\""+stroke+"\" stroke-width=\"3.5\""+
+      (state==="extra"?" opacity=\".85\"":"")+ "/>";
     if(state!=="extra"){
-      h+="<text x=\""+(x+12.5)+"\" y=\""+(top+26)+"\" font-size=\"19\" text-anchor=\"middle\" fill=\""+
-        (state==="counted"?"#ffffff":state==="crossed"?"#e0231c":
-         state==="remain"?"#14714a":"#8a5a00")+"\">"+(gi+1)+"</text>";
+      h+="<text x=\""+(x+13)+"\" y=\""+(top+27)+"\" font-size=\"19\" text-anchor=\"middle\" fill=\""+
+        (state==="counted"?"#ffffff":"#0b4d2c")+"\">"+(gi+1)+"</text>";
     }
     if(state==="crossed"){
-      /* the same clear red slash as on a crossed stick */
-      h+="<line x1=\""+(x-5)+"\" y1=\""+(top+52)+"\" x2=\""+(x+30)+"\" y2=\""+(top+6)+
-        "\" stroke=\"#ffffff\" stroke-width=\"13\" stroke-linecap=\"round\" opacity=\".8\"/>"+
-        "<line x1=\""+(x-5)+"\" y1=\""+(top+52)+"\" x2=\""+(x+30)+"\" y2=\""+(top+6)+
+      /* the only red: a clear crossing-out slash, finger stays green */
+      h+="<line x1=\""+(x-5)+"\" y1=\""+(top+54)+"\" x2=\""+(x+31)+"\" y2=\""+(top+6)+
+        "\" stroke=\"#ffffff\" stroke-width=\"13\" stroke-linecap=\"round\" opacity=\".85\"/>"+
+        "<line x1=\""+(x-5)+"\" y1=\""+(top+54)+"\" x2=\""+(x+31)+"\" y2=\""+(top+6)+
         "\" stroke=\"#e0231c\" stroke-width=\"8\" stroke-linecap=\"round\"/>";
     }
   }
-  h+="<rect x=\"18\" y=\"112\" width=\"150\" height=\"68\" rx=\"28\" fill=\"#f2c49b\" stroke=\"#d99a6c\" stroke-width=\"3\"/>";
+  h+="<rect x=\"18\" y=\"112\" width=\"150\" height=\"68\" rx=\"30\" fill=\"#5cc98a\" stroke=\"#14714a\" stroke-width=\"3.5\"/>";
+  h+="<circle cx=\"72\" cy=\"140\" r=\"4.5\" fill=\"#0b4d2c\"/><circle cx=\"112\" cy=\"140\" r=\"4.5\" fill=\"#0b4d2c\"/>";
+  h+="<path d=\"M76 154 Q92 168 108 154\" stroke=\"#0b4d2c\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/>";
   return h+"</svg>";
 }
 function mtHandsHtml(counted,total,mode,crossTarget){
@@ -4035,8 +5455,9 @@ function mtSticksHtml(){
   });
   var next=mtMethodDone("sticks")?null:mt.steps.sticks[idx];
   if(mt.op==="-"){
-    var bundles=Math.floor(mt.a/10),ones=mt.a%10;
-    var h="<p class=\"mt-sticks-title\">الطرح بالعصي واليد: نشطب بخط أحمر حتى نرى الباقي</p><div class=\"mt-groups\">";
+    var borrowNeed=mtBorrowNeeded();
+    var bundles=Math.floor(mt.a/10)-(borrowNeed?1:0),ones=(mt.a%10)+(borrowNeed?10:0);
+    var h="<p class=\"mt-sticks-title\">عصي ويد خضراء: نشطب بالأحمر حتى نرى الباقي</p><div class=\"mt-groups\">";
     if(bundles>0){
       h+="<div class=\"mt-group\"><div class=\"g-label\">حزم العشرات: كل حزمة فيها 10 عصي مربوطة</div><div class=\"mt-bundles\">";
       for(var i=0;i<bundles;i++){
@@ -4048,17 +5469,18 @@ function mtSticksHtml(){
       /* ones sticks and the hand side by side, crossed in sync with
          the same clear red slash; unslashed fingers are the remainder */
       var crossFingers=mt.b%10;
+      var showHand=ones<=10;
       h+="<div class=\"mt-sub-ones-hand\">"+
-        "<div class=\"mt-group\"><div class=\"g-label\">عصي الآحاد: تُشطَب بخط أحمر</div><div class=\"mt-ones\">";
+        "<div class=\"mt-group\"><div class=\"g-label\">العصي الخضراء: تُشطَب بالأحمر</div><div class=\"mt-ones\">";
       for(var j=0;j<ones;j++){
         h+="<span class=\"mt-stick"+(j<doneOnes?" crossed":(next&&next.kind==="one"&&j===doneOnes?" next":""))+"\"></span>";
       }
       h+="</div></div>"+
-        "<div class=\"mt-group\"><div class=\"g-label\">اليد: كل إصبع يُحذف يُشطَب بخط أحمر</div>"+
-        mtHandsHtml(doneOnes,ones,"sub",crossFingers)+
-        "<div class=\"mt-hand-caption\"><span class=\"red\">المشطوب بالأحمر انتهى: "+doneOnes+
-        "</span><br><span class=\"green\">غير المشطوب هو الباقي: "+(ones-doneOnes)+
-        (bundles>0?" من الآحاد":"")+"</span></div></div></div>";
+        (showHand?"<div class=\"mt-group\"><div class=\"g-label\">اليد الخضراء: كل إصبع يُحذف يُشطَب بالأحمر</div>"+
+        mtHandsHtml(doneOnes,ones,"sub",crossFingers):"")+
+        "<div class=\"mt-hand-caption\"><span class=\"red\">المشطوب: "+doneOnes+
+        "</span> • <span class=\"green\">الباقي: "+(ones-doneOnes)+
+        (bundles>0?" آحاد":"")+"</span></div></div></div>";
     }
     h+="</div><div class=\"mt-count-row\">"+
       "<div class=\"mt-count-box\"><div class=\"v\">"+idx+" / "+mt.b+"</div><div class=\"l\">شطبنا</div></div>"+
@@ -4067,7 +5489,7 @@ function mtSticksHtml(){
   }
   var big=Math.max(mt.a,mt.b),small=Math.min(mt.a,mt.b);
   var smallTens=Math.floor(small/10),smallOnes=small%10;
-  var h2="<p class=\"mt-sticks-title\">الجمع: العدد الكبير في الرأس والثاني على اليد</p>";
+  var h2="<p class=\"mt-sticks-title\">الجمع: الكبير في الرأس والثاني على اليد الخضراء</p>";
   if(mt.a<mt.b){
     h2+="<div class=\"learn-note\">بدّلنا مكاني العددين: وضعنا الكبير "+big+
       " في الرأس والصغير "+small+" على اليد، والمجموع لا يتغير.</div>";
@@ -4105,26 +5527,125 @@ function mtSticksHtml(){
     "<div class=\"mt-count-box\"><div class=\"v\">"+cur+"</div><div class=\"l\">وصلنا في الرأس إلى</div></div></div>";
   return h2;
 }
+
+function mtBorrowPhase(){
+  var idx=mt.idx.borrow;
+  return idx>0?mt.steps.borrow[idx-1].kind:"start";
+}
+function mtBorrowSpeech(kind){
+  var aT=Math.floor(mt.a/10),aO=mt.a%10,bT=Math.floor(mt.b/10),bO=mt.b%10;
+  if(kind==="check")return aO+" أصغر من "+bO+"، لا نستطيع! نتسلق إلى الجارة العشرات ونستعير عشرة";
+  if(kind==="borrow")return "استعرنا عشرة من الجارة، صار عندنا "+(aO+10)+" في الآحاد، وبقي في العشرات "+(aT-1);
+  if(kind==="ones"){
+    var have=mtBorrowNeeded()?aO+10:aO;
+    return "صار عندنا "+have+"، ننقص "+bO+" يبقى "+(have-bO);
+  }
+  if(kind==="tens"){
+    var haveT=mtBorrowNeeded()?aT-1:aT;
+    return "في العشرات "+haveT+" ننقص "+bT+" يبقى "+(haveT-bT)+"، والنتيجة "+mt.result;
+  }
+  return "";
+}
+function mtBorrowInfoHtml(){
+  var phase=mtBorrowPhase(),aO=mt.a%10,bO=mt.b%10;
+  if(phase==="start"){
+    return mtBorrowNeeded()?
+      "ننظر أولاً إلى <b>خانة الآحاد</b>: فوق <b>"+aO+"</b> وتحت <b>"+bO+"</b>. اضغط «انظر إلى الآحاد».":
+      "ننظر أولاً إلى <b>خانة الآحاد</b>: فوق <b>"+aO+"</b> أكبر من تحت <b>"+bO+"</b> أو يساويه، ننقص مباشرة بلا استلاف <span class=\"check-mark\">✓</span>";
+  }
+  if(phase==="check")return "<b>"+aO+" أصغر من "+bO+"، لا نستطيع!</b> نتسلق إلى الجارة العشرات ونستعير عشرة واحدة.";
+  if(phase==="borrow")return "استعرنا عشرة: العشرات نقصت واحدًا، وصار في الآحاد <b>"+(aO+10)+"</b>. الآن ننقص الآحاد.";
+  if(phase==="ones"){
+    var have=mtBorrowNeeded()?aO+10:aO;
+    return "في الآحاد: <b>"+have+" − "+bO+" = "+(have-bO)+"</b> <span class=\"check-mark\">✓</span> ثم ننقص العشرات.";
+  }
+  return "أكملنا العشرات، والنتيجة <b>"+mt.result+"</b>. إذن <span dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">"+
+    mt.a+" − "+mt.b+" = <b>"+mt.result+"</b></span>.";
+}
+function mtClimberSvg(cls){
+  return "<svg class=\"mt-climber "+cls+"\" viewBox=\"0 0 44 52\" aria-hidden=\"true\">"+
+    "<rect x=\"12\" y=\"24\" width=\"20\" height=\"18\" rx=\"7\" fill=\"#2f7fe0\"/>"+
+    "<circle cx=\"22\" cy=\"14\" r=\"11\" fill=\"#f2c49b\"/>"+
+    "<path d=\"M11 12 a11 11 0 0 1 22 0 Z\" fill=\"#0d7a6a\"/>"+
+    "<circle cx=\"18\" cy=\"15\" r=\"1.8\" fill=\"#263238\"/><circle cx=\"26\" cy=\"15\" r=\"1.8\" fill=\"#263238\"/>"+
+    "<path d=\"M18 20 Q22 23 26 20\" stroke=\"#263238\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>"+
+    "<path d=\"M13 28 Q4 22 5 14\" stroke=\"#f2c49b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>"+
+    "<path d=\"M31 28 Q40 22 39 14\" stroke=\"#f2c49b\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>"+
+    "<rect x=\"14\" y=\"40\" width=\"7\" height=\"10\" rx=\"3\" fill=\"#37474f\"/>"+
+    "<rect x=\"24\" y=\"40\" width=\"7\" height=\"10\" rx=\"3\" fill=\"#37474f\"/></svg>";
+}
+function mtBorrowHtml(){
+  var phase=mtBorrowPhase(),need=mtBorrowNeeded();
+  var aT=Math.floor(mt.a/10),aO=mt.a%10,bT=Math.floor(mt.b/10),bO=mt.b%10;
+  var borrowed=need&&(phase==="borrow"||phase==="ones"||phase==="tens");
+  var onesDone=(phase==="ones"||phase==="tens");
+  var tensDone=(phase==="tens");
+  var onesHave=borrowed?aO+10:aO;
+  var onesRes=onesHave-bO,tensRes=(borrowed?aT-1:aT)-bT;
+  var climberCls=phase==="check"||phase==="borrow"?"climbing":
+    (phase==="ones"||phase==="tens")?"at-tens":"at-ones";
+  var h="<p class=\"mt-sticks-title\">الطرح العمودي: آحاد تحت آحاد وعشرات تحت عشرات</p>";
+  h+="<div class=\"mt-borrow-grid\"><div class=\"mt-vert\">"+mtClimberSvg(climberCls);
+  h+="<div class=\"cols\"><span class=\"col-lbl\">العشرات</span><span class=\"col-lbl\">الآحاد</span></div>";
+  h+="<div class=\"cols annot\"><span>"+(borrowed?"<span class=\"newval\">"+(aT-1)+"</span>":"")+
+     "</span><span>"+(borrowed?"<span class=\"newval\">"+(aO+10)+"</span>":"")+"</span></div>";
+  h+="<div class=\"cols\">"+
+     "<span class=\"digit"+(phase==="check"||phase==="borrow"?" tens-hl":"")+"\">"+aT+
+       (borrowed?"<span class=\"slash\"></span>":"")+"</span>"+
+     "<span class=\"digit"+(phase==="start"||phase==="check"?" ones-hl":"")+"\">"+aO+"</span></div>";
+  h+="<span class=\"op-sign\">−</span>";
+  h+="<div class=\"cols\"><span class=\"digit\">"+bT+"</span><span class=\"digit\">"+bO+"</span></div>";
+  h+="<div class=\"hline\"></div>";
+  h+="<div class=\"cols\">"+
+     "<span class=\"res-digit"+(tensDone?"":" wait")+"\">"+(tensDone?tensRes:"؟")+"</span>"+
+     "<span class=\"res-digit"+(onesDone?"":" wait")+"\">"+(onesDone?onesRes:"؟")+"</span></div>";
+  if(onesDone&&!need)h+="<div class=\"check-mark\">✓ بلا استلاف</div>";
+  h+="</div>";
+  /* green bundles/sticks beside the operation */
+  var bundlesLeft=borrowed?aT-1:aT;
+  var sticksCount=borrowed?aO+10:aO;
+  var crossedOnes=onesDone?bO:0;
+  h+="<div class=\"mt-borrow-sticks\"><div class=\"g-label\">حزم العشرات الخضراء</div><div class=\"mt-bundles\">";
+  for(var i=0;i<aT;i++){
+    h+=mtBundleHtml(borrowed&&i===aT-1?"crossed":"");
+  }
+  h+="</div><div class=\"g-label\">"+(borrowed?"فككنا حزمة: صارت عصي آحاد":"عصي الآحاد الخضراء")+"</div><div class=\"mt-ones\">";
+  for(var j=0;j<sticksCount;j++){
+    h+="<span class=\"mt-stick"+(j<crossedOnes?" crossed":"")+"\"></span>";
+  }
+  h+="</div><div class=\"mt-hand-caption\">"+
+    (borrowed?"<span class=\"red\">الحزمة المشطوبة فُكّت إلى 10 عصي</span><br>":"")+
+    "<span class=\"green\">الباقي بلا شطب هو النتيجة</span></div></div>";
+  h+="</div>";
+  return h;
+}
 function renderMathTeach(animate){
   $("mtOpPlus").className=mtOpDraft==="+"?"sel-plus":"";
   $("mtOpMinus").className=mtOpDraft==="-"?"sel-minus":"";
   $("mtOpDisplay").innerHTML=mtEqHtml(mtMethodDone(mt.method));
   var banner=$("mtDirBanner");
   banner.className="mt-dir-banner "+(mt.op==="+"?"plus":"minus");
+  banner.style.display=mt.method==="line"?"":"none";
   banner.textContent=mt.op==="+"?
     "الجمع: نقفز لليمين تصاعديًا ➜":
     "الطرح: نقفز لليسار تنازليًا ⬅";
   $("mtMethodLine").classList.toggle("sel",mt.method==="line");
   $("mtMethodSticks").classList.toggle("sel",mt.method==="sticks");
+  $("mtMethodBorrow").classList.toggle("sel",mt.method==="borrow");
+  $("mtMethodBorrow").style.display=mt.op==="-"?"":"none";
   $("mtModeStudent").classList.toggle("sel",mt.mode==="student");
   $("mtModeAuto").classList.toggle("sel",mt.mode==="auto");
   $("mtVizLine").classList.toggle("active",mt.method==="line");
   $("mtVizSticks").classList.toggle("active",mt.method==="sticks");
+  $("mtVizBorrow").classList.toggle("active",mt.method==="borrow");
   $("mtLineBox").innerHTML=mtLineSvg(animate&&mt.method==="line");
   $("mtSticksBox").innerHTML=mtSticksHtml();
+  if(mt.op==="-")$("mtBorrowBox").innerHTML=mtBorrowHtml();
   $("mtLineInfo").innerHTML=mtLineInfoHtml();
   $("mtSticksInfo").innerHTML=mtSticksInfoHtml();
+  if(mt.op==="-")$("mtBorrowInfo").innerHTML=mtBorrowInfoHtml();
   var trail=$("mtTrail");
+  trail.style.display=mt.method==="borrow"?"none":"";
   trail.style.direction=mt.op==="+"?"ltr":"rtl";
   trail.innerHTML=mtTrailHtml();
   var stepBtn=$("mtStepBtn");
@@ -4153,12 +5674,19 @@ function mtDoStep(manual){
   mt.idx[method]++;
   if(manual)mt.manual[method]++;
   sndStep();
-  speakArabic([mtNumWord(mtMethodCurrent(method))],
-    {explicit:false,fallbackTones:false,rate:.8});
+  if(method==="borrow"){
+    speakArabic([mtBorrowSpeech(mtBorrowPhase())],
+      {explicit:false,fallbackTones:false,rate:.8});
+  }else{
+    speakArabic([mtNumWord(mtMethodCurrent(method))],
+      {explicit:false,fallbackTones:false,rate:.8});
+  }
   renderMathTeach(true);
   if(mtMethodDone(method)){mtComplete(manual);return;}
   var cur=mtMethodCurrent(method);
-  if(method==="line"){
+  if(method==="borrow"){
+    exFeedback("mtFeedback",mtBorrowSpeech(mtBorrowPhase())+".",true);
+  }else if(method==="line"){
     exFeedback("mtFeedback",cur+"... أكمل القفز "+(mt.op==="+"?"لليمين تصاعديًا":"لليسار تنازليًا")+".",true);
   }else if(mt.op==="-"){
     exFeedback("mtFeedback","شطبنا بالأحمر، والباقي الآن "+cur+"... أكمل التشطيب.",true);
@@ -4194,18 +5722,24 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-mt-example]"),func
     var m=btn.getAttribute("data-mt-example").match(/^(\d+)([+-])(\d+)$/);
     if(!m)return;
     mtMsg("",true);
+    if(btn.getAttribute("data-mt-method")==="borrow")mt.method="borrow";
     setMathTeach(parseInt(m[1],10),m[2],parseInt(m[3],10),true);
   });
 });
 $("mtMethodLine").addEventListener("click",function(){
   if(mt.method==="line")return;
   stopMathAuto();mt.method="line";mtPromptFeedback();renderMathTeach(false);
-  $("mtVizLine").scrollIntoView({behavior:"auto",block:"start"});
+  $("mtStageCard").scrollIntoView({behavior:"auto",block:"start"});
 });
 $("mtMethodSticks").addEventListener("click",function(){
   if(mt.method==="sticks")return;
   stopMathAuto();mt.method="sticks";mtPromptFeedback();renderMathTeach(false);
-  $("mtVizSticks").scrollIntoView({behavior:"auto",block:"start"});
+  $("mtStageCard").scrollIntoView({behavior:"auto",block:"start"});
+});
+$("mtMethodBorrow").addEventListener("click",function(){
+  if(mt.method==="borrow"||mt.op!=="-")return;
+  stopMathAuto();mt.method="borrow";mtPromptFeedback();renderMathTeach(false);
+  $("mtStageCard").scrollIntoView({behavior:"auto",block:"start"});
 });
 $("mtModeStudent").addEventListener("click",function(){
   stopMathAuto();mt.mode="student";mtPromptFeedback();renderMathTeach(false);
@@ -4239,7 +5773,13 @@ $("mtResetBtn").addEventListener("click",function(){ensureAudio();mtResetMethod(
 $("mtNewBtn").addEventListener("click",function(){
   ensureAudio();mtMsg("",true);
   var op=Math.random()<.5?"+":"-";
-  var pair=op==="+"?mathAddPair(Math.random()<.5):mathSubPair(Math.random()<.5);
+  var pair;
+  if(isGrade2()){
+    pair=op==="+"?{a:randInt(4,9),b:randInt(2,6)}:{a:randInt(9,15),b:randInt(2,7)};
+    if(op==="+"&&pair.a+pair.b>15)pair.b=15-pair.a;
+  }else{
+    pair=op==="+"?mathAddPair(Math.random()<.5):mathSubPair(Math.random()<.5);
+  }
   setMathTeach(pair.a,op,pair.b,true);
 });
 $("mtSpeakBtn").addEventListener("click",function(){
@@ -4247,7 +5787,7 @@ $("mtSpeakBtn").addEventListener("click",function(){
     (mtMethodDone(mt.method)?" يساوي "+mtNumWord(mt.result):"");
   speakSequence([text],$("mtMsg"),.7);
 });
-setMathTeach(34,"+",5,false);
+setMathTeach(7,"+",5,false);
 
 /* ============ Teacher report ============ */
 function renderReport(){
