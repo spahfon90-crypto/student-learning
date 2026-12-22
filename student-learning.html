@@ -324,6 +324,137 @@ input,select{font-family:inherit;min-height:44px}
 .ex-feedback.bad{background:var(--amber-soft);color:#8a5a00}
 @media (prefers-color-scheme:dark){.ex-feedback.bad{color:var(--amber)}}
 
+/* Math teaching: number line + sticks/hand */
+.mt-home-btn{
+  width:100%;margin-top:16px;border:none;border-radius:26px;padding:20px 22px;color:#fff;text-align:start;
+  background:linear-gradient(135deg,#e08a00,#0d7a6a);box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:18px;transition:transform .15s;
+}
+.mt-home-btn:hover{transform:translateY(-3px)}
+.mt-home-btn:active{transform:scale(.99)}
+.mt-home-btn .mt-home-text{flex:1 1 260px;min-width:0}
+.mt-home-btn .t{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.7rem,5.5vw,2.4rem);font-weight:800;line-height:1.2}
+.mt-home-btn .d{opacity:.95;font-size:1.02rem;line-height:1.65;margin-top:3px}
+.mt-home-btn svg{flex:0 1 300px;min-width:150px;width:100%;height:auto}
+@media (max-width:560px){.mt-home-btn{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px}.mt-home-btn svg{margin:0 auto;max-width:300px}}
+.mt-subject-btn{width:100%;margin-top:14px;font-size:1.12rem;padding:15px 18px;border-radius:18px}
+.learn-tabs button.mt-tab{border-color:var(--amber);background:var(--amber-soft)}
+.learn-tabs button.mt-tab.sel{background:var(--amber);border-color:var(--amber);color:#3a2703}
+.mt-setup-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-top:12px}
+.mt-setup-grid .field{margin:0;min-width:0}
+.mt-setup-grid input{width:100%;text-align:center;font-size:1.7rem;font-weight:800;padding:10px 6px;font-variant-numeric:tabular-nums}
+.mt-op-seg{display:flex;gap:8px}
+.mt-op-seg button{width:58px;height:58px;border:3px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:16px;font-size:1.9rem;font-weight:800;line-height:1;padding:0}
+.mt-op-seg button.sel-plus{background:var(--green);border-color:var(--green);color:#fff}
+.mt-op-seg button.sel-minus{background:var(--red);border-color:var(--red);color:#fff}
+.mt-show-btn{width:100%;margin-top:14px;font-size:1.2rem;padding:14px;border-radius:16px}
+.mt-examples{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.mt-examples .lbl{font-weight:800;color:var(--muted)}
+.mt-examples button{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 18px;font-size:1.18rem;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.mt-examples button:hover{border-color:var(--amber)}
+.mt-op-display{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(2.4rem,11vw,3.6rem);font-weight:800;line-height:1.3;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.mt-op-display .mt-res{color:var(--teal-dark)}
+.mt-op-display .mt-res.pop{display:inline-block;animation:feedbackPop .55s ease}
+.mt-dir-banner{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:clamp(1.15rem,5vw,1.45rem);border-radius:999px;padding:7px 18px;margin:8px auto 4px;max-width:520px;line-height:1.5}
+.mt-dir-banner.plus{background:var(--green-soft);color:var(--green)}
+.mt-dir-banner.minus{background:var(--red-soft);color:var(--red)}
+.mt-method-tabs,.mt-mode-seg{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mt-method-tabs button{flex:1 1 150px;border:3px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:17px;padding:12px 8px;font-size:clamp(1.05rem,4.8vw,1.25rem);font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;line-height:1.45}
+.mt-method-tabs button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.mt-method-tabs button.sel{color:#06231d}}
+.mt-mode-seg{margin-top:10px}
+.mt-mode-seg button{flex:1 1 150px;border:2px solid var(--line);background:var(--surface);color:var(--muted);border-radius:14px;padding:10px 8px;font-size:1.02rem;font-weight:800;line-height:1.45}
+.mt-mode-seg button.sel{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
+.mt-viz{display:none;margin-top:12px}
+.mt-viz.active{display:block;animation:fadeIn .25s ease}
+.mt-card-anchor{scroll-margin-top:10px}
+.mt-stage-box{background:linear-gradient(180deg,var(--sky2),var(--surface2));border:2px solid var(--line);border-radius:20px;padding:10px 8px 4px;overflow:hidden}
+.mt-line-svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.mt-line-svg text{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;font-weight:800}
+.mt-char{transition:transform .65s ease}
+.mt-char-inner.mt-hop{animation:mtHop .65s ease}
+@keyframes mtHop{0%{transform:translateY(0)}45%{transform:translateY(-13px)}100%{transform:translateY(0)}}
+.mt-info{text-align:center;font-size:clamp(1.08rem,4.8vw,1.28rem);font-weight:700;line-height:1.85;margin:12px 4px 2px;min-height:46px}
+.mt-info b{color:var(--teal-dark);font-size:1.12em}
+.mt-trail{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:center;margin:10px 0 2px}
+.mt-trail .lbl{font-weight:800;color:var(--muted)}
+.mt-chip{min-width:41px;text-align:center;border:3px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:14px;padding:5px 8px;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.3rem;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums}
+.mt-chip.start{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
+.mt-chip.done{border-color:var(--teal);background:var(--green-soft);color:var(--teal-dark)}
+.mt-chip.now{border-color:var(--amber);background:var(--amber);color:#3a2703;transform:scale(1.12)}
+.mt-trail .arr{color:var(--amber);font-weight:800;font-size:1.2rem}
+.mt-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.mt-controls .btn{font-size:clamp(1rem,4.6vw,1.15rem);padding:13px clamp(14px,4.5vw,24px);border-radius:16px;flex:1 1 auto}
+.mt-controls .mt-step-btn{flex:1 1 170px;font-size:clamp(1.12rem,5vw,1.3rem)}
+/* sticks, bundles, head & hand */
+.mt-sticks-title{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:800;line-height:1.55;margin:2px 0 8px}
+.mt-groups{display:flex;flex-direction:column;gap:14px;align-items:center;padding:8px 2px 12px}
+.mt-group{text-align:center;max-width:100%}
+.mt-group .g-label{font-weight:800;color:var(--muted);margin-bottom:7px;font-size:1rem}
+.mt-bundles,.mt-ones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.mt-bundle{position:relative;width:56px;height:96px;border:3px solid var(--amber);border-radius:14px;background:var(--amber-soft);padding:7px 6px;display:flex;gap:2px;justify-content:center;transition:opacity .3s,border-color .3s,background .3s}
+.mt-bundle .mini{width:3.5px;border-radius:3px;background:linear-gradient(180deg,#d99a4e,#a9763f)}
+.mt-bundle .tie{position:absolute;left:3px;right:3px;top:42px;height:13px;border-radius:6px;background:var(--red);opacity:.9}
+.mt-bundle .b-num{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--amber);color:#3a2703;font-weight:800;font-size:.82rem;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}
+.mt-bundle.crossed{border-color:#e0231c;background:#f6e3da}
+.mt-bundle.crossed .mini{opacity:.4}
+.mt-bundle.crossed .tie{opacity:.45}
+.mt-bundle.crossed::after,.mt-stick.crossed::after{
+  content:"";position:absolute;left:-6px;right:-6px;top:50%;height:9px;border-radius:5px;background:#e0231c;
+  transform:rotate(-38deg);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 3px 7px rgba(0,0,0,.3);z-index:2;
+}
+.mt-sub-ones-hand{display:flex;flex-direction:column;gap:16px;width:100%;align-items:center}
+.mt-sub-hands .mt-hand-svg{width:min(190px,100%)}
+.mt-sub-hands.two .mt-hand-svg{width:min(152px,47%)}
+.mt-hand-caption{font-weight:800;color:var(--muted);line-height:1.65;margin-top:4px;font-size:.95rem}
+.mt-hand-caption .red{color:var(--red)}
+.mt-hand-caption .green{color:var(--green)}
+.mt-bundle.counted{border-color:var(--green);background:var(--green-soft)}
+.mt-bundle.counted .b-num{background:var(--green);color:#fff}
+.mt-bundle.next{box-shadow:0 0 0 4px var(--amber-soft);border-color:var(--amber)}
+.mt-stick{position:relative;width:17px;height:96px;border-radius:9px;background:linear-gradient(180deg,#e0aa5e,#a9763f);border:2px solid #8a5f30;transition:opacity .3s,transform .3s,background .3s}
+.mt-stick.crossed{background:linear-gradient(180deg,#ecd9c4,#cbb59a);border-color:#b39a7d;transform:rotate(7deg)}
+.mt-stick.next{box-shadow:0 0 0 4px var(--amber-soft)}
+.mt-count-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.mt-count-box{flex:1 1 120px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:8px 10px;text-align:center;min-width:0}
+.mt-count-box .v{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.9rem;font-weight:800;line-height:1.25;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+.mt-count-box .l{color:var(--muted);font-weight:700;font-size:.92rem}
+.mt-head-hand{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;padding:6px 2px 10px}
+@media (max-width:420px){.mt-head-hand{gap:7px}}
+.mt-head-side,.mt-hand-side{text-align:center;min-width:0}
+.mt-side-label{font-weight:800;color:var(--muted);line-height:1.6;margin-top:6px;font-size:clamp(.92rem,4vw,1.02rem)}
+.mt-side-label b{color:var(--teal-dark)}
+.mt-thought{position:relative;display:inline-block;background:var(--surface);border:4px solid var(--teal);border-radius:50%;min-width:118px;padding:16px 12px 12px;box-shadow:var(--shadow)}
+.mt-thought .n{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(2.5rem,11vw,3.4rem);font-weight:800;line-height:1.15;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+.mt-thought .cap{font-weight:800;color:var(--muted);font-size:.9rem;line-height:1.4}
+.mt-thought::after,.mt-thought::before{content:"";position:absolute;background:var(--surface);border:3px solid var(--teal);border-radius:50%}
+.mt-thought::after{width:20px;height:20px;bottom:-17px;inset-inline-start:38px}
+.mt-thought::before{width:11px;height:11px;bottom:-30px;inset-inline-start:52px}
+.mt-face{display:block;margin:34px auto 0;width:118px;height:auto}
+.mt-hands{display:flex;gap:6px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.mt-hand-svg{width:min(168px,100%);height:auto}
+.mt-hands.two .mt-hand-svg{width:min(138px,47%)}
+.mt-hand-svg text{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800}
+.mt-hand-bundles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.mt-viz{scroll-margin-top:8px}
+@media (max-width:560px){
+  #mtStageCard{padding:12px}
+  .mt-op-display{font-size:2.15rem}
+  .mt-dir-banner{padding:4px 14px;margin:4px auto 2px;font-size:1.05rem}
+  .mt-method-tabs{margin-top:10px}
+  .mt-method-tabs button{padding:9px 6px}
+  .mt-mode-seg{margin-top:8px}
+  .mt-mode-seg button{padding:7px 6px;font-size:.95rem}
+  .mt-viz{margin-top:8px}
+  .mt-info{min-height:0;margin:8px 2px 0;font-size:1.05rem;line-height:1.65}
+  .mt-trail{margin:7px 0 0}
+  #mtFeedback{min-height:40px;margin-top:8px;padding:6px 10px;font-size:1.08rem}
+  .mt-controls{margin-top:10px;gap:8px}
+  .mt-controls .btn{padding:11px 14px}
+  .mt-thought{min-width:104px;padding:12px 10px 9px}
+  .mt-face{width:96px;margin-top:30px}
+}
+
 /* Result */
 .result{position:relative;overflow:hidden;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:24px;
   box-shadow:var(--shadow);padding:28px 16px;margin-top:16px}
@@ -380,6 +511,16 @@ input,select{font-family:inherit;min-height:44px}
 .msg{border-radius:12px;padding:9px 14px;font-weight:700;margin-top:10px;display:none}
 .msg.ok{display:block;background:var(--green-soft);color:var(--green)}
 .msg.err{display:block;background:var(--red-soft);color:var(--red)}
+.msg.warn{display:block;background:var(--amber-soft);color:#7a4d00;line-height:1.75}
+@media (prefers-color-scheme:dark){.msg.warn{color:var(--amber)}}
+.tts-install-btn{display:flex;margin:10px auto 2px;font-size:1.08rem;padding:12px 26px;border-radius:15px}
+.tts-install-note{display:block;margin-top:6px;font-size:.95rem}
+.tts-install-box{max-width:520px;margin:10px auto 2px;background:var(--amber-soft);color:#7a4d00;
+  border-radius:16px;padding:12px 16px;font-weight:700;line-height:1.75;text-align:center}
+@media (prefers-color-scheme:dark){.tts-install-box{color:var(--amber)}}
+.tts-install-box[hidden]{display:none}
+.modal .tts-install-box{margin-inline:0;text-align:start}
+.modal .tts-install-btn{margin-inline:0}
 .teacher-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .teacher-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:8px 14px}
@@ -419,6 +560,7 @@ input,select{font-family:inherit;min-height:44px}
       <button class="btn amber" id="soundTestBtn">جرّب الصوت</button>
       <span class="sound-status" id="soundStatus" aria-live="polite"></span>
     </div>
+    <div class="tts-install-box" id="ttsInstallHome" hidden></div>
     <div class="subjects">
       <button class="subject-card arabic" id="goArabic">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><path d="M50 26 C40 18 26 17 18 20 V76 C26 73 40 74 50 82 C60 74 74 73 82 76 V20 C74 17 60 18 50 26 Z" fill="#fff"/><path d="M50 26 V82" stroke="#0d7a6a" stroke-width="3"/><text x="34" y="58" font-size="30" font-weight="800" fill="#0d7a6a" text-anchor="middle" font-family="sans-serif">ع</text><text x="67" y="58" font-size="24" font-weight="800" fill="#f2a81d" text-anchor="middle" font-family="sans-serif">ض</text></svg>
@@ -436,6 +578,29 @@ input,select{font-family:inherit;min-height:44px}
         <div class="d">أشكال الحروف، «اكتب كذا» ورتّب الحروف، وربط الكلمة</div>
       </button>
     </div>
+    <button class="mt-home-btn" id="goMathTeach">
+      <span class="mt-home-text">
+        <span class="t">تعليم الرياضيات</span>
+        <span class="d" style="display:block">خط الأعداد: الجمع يقفز لليمين تصاعديًا والطرح لليسار تنازليًا، والعصي تُشطَب في الطرح، والعدد الكبير في الرأس والثاني على اليد في الجمع.</span>
+      </span>
+      <svg viewBox="0 0 320 120" aria-hidden="true">
+        <path d="M52 62 Q82 8 112 62" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8" stroke-linecap="round"/>
+        <path d="M112 62 Q142 8 172 62" fill="none" stroke="#ffd94d" stroke-width="5" stroke-dasharray="9 8" stroke-linecap="round"/>
+        <path d="M172 62 Q202 8 232 62" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8" stroke-linecap="round"/>
+        <line x1="18" y1="78" x2="292" y2="78" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M292 78 L272 66 L272 90 Z" fill="#ffd94d"/>
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <line x1="52" y1="68" x2="52" y2="88"/><line x1="112" y1="68" x2="112" y2="88"/>
+          <line x1="172" y1="68" x2="172" y2="88"/><line x1="232" y1="68" x2="232" y2="88"/>
+        </g>
+        <g fill="#fff" font-size="21" font-weight="800" text-anchor="middle" font-family="sans-serif">
+          <text x="52" y="114">34</text><text x="112" y="114">35</text><text x="172" y="114">36</text><text x="232" y="114">37</text>
+        </g>
+        <circle cx="232" cy="40" r="15" fill="#f2c49b"/>
+        <path d="M217 37 a15 15 0 0 1 30 0 Z" fill="#0d7a6a"/>
+        <rect x="219" y="54" width="26" height="22" rx="8" fill="#2f7fe0"/>
+      </svg>
+    </button>
   </section>
 
   <!-- SUBJECT / STAGES -->
@@ -443,6 +608,7 @@ input,select{font-family:inherit;min-height:44px}
     <div class="subject-head"><h1 id="subjectTitle"></h1></div>
     <p class="hint">الترتيب المرقّم هو الترتيب المقترح، ويمكن للمعلم دخول أي مرحلة مباشرة لتناسب الدرس.</p>
     <div class="stages" id="stageCards"></div>
+    <button class="btn amber mt-subject-btn" id="mtSubjectBtn" style="display:none">تعليم الرياضيات بالصور: خط الأعداد والعصي واليد</button>
   </section>
 
   <!-- GAME -->
@@ -517,7 +683,7 @@ input,select{font-family:inherit;min-height:44px}
   <section class="screen" id="screen-learn">
     <div class="learn-head">
       <h1>مكان التعليم</h1>
-      <p class="hint" style="margin-bottom:0">تعلّم بهدوء: أشكال الحرف في الكلمة، وكيف ترتبط الحروف لتكوّن كلمة.</p>
+      <p class="hint" style="margin-bottom:0">تعلّم بهدوء: أشكال الحرف في الكلمة، وكيف ترتبط الحروف لتكوّن كلمة، وتعليم الرياضيات بخط الأعداد والعصي واليد.</p>
     </div>
     <nav class="learn-path" aria-label="مسار التعلم">
       <button class="path-step" data-path="listen">اسمع الصوت</button><span class="path-arrow">←</span>
@@ -532,6 +698,7 @@ input,select{font-family:inherit;min-height:44px}
       <button id="tabCw">اكتب كذا ورتّب الحروف</button>
       <button id="tabExercise">تمرين صغير</button>
       <button id="tabNewWord">أضف كلمة جديدة</button>
+      <button id="tabMathTeach" class="mt-tab">تعليم الرياضيات</button>
     </div>
 
     <div class="learn-panel active" id="panelLetters">
@@ -738,6 +905,73 @@ input,select{font-family:inherit;min-height:44px}
         </div>
       </div>
     </div>
+
+    <div class="learn-panel" id="panelMathTeach">
+      <div class="learn-card mt-card-anchor" id="mtSetupCard">
+        <p class="ex-title">تعليم الرياضيات</p>
+        <p class="ex-prompt">يدخل المعلم عملية جمع أو طرح تأسيسية حتى ٩٩، فيعرضها البرنامج بطريقتين: <b>خط الأعداد</b> (الجمع يقفز لليمين تصاعديًا، والطرح لليسار تنازليًا)، و<b>العصي واليد</b> (تشطيب العصي في الطرح، والعدد الكبير في الرأس والثاني على اليد في الجمع).</p>
+        <div class="mt-setup-grid">
+          <div class="field">
+            <label for="mtA">العدد الأول</label>
+            <input id="mtA" type="text" inputmode="numeric" autocomplete="off" value="34" aria-label="العدد الأول">
+          </div>
+          <div class="field">
+            <label id="mtOpLabel">العملية</label>
+            <div class="mt-op-seg" role="group" aria-labelledby="mtOpLabel">
+              <button type="button" id="mtOpPlus" aria-label="جمع">+</button>
+              <button type="button" id="mtOpMinus" aria-label="طرح">−</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mtB">العدد الثاني</label>
+            <input id="mtB" type="text" inputmode="numeric" autocomplete="off" value="5" aria-label="العدد الثاني">
+          </div>
+        </div>
+        <button class="btn primary mt-show-btn" id="mtShow">اعرض العملية</button>
+        <div class="mt-examples" aria-label="أمثلة جاهزة">
+          <span class="lbl">أمثلة جاهزة:</span>
+          <button type="button" data-mt-example="34+5">34 + 5</button>
+          <button type="button" data-mt-example="47-6">47 − 6</button>
+          <button type="button" data-mt-example="32+24">32 + 24</button>
+          <button type="button" data-mt-example="58-24">58 − 24</button>
+          <button type="button" data-mt-example="45+30">45 + 30</button>
+          <button type="button" data-mt-example="76-35">76 − 35</button>
+        </div>
+        <div class="msg" id="mtMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="learn-card mt-card-anchor" id="mtStageCard">
+        <div class="mt-op-display" id="mtOpDisplay" aria-live="polite"></div>
+        <div class="mt-dir-banner plus" id="mtDirBanner"></div>
+        <div class="mt-method-tabs" role="tablist" aria-label="طريقة العرض">
+          <button type="button" id="mtMethodLine" class="sel">خط الأعداد</button>
+          <button type="button" id="mtMethodSticks">العصي واليد</button>
+        </div>
+        <div class="mt-mode-seg" role="group" aria-label="طريقة التحريك">
+          <button type="button" id="mtModeStudent" class="sel">الطالب يقفز ويعدّ بنفسه</button>
+          <button type="button" id="mtModeAuto">تحريك تلقائي</button>
+        </div>
+
+        <div class="mt-viz active" id="mtVizLine">
+          <div class="mt-stage-box" id="mtLineBox"></div>
+          <p class="mt-info" id="mtLineInfo" aria-live="polite"></p>
+        </div>
+        <div class="mt-viz" id="mtVizSticks">
+          <div class="mt-stage-box" id="mtSticksBox"></div>
+          <p class="mt-info" id="mtSticksInfo" aria-live="polite"></p>
+        </div>
+
+        <div class="mt-trail" id="mtTrail" aria-label="العدّ خطوة خطوة"></div>
+        <div class="ex-feedback" id="mtFeedback" aria-live="polite"></div>
+        <div class="mt-controls">
+          <button class="btn primary mt-step-btn" id="mtStepBtn">اقفز خطوة</button>
+          <button class="btn amber" id="mtAutoBtn">تشغيل تلقائي</button>
+          <button class="btn" id="mtResetBtn">إعادة</button>
+          <button class="btn" id="mtNewBtn">عملية جديدة</button>
+          <button class="btn" id="mtSpeakBtn">اسمع العملية</button>
+        </div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -784,10 +1018,11 @@ input,select{font-family:inherit;min-height:44px}
         <li>الخيار الثالث في الصفحة الأولى، وهو قسم هادئ بلا مؤقت ولا حفرة.</li>
         <li><b>أشكال الحرف:</b> اختر حرفاً من الشبكة أو اكتبه، فيعرض شكله منفصلاً وفي بداية الكلمة ووسطها وآخرها مع أمثلة ملوّنة، وينبّه للحروف التي لا تربط ما بعدها (ا د ذ ر ز و).</li>
         <li><b>ربط الكلمة:</b> اكتب كلمة أو اختر مثالاً جاهزاً، فتظهر حروفها منفصلة ثم ترتبط خطوة خطوة حتى تكتمل الكلمة كما تُكتب.</li>
-        <li>مسار التعلم في الأعلى: <b>اسمع الصوت ← شاهد الشكل ← اربط الحروف ← اقرأ الكلمة ← اكتبها</b>. زر «اسمع» ينطق الحرف بأصواته القصيرة والمدودة (بَ بِ بُ با بو بي) وينطق الكلمة ومقاطعها ببطء بصوت الجهاز العربي إن توفر.</li>
+        <li>مسار التعلم في الأعلى: <b>اسمع الصوت ← شاهد الشكل ← اربط الحروف ← اقرأ الكلمة ← اكتبها</b>. زر «اسمع» ينطق الحرف بأصواته القصيرة والمدودة (بَ بِ بُ با بو بي) وينطق الكلمة ومقاطعها ببطء بالصوت العربي إن توفر في التطبيق أو الجهاز. وإن لم يكن صوت العربية مثبّتاً في الجوال يظهر زر <b>«تثبيت صوت العربية»</b>، وبعد تثبيته اضغط «اسمع» مرة أخرى.</li>
         <li><b>اكتب كذا ورتّب الحروف:</b> يكتب المعلم كلمة (أو يختار كلمة جاهزة أو محفوظة)، فيعرض البرنامج «اكتب: كتاب» مثلاً مع زر «اسمع الكلمة»، وحروف الكلمة في بطاقات كبيرة مبعثرة يلمسها الطالب بالترتيب الصحيح لتتكوّن في الخانات. فيه حذف آخر حرف، وإعادة الترتيب وخلط الحروف، وتلميح يكشف الحرف التالي، وعند الإكمال تظهر الكلمة متصلة ثم ينتقل إلى «اربط الحروف خطوة خطوة» و«إعادة المشهد» ثم «اكتبها بنفسك». الحروف المكررة لها بطاقات مستقلة، وكلمات المعلم تُحفظ على نفس الجهاز.</li>
         <li><b>تمرين صغير</b> اختياري بعد الربط: اختيار الكلمة المتصلة الصحيحة من ٣ أشكال، وترتيب حروف كلمة قصيرة باللمس، وكتابة الكلمة.</li>
         <li><b>أضف كلمة جديدة:</b> اكتب أي كلمة فتنفصل حروفها فوراً، ثم يمر الطالب بالترتيب: «اختر» الكلمة المتصلة، ثم «رتّبها» باللمس، ثم «اكتبها بنفسك»، ثم «اربط الحروف خطوة خطوة» مع «إعادة المشهد». الكلمات المضافة تُحفظ على نفس الجهاز ويمكن اختيارها أو حذفها.</li>
+        <li><b>تعليم الرياضيات:</b> تبويب في مكان التعليم، وله زر بارز في الصفحة الأولى وزر في صفحة مراحل الرياضيات. يدخل المعلم عملية جمع أو طرح تأسيسية حتى ٩٩ بلا إعادة تجميع أو استلاف (أو يختار مثالاً جاهزاً مثل 34+5 و47−6 و32+24)، فيعرضها بطريقتين: <b>خط الأعداد</b> يقف فيه الطالب على العدد الأول ويقفز في الجمع لليمين تصاعديًا وفي الطرح لليسار تنازليًا مع عدّ كل قفزة، والعمليات الأكبر تقفز بالعشرات ثم الآحاد؛ و<b>العصي واليد</b> تُشطَّب فيه عصي العدد الثاني وأصابع اليد واحدة واحدة بخط أحمر مائل واضح في الطرح، وتبقى الأصابع غير المشطوبة هي الباقي حتى يظهر، وفي الجمع يوضع العدد الكبير في الرأس والثاني على الأصابع (وحزم العشرات إن زاد عن ١٠) ويُعدّ تصاعديًا حتى النتيجة. فيه وضعا «الطالب يقفز ويعدّ بنفسه» و«تحريك تلقائي»، وأزرار خطوة وتشغيل تلقائي وإعادة وعملية جديدة، ونطق عربي للعدّ إن توفر مع كتابته دائماً، وتعزيز «أحسنت/رائع» عند إتمام الطالب بنفسه.</li>
       </ul>
       <h3>للمعلم</h3>
       <ul>
@@ -830,7 +1065,8 @@ input,select{font-family:inherit;min-height:44px}
         <button class="btn amber" id="soundTestBtn2">جرّب الصوت</button>
         <span class="sound-status" id="soundStatus2" aria-live="polite"></span>
       </div>
-      <p style="color:var(--muted);margin:6px 0 0">إذا لم تسمع الصوت في جوالك اضغط «جرّب الصوت» وارفع صوت الجهاز، وتأكد أن وضع الصامت غير مفعّل.</p>
+      <div class="tts-install-box" id="ttsInstallSettings" hidden></div>
+      <p style="color:var(--muted);margin:6px 0 0">إذا لم تسمع الصوت في جوالك اضغط «جرّب الصوت» وارفع صوت الجهاز، وتأكد أن وضع الصامت غير مفعّل. وإن ظهر زر «تثبيت صوت العربية» فاضغطه لتثبيت صوت العربية في الجهاز، ثم عد واضغط «جرّب الصوت» مرة أخرى.</p>
 
       <h3>بنك الكلمات ـ إضافة كلمة للمعلم</h3>
       <p style="margin:0 0 4px">أضف كلمة لمراحل العربية من ١ إلى ٤ أو مرحلة المد ٦ مع تصنيفها الصحيح، وستدخل في الأسئلة مباشرة.</p>
@@ -1318,30 +1554,56 @@ function updateSoundStatus(extra,cls){
     el.className="sound-status "+(cls||(settings.sound?"on":"off"));
   });
 }
+var testSoundRun=0;
 function testSound(){
   /* un-mute first: a saved mute must never block the test button */
   if(!settings.sound){
     settings.sound=true;saveState();
     if(typeof segSelect==="function")segSelect("soundSeg","data-sound","on");
   }
+  var run=++testSoundRun;
   unlockSounds();
   ensureAudio(); /* fallback readiness only; never counted as success */
-  updateSoundStatus("جارٍ تشغيل صوت التجربة…");
-  /* played directly inside this touch handler: no delay, no setTimeout */
+  if(typeof hideTtsInstallBoxes==="function")hideTtsInstallBoxes();
+  updateSoundStatus("جارٍ تشغيل نغمة التجربة، ثم تجربة النطق العربي…");
+  var spoken=false;
+  function speakTest(toneOk){
+    if(spoken||run!==testSoundRun)return;
+    spoken=true;
+    if(typeof speakArabic!=="function"){
+      updateSoundStatus("النغمة تعمل ✓ هل سمعتها؟ نطق العربية غير متوفر هنا، وستعمل النغمات التعليمية وتظهر الكلمات مكتوبة.","off");
+      return;
+    }
+    /* the same unified speech path as letters, words and praise:
+       native Capacitor TTS in the APK first, browser Arabic voice next */
+    speakArabic(["الصوت يعمل"],{rate:.85,explicit:true,fallbackTones:false}).then(function(res){
+      if(run!==testSoundRun)return;
+      var toneText=toneOk?"الصوت يعمل ✓ هل سمعت النغمة؟ "
+        :"تعذّر تشغيل ملف النغمة فجرّبت صوتاً بديلاً. ";
+      if(res&&res.ok){
+        if(typeof hideTtsInstallBoxes==="function")hideTtsInstallBoxes();
+        updateSoundStatus(toneText+"والنطق العربي يعمل"+(res.engine==="native"?" من التطبيق":"")
+          +"، والآن يُسمَع: «الصوت يعمل»");
+      }else if(res&&(res.reason==="native-unsupported"||res.reason==="native-error")){
+        updateSoundStatus(toneText+"لكن صوت العربية غير مثبّت في هذا الجهاز بعد، فاضغط «تثبيت صوت العربية» ثم عد واضغط «جرّب الصوت» مرة أخرى.","off");
+        if(typeof showTtsInstallBoxes==="function")showTtsInstallBoxes();
+      }else{
+        updateSoundStatus(toneText+"نطق العربية غير متوفر هنا، وستعمل النغمات التعليمية وتظهر الكلمات مكتوبة لتقرأها مع المعلم.","off");
+      }
+    });
+  }
+  /* tone played directly inside this touch handler; speech follows it */
   playSound("test",fbJoy,function(){
-    var hasVoice=(typeof arabicVoice==="function")&&!!arabicVoice();
-    updateSoundStatus(hasVoice
-      ?"الصوت يعمل ✓ هل سمعت النغمة؟ وسيُسمَع الآن: «أحسنت! الصوت يعمل»"
-      :"الصوت يعمل ✓ هل سمعت النغمة؟ نطق العربية غير متوفر في هذا الجهاز، وستعمل النغمات التعليمية بدلاً منه");
     var el=soundEls.test;
-    if(el&&hasVoice){
+    var timer=setTimeout(function(){speakTest(true);},1500);
+    if(el){
       el.onended=function(){
-        el.onended=null;
-        if(typeof speakPraise==="function")speakPraise("أحسنت! الصوت يعمل");
+        el.onended=null;clearTimeout(timer);speakTest(true);
       };
     }
   },function(){
-    updateSoundStatus("تعذّر تشغيل ملف الصوت في هذا المتصفح، فجرّبت صوتاً بديلاً. إن لم تسمع شيئاً فارفع صوت الوسائط وألغِ وضع الصامت، ثم اضغط «جرّب الصوت» مرة أخرى.","off");
+    /* the fallback tone was already attempted; still test Arabic speech */
+    setTimeout(function(){speakTest(false);},900);
   });
 }
 $("soundTestBtn").addEventListener("click",testSound);
@@ -1739,10 +2001,11 @@ function showScreen(name){
   $("backBtn").style.display=(name==="home")?"none":"";
   window.scrollTo(0,0);
 }
-function goHome(){stopTimer();stopLinkAuto();stopSpeech();game=null;screenStack=["home"];showScreen("home");}
+function goHome(){stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();game=null;screenStack=["home"];showScreen("home");}
 function goSubject(subject){
-  stopTimer();stopLinkAuto();stopSpeech();game=null;currentSubject=subject;
+  stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();game=null;currentSubject=subject;
   $("subjectTitle").textContent=SUBJECTS[subject].title;
+  $("mtSubjectBtn").style.display=(subject==="math")?"":"none";
   renderStages();
   screenStack=["home","subject"];showScreen("subject");
 }
@@ -1771,6 +2034,15 @@ $("goLearn").addEventListener("click",function(){goLearn();});
 function goLearn(){
   stopTimer();game=null;screenStack=["home","learn"];showScreen("learn");
 }
+function goMathTeach(){
+  goLearn();
+  showLearnPanel("mathteach");
+  setTimeout(function(){
+    $("mtSetupCard").scrollIntoView({behavior:"auto",block:"start"});
+  },60);
+}
+$("goMathTeach").addEventListener("click",goMathTeach);
+$("mtSubjectBtn").addEventListener("click",goMathTeach);
 $("backBtn").addEventListener("click",function(){
   if($("screen-game").classList.contains("active"))goSubject(currentSubject);
   else goHome();
@@ -1779,7 +2051,7 @@ $("backBtn").addEventListener("click",function(){
 /* ============ Game engine ============ */
 var timerInt=null;
 function startStage(subject,stage){
-  unlockSounds();ensureAudio();stopLinkAuto();stopSpeech();
+  unlockSounds();ensureAudio();stopLinkAuto();stopMathAuto();stopSpeech();
   currentSubject=subject;
   game={
     subject:subject,stage:stage,
@@ -2199,77 +2471,298 @@ renderTeacherList();
 
 
 /* ============ Learning place: letter shapes + word linking ============ */
-/* Arabic text-to-speech from the device, when available */
+/* ============ Arabic speech: one path for every spoken phrase ============
+   In the APK the Android WebView often has no Arabic speechSynthesis voice
+   (seen on Redmi 9: «نطق العربية غير متوفر في هذا الجهاز»), so the native
+   Capacitor TextToSpeech plugin (@capacitor-community/text-to-speech,
+   added by the APK build workflow) is used first whenever
+   window.Capacitor.Plugins.TextToSpeech exists. No import or bundler:
+   the plugin is only detected at runtime, so this same file still runs
+   standalone in a browser, where the Arabic speechSynthesis voice is used.
+   Only when neither can speak Arabic do the embedded educational tones
+   play (for explicit «اسمع» requests) with the phrase written out.
+   Letters, word syllables, praise phrases and the sound test all pass
+   through speakArabic(), so they can never drift onto different engines,
+   and a speech failure never blocks the tones or the game. */
+var speechGeneration=0;
+var speechRetryTimer=null;
+var nativeTtsLang=null; /* cached supported Arabic language, e.g. "ar-SA" */
+
+function nativeTts(){
+  try{
+    var cap=window.Capacitor;
+    var plugin=cap&&cap.Plugins&&cap.Plugins.TextToSpeech;
+    return (plugin&&typeof plugin.speak==="function")?plugin:null;
+  }catch(e){return null;}
+}
 function arabicVoice(){
   if(!("speechSynthesis" in window))return null;
   var voices=[];
   try{voices=window.speechSynthesis.getVoices()||[];}catch(e){}
   for(var i=0;i<voices.length;i++){
-    if(String(voices[i].lang||"").replace("_","-").toLowerCase().indexOf("ar")===0)return voices[i];
+    if(/^ar($|-)/i.test(String(voices[i].lang||"").replace(/_/g,"-")))return voices[i];
   }
   return null;
 }
-function stopSpeech(){
-  if("speechSynthesis" in window){try{window.speechSynthesis.cancel();}catch(e){}}
+/* Resolve {ok,value} / {ok:false,error} / {ok:false,timeout:true} so a
+   plugin call that hangs or rejects can never stall speech or play. */
+function settlePromise(value,ms){
+  return new Promise(function(resolve){
+    var done=false;
+    var timer=setTimeout(function(){
+      if(!done){done=true;resolve({ok:false,timeout:true});}
+    },ms);
+    Promise.resolve(value).then(function(v){
+      if(!done){done=true;clearTimeout(timer);resolve({ok:true,value:v});}
+    },function(err){
+      if(!done){done=true;clearTimeout(timer);resolve({ok:false,error:err});}
+    });
+  });
 }
-var speechRetryTimer=null;
-function speakSequence(parts,msgEl,rate,isRetry){
-  function note(text){if(msgEl){msgEl.textContent=text;msgEl.className="msg err";}}
-  function fallback(text){
-    /* never total silence: educational tones through the <audio> player,
-       plus the phrase itself written out to read aloud with the teacher */
-    sndTeachTones();
-    note(text+" اقرأها بصوت عالٍ: «"+parts.join(" ـ ")+"»");
-    return false;
+function callPlugin(plugin,method,arg,ms){
+  try{
+    return settlePromise(arg===undefined?plugin[method]():plugin[method](arg),ms);
+  }catch(e){return Promise.resolve({ok:false,error:e});}
+}
+function normalizeLangTag(lang){return String(lang||"").replace(/_/g,"-");}
+function isArabicLangTag(lang){return /^ar($|-)/i.test(normalizeLangTag(lang));}
+/* Try ar-SA first; if that exact language is unsupported, accept any
+   Arabic language the device reports. A positive result is cached; a
+   negative one is not, so installing a voice then tapping «اسمع» again
+   re-checks without restarting the app. checked:false means the plugin
+   could not answer, in which case ar-SA is tried directly. */
+function resolveNativeArabicLang(plugin){
+  if(nativeTtsLang)return Promise.resolve({lang:nativeTtsLang,supported:true,checked:true});
+  var checked=false;
+  var first=(typeof plugin.isLanguageSupported==="function")
+    ?callPlugin(plugin,"isLanguageSupported",{lang:"ar-SA"},1800)
+    :Promise.resolve(null);
+  return first.then(function(r){
+    if(r&&r.ok){
+      checked=true;
+      if(r.value===true||(r.value&&r.value.supported===true)){
+        nativeTtsLang="ar-SA";
+        return {lang:nativeTtsLang,supported:true,checked:true};
+      }
+    }
+    if(typeof plugin.getSupportedLanguages!=="function"){
+      return {lang:null,supported:false,checked:checked};
+    }
+    return callPlugin(plugin,"getSupportedLanguages",undefined,1800).then(function(r2){
+      if(r2&&r2.ok){
+        checked=true;
+        var langs=Array.isArray(r2.value)?r2.value:((r2.value&&r2.value.languages)||[]);
+        var found=null;
+        function rank(l){
+          var n=normalizeLangTag(l).toLowerCase();
+          return n==="ar-sa"?0:(n==="ar"?1:2);
+        }
+        langs.forEach(function(l){
+          if(isArabicLangTag(l)&&(!found||rank(l)<rank(found)))found=l;
+        });
+        if(found){
+          nativeTtsLang=normalizeLangTag(found);
+          return {lang:nativeTtsLang,supported:true,checked:true};
+        }
+      }
+      return {lang:null,supported:false,checked:checked};
+    });
+  });
+}
+function stopPreviousSpeech(plugin){
+  if("speechSynthesis" in window){try{window.speechSynthesis.cancel();}catch(e){}}
+  if(plugin&&typeof plugin.stop==="function"){
+    return callPlugin(plugin,"stop",undefined,800).then(function(){return null;});
   }
-  if(!settings.sound){
-    return fallback("الصوت مكتوم من الإعدادات. اضغط «جرّب الصوت» في الصفحة الأولى لتشغيله.");
+  return Promise.resolve(null);
+}
+function stopSpeech(){
+  speechGeneration++;
+  if(speechRetryTimer){clearTimeout(speechRetryTimer);speechRetryTimer=null;}
+  stopPreviousSpeech(nativeTts());
+}
+/* ---- «تثبيت صوت العربية» ---- */
+function openTtsInstall(btn){
+  var plugin=nativeTts();
+  nativeTtsLang=null; /* re-check the language after the user installs a voice */
+  function setNote(text){
+    if(!btn)return;
+    btn.disabled=false;
+    btn.textContent="تثبيت صوت العربية";
+    var note=btn.parentNode&&btn.parentNode.querySelector(".tts-install-note");
+    if(note)note.textContent=text;
   }
-  unlockSounds();ensureAudio();
+  function manual(){
+    setNote("افتح إعدادات الجهاز وابحث عن «تحويل النص إلى كلام»، ثم ثبّت صوت العربية وعد واضغط «اسمع» أو «جرّب الصوت» مرة أخرى.");
+  }
+  if(!plugin||typeof plugin.openInstall!=="function"){manual();return;}
+  if(btn)btn.disabled=true;
+  callPlugin(plugin,"openInstall",undefined,4000).then(function(r){
+    if(r&&r.ok){
+      setNote("ثبّت صوت العربية في الشاشة التي فُتحت، ثم عد إلى البرنامج واضغط «اسمع» أو «جرّب الصوت» مرة أخرى.");
+    }else{
+      manual();
+    }
+  });
+}
+function fillTtsInstallBox(box,leadText){
+  if(!box)return;
+  box.innerHTML="";
+  var lead=document.createElement("span");
+  lead.textContent=leadText;
+  box.appendChild(lead);
+  var btn=document.createElement("button");
+  btn.type="button";
+  btn.className="btn amber tts-install-btn";
+  btn.textContent="تثبيت صوت العربية";
+  btn.addEventListener("click",function(){openTtsInstall(btn);});
+  box.appendChild(btn);
+  var note=document.createElement("span");
+  note.className="tts-install-note";
+  note.textContent="سيفتح هذا الزر شاشة تثبيت أصوات الجهاز. بعد تثبيت العربية عد واضغط «اسمع» مرة أخرى.";
+  box.appendChild(note);
+}
+function showTtsInstallBoxes(){
+  ["ttsInstallHome","ttsInstallSettings"].forEach(function(id){
+    var box=$(id);
+    if(!box)return;
+    fillTtsInstallBox(box,"صوت العربية غير مثبّت في هذا الجهاز بعد، لذلك لا يستطيع التطبيق نطق الحروف والكلمات حتى يُثبَّت.");
+    box.hidden=false;
+  });
+}
+function hideTtsInstallBoxes(){
+  ["ttsInstallHome","ttsInstallSettings"].forEach(function(id){
+    var box=$(id);
+    if(box){box.hidden=true;box.innerHTML="";}
+  });
+}
+/* Explicit «اسمع» requests are never met with silence: educational tones
+   through the embedded <audio> player, plus the phrase written out to
+   read aloud with the teacher. Praise stays silent here because the
+   correct/win tone has already played. */
+function speechFallback(parts,opts,reason){
+  var explicit=opts.explicit!==false;
+  if(explicit&&opts.fallbackTones!==false&&settings.sound)sndTeachTones();
+  if(explicit&&opts.msgEl){
+    var written="اقرأها بصوت عالٍ مع المعلم: «"+parts.join(" ـ ")+"»";
+    opts.msgEl.className="msg warn";
+    if(reason==="native-unsupported"||reason==="native-error"){
+      fillTtsInstallBox(opts.msgEl,
+        "صوت العربية غير مثبّت في هذا الجهاز بعد، فشغّلت نغمات تعليمية بدلاً منه. "+written);
+    }else if(reason==="muted"){
+      opts.msgEl.textContent="الصوت مكتوم من الإعدادات. اضغط «جرّب الصوت» في الصفحة الأولى لتشغيله. "+written;
+    }else{
+      opts.msgEl.textContent="نطق العربية غير متوفر هنا، فشغّلت نغمات تعليمية بدلاً منه. "+written;
+    }
+  }
+  return {ok:false,reason:reason};
+}
+function speakNative(plugin,parts,opts,gen){
+  return resolveNativeArabicLang(plugin).then(function(info){
+    if(gen!==speechGeneration)return {ok:false,reason:"stale"};
+    if(!info.supported&&info.checked){
+      return speechFallback(parts,opts,"native-unsupported");
+    }
+    var lang=info.lang||"ar-SA"; /* language checks unavailable: try ar-SA */
+    /* queueStrategy 1 (Add) keeps letter/syllable sequences in order
+       after the stop() that speakArabic already issued. Native rate is
+       about 0.85 for every phrase; the slower pedagogical rates below
+       apply to the browser voice. */
+    var calls=parts.map(function(text){
+      var p;
+      try{
+        p=plugin.speak({text:text,lang:lang,rate:.85,pitch:opts.pitch||1,volume:1,queueStrategy:1});
+      }catch(e){
+        return Promise.resolve({ok:false,error:e});
+      }
+      /* A speak promise that never settles must not stall the program;
+         after a generous wait, assume the queued speech is playing. */
+      var wait=Math.min(12000,Math.max(4000,String(text).length*400));
+      return settlePromise(p,wait).then(function(r){
+        return r.timeout?{ok:true,timeout:true}:r;
+      });
+    });
+    return Promise.all(calls).then(function(results){
+      if(gen!==speechGeneration)return {ok:false,reason:"stale"};
+      var failed=results.some(function(r){return !r.ok;});
+      if(!failed){
+        if(opts.msgEl){opts.msgEl.className="msg";opts.msgEl.textContent="";}
+        hideTtsInstallBoxes();
+        return {ok:true,engine:"native",lang:lang};
+      }
+      nativeTtsLang=null;
+      return speechFallback(parts,opts,"native-error");
+    });
+  });
+}
+function speakBrowser(parts,opts,gen,isRetry){
   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
-    return fallback("نطق العربية غير متوفر في هذا الجهاز، فشغّلت نغمات تعليمية بدلاً منه. اقرأ بصوت عالٍ مع المعلم.");
+    return Promise.resolve(speechFallback(parts,opts,"no-voice"));
   }
   var voices=[];
   try{voices=window.speechSynthesis.getVoices()||[];}catch(e){}
   var voice=arabicVoice();
   if(!voices.length&&!isRetry){
-    /* voices often load late on phones: wait for voiceschanged, then retry once */
-    var done=false;
-    var retry=function(){
-      if(done)return;done=true;
-      if(speechRetryTimer){clearTimeout(speechRetryTimer);speechRetryTimer=null;}
-      speakSequence(parts,msgEl,rate,true);
-    };
-    try{window.speechSynthesis.onvoiceschanged=retry;}catch(e){}
-    speechRetryTimer=setTimeout(retry,700);
-    return true;
+    /* voices often load late on phones: wait for voiceschanged, retry once */
+    return new Promise(function(resolve){
+      var done=false;
+      var retry=function(){
+        if(done)return;
+        done=true;
+        if(speechRetryTimer){clearTimeout(speechRetryTimer);speechRetryTimer=null;}
+        if(gen!==speechGeneration){resolve({ok:false,reason:"stale"});return;}
+        resolve(speakBrowser(parts,opts,gen,true));
+      };
+      try{window.speechSynthesis.onvoiceschanged=retry;}catch(e){}
+      speechRetryTimer=setTimeout(retry,700);
+    });
   }
-  if(!voice){
-    return fallback("نطق العربية غير متوفر في هذا الجهاز، فشغّلت نغمات تعليمية بدلاً منه. اقرأ بصوت عالٍ مع المعلم، أو فعّل صوتاً عربياً من إعدادات الجهاز.");
-  }
-  if(msgEl)msgEl.className="msg";
-  stopSpeech();
-  parts.forEach(function(text){
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang=voice.lang||"ar-SA";u.rate=rate||.65;u.pitch=1;u.volume=1;
-    u.voice=voice;
-    window.speechSynthesis.speak(u);
-  });
-  return true;
-}
-/* Speak a praise phrase only when an Arabic voice really exists */
-function speakPraise(text){
-  if(!settings.sound)return false;
-  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return false;
-  var voice=arabicVoice();
-  if(!voice)return false;
+  if(!voice)return Promise.resolve(speechFallback(parts,opts,"no-voice"));
   try{
-    stopSpeech();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang=voice.lang||"ar-SA";u.rate=.85;u.pitch=1.1;u.volume=1;u.voice=voice;
-    window.speechSynthesis.speak(u);
-    return true;
-  }catch(e){return false;}
+    parts.forEach(function(text){
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang=voice.lang||"ar-SA";u.rate=opts.rate||.65;u.pitch=opts.pitch||1;u.volume=1;
+      u.voice=voice;
+      window.speechSynthesis.speak(u);
+    });
+  }catch(e){
+    return Promise.resolve(speechFallback(parts,opts,"no-voice"));
+  }
+  if(opts.msgEl){opts.msgEl.className="msg";opts.msgEl.textContent="";}
+  hideTtsInstallBoxes();
+  return Promise.resolve({ok:true,engine:"browser",lang:voice.lang||"ar-SA"});
+}
+/* The one speech entry point. Resolves {ok:true,engine:"native"|"browser"}
+   or {ok:false,reason:"muted"|"native-unsupported"|"native-error"|
+   "no-voice"|"stale"}; it never rejects. */
+function speakArabic(parts,opts){
+  opts=opts||{};
+  parts=(Array.isArray(parts)?parts:[parts]).filter(function(t){
+    return String(t||"").trim()!=="";
+  });
+  if(!parts.length)return Promise.resolve({ok:false,reason:"empty"});
+  if(!settings.sound)return Promise.resolve(speechFallback(parts,opts,"muted"));
+  unlockSounds();ensureAudio();
+  var gen=++speechGeneration;
+  if(speechRetryTimer){clearTimeout(speechRetryTimer);speechRetryTimer=null;}
+  var plugin=nativeTts();
+  return stopPreviousSpeech(plugin).then(function(){
+    if(gen!==speechGeneration)return {ok:false,reason:"stale"};
+    return plugin?speakNative(plugin,parts,opts,gen)
+                 :speakBrowser(parts,opts,gen,false);
+  }).then(function(res){
+    return res;
+  },function(){
+    return speechFallback(parts,opts,plugin?"native-error":"no-voice");
+  });
+}
+function speakSequence(parts,msgEl,rate){
+  return speakArabic(parts,{msgEl:msgEl,rate:rate||.65,explicit:true,fallbackTones:true});
+}
+/* Praise phrases use the same path; silent if no Arabic voice exists,
+   because the correct/win tone has already played. */
+function speakPraise(text){
+  return speakArabic([text],{rate:.85,pitch:1.1,explicit:false,fallbackTones:false});
 }
 if("speechSynthesis" in window){
   try{
@@ -2277,6 +2770,12 @@ if("speechSynthesis" in window){
     window.speechSynthesis.onvoiceschanged=function(){try{window.speechSynthesis.getVoices();}catch(e){}};
   }catch(e){}
 }
+/* Warm up the native engine and cache its Arabic language, when present,
+   so the first «اسمع» tap speaks without a language-check delay. */
+try{
+  var warmPlugin=nativeTts();
+  if(warmPlugin)resolveNativeArabicLang(warmPlugin);
+}catch(e){}
 function letterSounds(letter){
   if(letter==="ا")return ["أَ","إِ","أُ","آ","أُو","إِي"];
   return [letter+"َ",letter+"ِ",letter+"ُ",letter+"ا",letter+"و",letter+"ي"];
@@ -2557,19 +3056,28 @@ function showLearnPanel(which){
   $("tabCw").classList.toggle("sel",which==="cw");
   $("tabExercise").classList.toggle("sel",which==="exercise");
   $("tabNewWord").classList.toggle("sel",which==="newword");
+  $("tabMathTeach").classList.toggle("sel",which==="mathteach");
   $("panelLetters").classList.toggle("active",which==="letters");
   $("panelLink").classList.toggle("active",which==="link");
   $("panelCw").classList.toggle("active",which==="cw");
   $("panelExercise").classList.toggle("active",which==="exercise");
   $("panelNewWord").classList.toggle("active",which==="newword");
+  $("panelMathTeach").classList.toggle("active",which==="mathteach");
   if(which!=="link")stopLinkAuto();
   if(which!=="newword"&&typeof nwStopAuto==="function")nwStopAuto();
+  if(which!=="mathteach")stopMathAuto();
 }
 $("tabLetters").addEventListener("click",function(){showLearnPanel("letters");});
 $("tabLink").addEventListener("click",function(){showLearnPanel("link");});
 $("tabCw").addEventListener("click",function(){showLearnPanel("cw");});
 $("tabExercise").addEventListener("click",function(){showLearnPanel("exercise");});
 $("tabNewWord").addEventListener("click",function(){showLearnPanel("newword");});
+$("tabMathTeach").addEventListener("click",function(){
+  showLearnPanel("mathteach");
+  setTimeout(function(){
+    $("mtSetupCard").scrollIntoView({behavior:"auto",block:"start"});
+  },60);
+});
 
 /* ---- Small exercise after linking ---- */
 var EX_WORDS=["كتاب","مدرسة","باب","شجرة","قلم","سمكة","وردة","تفاح",
@@ -3210,6 +3718,536 @@ Array.prototype.forEach.call(document.querySelectorAll(".path-step"),function(b)
     }
   });
 });
+
+/* ---- Math teaching: number line + sticks/hand ----
+   Foundation level only (up to 99, no regrouping/borrowing), matching
+   the math stages. Each method keeps its own progress: on the number
+   line the student stands on the first number and jumps the second,
+   while in addition with the hand the bigger number goes in the head
+   and the smaller is counted on the fingers, so the step counts can
+   differ (e.g. 5 + 34). Nothing here is saved; it is a teaching board. */
+var mt={a:34,b:5,op:"+",result:39,method:"line",mode:"student",lo:32,hi:41,
+        steps:{line:[],sticks:[]},idx:{line:0,sticks:0},manual:{line:0,sticks:0}};
+var mtOpDraft="+";
+var mtAutoTimer=null;
+function stopMathAuto(){
+  if(mtAutoTimer){clearInterval(mtAutoTimer);mtAutoTimer=null;}
+  var btn=$("mtAutoBtn");
+  if(btn)btn.textContent="تشغيل تلقائي";
+}
+var MT_SMALL_WORDS=["صفر","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة",
+  "أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"];
+var MT_TENS_WORDS=["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
+function mtNumWord(n){
+  if(n<20)return MT_SMALL_WORDS[n];
+  var t=Math.floor(n/10),o=n%10;
+  return o===0?MT_TENS_WORDS[t]:MT_SMALL_WORDS[o]+" و"+MT_TENS_WORDS[t];
+}
+function mtParseNum(v){
+  var s=String(v||"").trim()
+    .replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x660);})
+    .replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-0x6F0);});
+  if(!/^\d{1,3}$/.test(s))return NaN;
+  return parseInt(s,10);
+}
+function mtValidate(a,op,b){
+  if(isNaN(a)||isNaN(b))return "اكتب العدد الأول والعدد الثاني أرقاماً، مثل 34 و5.";
+  if(a<1||a>99||b<1||b>99)return "الأعداد في هذا الدرس من 1 إلى 99 فقط.";
+  if(op==="+"&&a+b>99)return "النتيجة أكبر من 99. اختر عملية تأسيسية نتيجتها حتى 99، مثل 34 + 5.";
+  if(op==="-"&&b>a)return "في الطرح التأسيسي يكون العدد الأول أكبر من الثاني أو يساويه، مثل 47 − 6.";
+  if(op==="+"&&(a%10)+(b%10)>9)
+    return "هذه العملية فيها إعادة تجميع في الآحاد، ودرسنا التأسيسي بلا إعادة تجميع. جرّب مثل 34 + 5 أو 32 + 24.";
+  if(op==="-"&&(a%10)<(b%10))
+    return "هذه العملية فيها استلاف في الآحاد، ودرسنا التأسيسي بلا استلاف. جرّب مثل 47 − 6 أو 58 − 24.";
+  return "";
+}
+/* Small amounts jump/count one by one; larger amounts go by tens
+   first, then ones, so the demonstration never drags. */
+function mtBuildSteps(start,amount,sign){
+  var steps=[],cur=start;
+  function push(delta,kind){
+    steps.push({from:cur,to:cur+sign*delta,delta:delta,kind:kind});
+    cur+=sign*delta;
+  }
+  if(amount<10){
+    for(var i=0;i<amount;i++)push(1,"one");
+  }else{
+    var tens=Math.floor(amount/10),ones=amount%10;
+    for(var t=0;t<tens;t++)push(10,"ten");
+    for(var o=0;o<ones;o++)push(1,"one");
+  }
+  return steps;
+}
+function mtMethodStart(method){
+  if(method==="line"||mt.op==="-")return mt.a;
+  return Math.max(mt.a,mt.b); /* addition: the bigger number in the head */
+}
+function mtMethodCurrent(method){
+  var i=mt.idx[method];
+  return i>0?mt.steps[method][i-1].to:mtMethodStart(method);
+}
+function mtMethodDone(method){return mt.idx[method]>=mt.steps[method].length;}
+function mtEqHtml(withResult){
+  return mt.a+" "+(mt.op==="+"?"+":"−")+" "+mt.b+" = "+
+    (withResult?"<span class=\"mt-res pop\">"+mt.result+"</span>":"<span class=\"mt-res\">؟</span>");
+}
+function mtMsg(text,ok){
+  var el=$("mtMsg");
+  el.textContent=text||"";
+  el.className="msg"+(text?(ok?" ok":" err"):"");
+}
+function mtPromptFeedback(){
+  var method=mt.method;
+  if(mtMethodDone(method)){
+    exFeedback("mtFeedback","النتيجة: "+mt.result,true);
+    return;
+  }
+  if(mt.mode==="auto"){
+    exFeedback("mtFeedback","اضغط «تشغيل تلقائي» وشاهد الحركة خطوة خطوة.",true);
+  }else if(method==="line"){
+    exFeedback("mtFeedback",mt.op==="+"?
+      "هيّا يا بطل: اضغط «اقفز لليمين» وعدّ مع كل قفزة.":
+      "هيّا يا بطل: اضغط «اقفز لليسار» وعدّ مع كل قفزة.",true);
+  }else if(mt.op==="-"){
+    exFeedback("mtFeedback","هيّا يا بطل: اشطب العصي والأصابع بخط أحمر واحدة واحدة وعدّ الباقي.",true);
+  }else{
+    exFeedback("mtFeedback","العدد الكبير في رأسك، والثاني على يدك: عدّ إصبعاً إصبعاً.",true);
+  }
+}
+function setMathTeach(a,op,b,scrollStage){
+  stopMathAuto();stopSpeech();
+  mt.a=a;mt.b=b;mt.op=op;mtOpDraft=op;
+  mt.result=(op==="+")?a+b:a-b;
+  mt.steps.line=mtBuildSteps(a,b,op==="+"?1:-1);
+  mt.steps.sticks=(op==="-")
+    ?mtBuildSteps(a,b,-1)
+    :mtBuildSteps(Math.max(a,b),Math.min(a,b),1);
+  mt.idx={line:0,sticks:0};
+  mt.manual={line:0,sticks:0};
+  var lo0=Math.min(a,mt.result),hi0=Math.max(a,mt.result);
+  if(b<=10){
+    mt.lo=Math.max(0,lo0-2);mt.hi=Math.min(99,hi0+2);
+    if(mt.hi-mt.lo<8){mt.lo=Math.max(0,mt.lo-2);mt.hi=Math.min(99,mt.hi+2);}
+  }else{
+    mt.lo=Math.max(0,Math.floor((lo0-4)/5)*5);
+    mt.hi=Math.min(99,Math.ceil((hi0+4)/5)*5);
+  }
+  $("mtA").value=a;$("mtB").value=b;
+  mtPromptFeedback();
+  renderMathTeach(false);
+  if(scrollStage){
+    setTimeout(function(){
+      $("mtStageCard").scrollIntoView({behavior:"auto",block:"start"});
+    },60);
+  }
+}
+function mtStepLabel(){
+  var method=mt.method;
+  if(mtMethodDone(method))return "وصلنا إلى النتيجة";
+  var next=mt.steps[method][mt.idx[method]];
+  if(method==="line"){
+    if(next.kind==="ten")return mt.op==="+"?"اقفز عشرة لليمين":"اقفز عشرة لليسار";
+    return mt.op==="+"?"اقفز لليمين خطوة":"اقفز لليسار خطوة";
+  }
+  if(mt.op==="-")return next.kind==="ten"?"اشطب حزمة عشرة":"اشطب عصا وإصبعًا";
+  return next.kind==="ten"?"عدّ حزمة عشرة":"عدّ إصبعاً";
+}
+function mtTrailHtml(){
+  var method=mt.method,steps=mt.steps[method],idx=mt.idx[method];
+  var h="<span class=\"lbl\">العدّ:</span>";
+  h+="<span class=\"mt-chip start\">"+mtMethodStart(method)+"</span>";
+  for(var i=0;i<idx;i++){
+    h+="<span class=\"arr\">"+(mt.op==="+"?"→":"←")+"</span>";
+    h+="<span class=\"mt-chip "+(i===idx-1?"now":"done")+"\">"+steps[i].to+"</span>";
+  }
+  if(!mtMethodDone(method)){
+    h+="<span class=\"arr\">"+(mt.op==="+"?"→":"←")+"</span><span class=\"mt-chip\">؟</span>";
+  }
+  return h;
+}
+function mtLineInfoHtml(){
+  var idx=mt.idx.line,total=mt.steps.line.length,cur=mtMethodCurrent("line");
+  var dirWord=mt.op==="+"?"لليمين تصاعديًا":"لليسار تنازليًا";
+  if(idx===0){
+    return "يقف الطالب على <b>"+mt.a+"</b>. في "+(mt.op==="+"?"الجمع":"الطرح")+
+      " نقفز <b>"+dirWord+"</b> "+total+(total===1?" قفزة":" قفزات")+
+      (mt.b>=10?"، بالعشرات أولاً ثم الآحاد":"")+"، ونعدّ مع كل قفزة.";
+  }
+  if(mtMethodDone("line")){
+    return "وصلنا إلى <b>"+mt.result+"</b>! إذن <span dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">"+mt.a+" "+
+      (mt.op==="+"?"+":"−")+" "+mt.b+" = <b>"+mt.result+"</b></span>.";
+  }
+  var st=mt.steps.line[idx-1];
+  return (st.kind==="ten"?"قفزة كبيرة بالعشرات":"القفزة "+idx+" من "+total)+
+    ": من "+st.from+" إلى <b>"+cur+"</b> ("+(mt.op==="+"?"+":"−")+st.delta+") "+dirWord+".";
+}
+function mtSticksInfoHtml(){
+  var idx=mt.idx.sticks,total=mt.steps.sticks.length,cur=mtMethodCurrent("sticks");
+  if(mt.op==="-"){
+    if(idx===0){
+      return "عندنا <b>"+mt.a+"</b> عصا"+(mt.a>=10?" في حزم عشرات وعصي آحاد":"")+
+        ". نشطب <b>"+mt.b+"</b> "+(mt.b===1?"عصا":"عصي")+
+        (mt.b>=10?"، حزم العشرات أولاً ثم الآحاد":" واحدة واحدة")+
+        " بخط أحمر على العصي والأصابع، والأصابع غير المشطوبة هي الباقي الذي نعدّه.";
+    }
+    if(mtMethodDone("sticks")){
+      return "شطبنا <b>"+mt.b+"</b> وبقي <b>"+mt.result+"</b> عصا. إذن <span dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">"+
+        mt.a+" − "+mt.b+" = <b>"+mt.result+"</b></span>.";
+    }
+    return "شطبنا "+idx+" من "+total+"، والباقي الآن <b>"+cur+"</b> تنازليًا. أكمل التشطيب.";
+  }
+  var big=Math.max(mt.a,mt.b),small=Math.min(mt.a,mt.b);
+  if(idx===0){
+    return "العدد الكبير <b>"+big+"</b> في الرأس، والعدد الثاني <b>"+small+"</b> "+
+      (small>=10?"في حزم عشرات وعلى اليد":"على اليد")+
+      ". نعدّ تصاعديًا من "+big+" حتى نصل إلى النتيجة.";
+  }
+  if(mtMethodDone("sticks")){
+    return "أكملنا العدّ من "+big+" ووصلنا إلى <b>"+mt.result+"</b>. إذن <span dir=\"ltr\" style=\"unicode-bidi:isolate;white-space:nowrap\">"+
+      mt.a+" + "+mt.b+" = <b>"+mt.result+"</b></span>.";
+  }
+  var st=mt.steps.sticks[idx-1];
+  return (st.kind==="ten"?"عدّينا حزمة عشرة":"عدّينا "+idx+" من "+total)+
+    ": وصلنا في رأسنا إلى <b>"+cur+"</b> تصاعديًا. أكمل العدّ.";
+}
+function mtLineSvg(animate){
+  var lo=mt.lo,hi=mt.hi,cur=mtMethodCurrent("line"),idx=mt.idx.line;
+  var plus=mt.op==="+",dirColor=plus?"var(--green)":"var(--red)";
+  function X(v){return 44+(v-lo)/(hi-lo)*472;}
+  var h="<svg class=\"mt-line-svg\" viewBox=\"0 -16 560 251\" role=\"img\" aria-label=\"خط الأعداد من "+
+    lo+" إلى "+hi+" والطالب يقف عند "+cur+"\">";
+  /* jump arcs: completed solid, the next one dashed */
+  mt.steps.line.forEach(function(st,i){
+    if(i>idx)return;
+    var x1=X(st.from),x2=X(st.to),mid=(x1+x2)/2;
+    var arcH=st.kind==="ten"?88:54;
+    var doneArc=i<idx;
+    h+="<path d=\"M"+x1+" 152 Q"+mid+" "+(152-arcH)+" "+x2+" 152\" fill=\"none\" stroke=\""+
+      (doneArc?dirColor:"var(--amber)")+"\" stroke-width=\""+(doneArc?6:5)+"\""+
+      (doneArc?"":" stroke-dasharray=\"9 8\"")+" stroke-linecap=\"round\"/>";
+    h+="<text x=\""+mid+"\" y=\""+(146-arcH)+"\" font-size=\"23\" text-anchor=\"middle\" fill=\""+
+      (doneArc?dirColor:"var(--amber)")+"\" style=\"paint-order:stroke;stroke:var(--surface2);stroke-width:6;direction:ltr;unicode-bidi:isolate\">"+
+      (plus?"+":"−")+st.delta+"</text>";
+  });
+  /* baseline with a direction arrowhead */
+  h+="<line x1=\"18\" y1=\"170\" x2=\"542\" y2=\"170\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\"/>";
+  if(idx>0){
+    h+="<line x1=\""+X(mt.a)+"\" y1=\"170\" x2=\""+X(cur)+"\" y2=\"170\" stroke=\""+dirColor+
+      "\" stroke-width=\"10\" stroke-linecap=\"round\"/>";
+  }
+  h+=plus
+    ?"<path d=\"M550 170 L528 157 L528 183 Z\" fill=\"var(--green)\"/>"
+    :"<path d=\"M10 170 L32 157 L32 183 Z\" fill=\"var(--red)\"/>";
+  /* target ring on the result */
+  if(!mtMethodDone("line")){
+    h+="<circle cx=\""+X(mt.result)+"\" cy=\"170\" r=\"13\" fill=\"none\" stroke=\"var(--amber)\" stroke-width=\"4\" stroke-dasharray=\"6 5\"/>";
+  }
+  for(var v=lo;v<=hi;v++){
+    var major=(hi-lo<=14)||v%5===0;
+    var labelled=major||v===mt.a||v===mt.result||v===cur;
+    h+="<line x1=\""+X(v)+"\" y1=\""+(major?156:162)+"\" x2=\""+X(v)+"\" y2=\"182\" stroke=\""+
+      (v===cur?dirColor:"var(--muted)")+"\" stroke-width=\""+(v===cur?6:4)+"\" stroke-linecap=\"round\"/>";
+    if(labelled){
+      h+="<text x=\""+X(v)+"\" y=\"210\" font-size=\"24\" text-anchor=\"middle\" fill=\""+
+        (v===cur?dirColor:"var(--ink)")+"\">"+v+"</text>";
+    }
+  }
+  /* the student, with the current count above his head */
+  h+="<g class=\"mt-char\" transform=\"translate("+X(cur)+",0)\">"+
+    "<g class=\"mt-char-inner"+(animate?" mt-hop":"")+"\">"+
+    "<rect x=\"-37\" y=\"2\" width=\"74\" height=\"40\" rx=\"20\" fill=\"var(--surface)\" stroke=\"var(--teal)\" stroke-width=\"4\"/>"+
+    "<circle cx=\"-14\" cy=\"47\" r=\"5\" fill=\"var(--surface)\" stroke=\"var(--teal)\" stroke-width=\"3\"/>"+
+    "<text x=\"0\" y=\"33\" font-size=\"30\" text-anchor=\"middle\" fill=\"var(--teal-dark)\">"+cur+"</text>"+
+    "<rect x=\"-19\" y=\"99\" width=\"38\" height=\"42\" rx=\"13\" fill=\"#2f7fe0\"/>"+
+    "<path d=\"M-17 106 Q-34 118 -33 134\" stroke=\"#f2c49b\" stroke-width=\"11\" fill=\"none\" stroke-linecap=\"round\"/>"+
+    "<path d=\"M17 106 Q34 118 33 134\" stroke=\"#f2c49b\" stroke-width=\"11\" fill=\"none\" stroke-linecap=\"round\"/>"+
+    "<circle cx=\"0\" cy=\"76\" r=\"24\" fill=\"#f2c49b\"/>"+
+    "<path d=\"M-24 72 a24 24 0 0 1 48 0 Z\" fill=\"#0d7a6a\"/>"+
+    "<rect x=\"-28\" y=\"68\" width=\"56\" height=\"8\" rx=\"4\" fill=\"#09594e\"/>"+
+    "<circle cx=\"-8\" cy=\"78\" r=\"3.2\" fill=\"#263238\"/><circle cx=\"9\" cy=\"78\" r=\"3.2\" fill=\"#263238\"/>"+
+    "<path d=\"M-7 88 Q1 94 9 88\" stroke=\"#263238\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"+
+    "<rect x=\"-16\" y=\"138\" width=\"12\" height=\"25\" rx=\"5\" fill=\"#37474f\"/>"+
+    "<rect x=\"5\" y=\"138\" width=\"12\" height=\"25\" rx=\"5\" fill=\"#37474f\"/>"+
+    "<ellipse cx=\"-11\" cy=\"166\" rx=\"11\" ry=\"5\" fill=\"#263238\"/>"+
+    "<ellipse cx=\"12\" cy=\"166\" rx=\"11\" ry=\"5\" fill=\"#263238\"/>"+
+    "</g></g>";
+  return h+"</svg>";
+}
+function mtBundleHtml(state){
+  var h="<span class=\"mt-bundle"+(state?" "+state:"")+"\">";
+  for(var i=0;i<10;i++)h+="<span class=\"mini\"></span>";
+  h+="<span class=\"tie\"></span><span class=\"b-num\">"+
+    (state==="crossed"?"✕ 10":state==="counted"?"✓ 10":"10")+"</span></span>";
+  return h;
+}
+/* Addition hand: counted fingers turn green. Subtraction hand
+   (mode "sub"): fingers represent the ones we start with; each finger
+   removed gets a clear red diagonal slash, exactly like a crossed
+   stick, and the unslashed fingers are the remainder to count. */
+function mtHandSvg(counted,total,offset,mode,crossTarget){
+  var tops=[54,36,28,40,60];
+  var label=mode==="sub"?"يد الطرح: الأصابع المشطوبة بخط أحمر وغير المشطوبة هي الباقي":"يد للعدّ";
+  var h="<svg class=\"mt-hand-svg\" viewBox=\"-6 0 192 192\" role=\"img\" aria-label=\""+label+"\">";
+  h+="<rect x=\"0\" y=\"98\" width=\"25\" height=\"60\" rx=\"12\" transform=\"rotate(26 12 128)\" fill=\"#f2c49b\" stroke=\"#d99a6c\" stroke-width=\"3\"/>";
+  for(var i=0;i<5;i++){
+    var x=28+i*30,top=tops[i],gi=offset+i,state;
+    if(mode==="sub"){
+      state=gi>=total?"extra":(gi<counted?"crossed":(gi<crossTarget?"toCross":"remain"));
+    }else{
+      state=i<counted?"counted":(i<total?"next":"extra");
+    }
+    if(state==="extra")top+=28;
+    var fill=state==="counted"?"#1d9d66":state==="remain"?"#bfe8cf":
+      state==="crossed"?"#e9ded2":state==="extra"?"#cfd8d3":"#f2c49b";
+    var stroke=state==="counted"||state==="remain"?"#14714a":
+      state==="crossed"?"#e0231c":state==="extra"?"#9db3ab":"#f2a81d";
+    h+="<rect x=\""+x+"\" y=\""+top+"\" width=\"25\" height=\""+(126-top)+"\" rx=\"12\" fill=\""+fill+
+      "\" stroke=\""+stroke+"\" stroke-width=\"4\""+
+      (state==="extra"?" opacity=\".5\"":state==="crossed"?" opacity=\".72\"":"")+ "/>";
+    if(state!=="extra"){
+      h+="<text x=\""+(x+12.5)+"\" y=\""+(top+26)+"\" font-size=\"19\" text-anchor=\"middle\" fill=\""+
+        (state==="counted"?"#ffffff":state==="crossed"?"#e0231c":
+         state==="remain"?"#14714a":"#8a5a00")+"\">"+(gi+1)+"</text>";
+    }
+    if(state==="crossed"){
+      /* the same clear red slash as on a crossed stick */
+      h+="<line x1=\""+(x-5)+"\" y1=\""+(top+52)+"\" x2=\""+(x+30)+"\" y2=\""+(top+6)+
+        "\" stroke=\"#ffffff\" stroke-width=\"13\" stroke-linecap=\"round\" opacity=\".8\"/>"+
+        "<line x1=\""+(x-5)+"\" y1=\""+(top+52)+"\" x2=\""+(x+30)+"\" y2=\""+(top+6)+
+        "\" stroke=\"#e0231c\" stroke-width=\"8\" stroke-linecap=\"round\"/>";
+    }
+  }
+  h+="<rect x=\"18\" y=\"112\" width=\"150\" height=\"68\" rx=\"28\" fill=\"#f2c49b\" stroke=\"#d99a6c\" stroke-width=\"3\"/>";
+  return h+"</svg>";
+}
+function mtHandsHtml(counted,total,mode,crossTarget){
+  var cls="mt-hands"+(mode==="sub"?" mt-sub-hands":"");
+  if(total<=5)return "<div class=\""+cls+"\">"+mtHandSvg(counted,total,0,mode,crossTarget)+"</div>";
+  return "<div class=\""+cls+" two\">"+
+    mtHandSvg(mode==="sub"?counted:Math.min(5,counted),mode==="sub"?total:5,0,mode,crossTarget)+
+    mtHandSvg(mode==="sub"?counted:Math.max(0,counted-5),mode==="sub"?total:total-5,5,mode,crossTarget)+"</div>";
+}
+function mtSticksHtml(){
+  var idx=mt.idx.sticks,cur=mtMethodCurrent("sticks");
+  var doneTens=0,doneOnes=0;
+  mt.steps.sticks.slice(0,idx).forEach(function(st){
+    if(st.kind==="ten")doneTens++;else doneOnes++;
+  });
+  var next=mtMethodDone("sticks")?null:mt.steps.sticks[idx];
+  if(mt.op==="-"){
+    var bundles=Math.floor(mt.a/10),ones=mt.a%10;
+    var h="<p class=\"mt-sticks-title\">الطرح بالعصي واليد: نشطب بخط أحمر حتى نرى الباقي</p><div class=\"mt-groups\">";
+    if(bundles>0){
+      h+="<div class=\"mt-group\"><div class=\"g-label\">حزم العشرات: كل حزمة فيها 10 عصي مربوطة</div><div class=\"mt-bundles\">";
+      for(var i=0;i<bundles;i++){
+        h+=mtBundleHtml(i<doneTens?"crossed":(next&&next.kind==="ten"&&i===doneTens?"next":""));
+      }
+      h+="</div></div>";
+    }
+    if(ones>0){
+      /* ones sticks and the hand side by side, crossed in sync with
+         the same clear red slash; unslashed fingers are the remainder */
+      var crossFingers=mt.b%10;
+      h+="<div class=\"mt-sub-ones-hand\">"+
+        "<div class=\"mt-group\"><div class=\"g-label\">عصي الآحاد: تُشطَب بخط أحمر</div><div class=\"mt-ones\">";
+      for(var j=0;j<ones;j++){
+        h+="<span class=\"mt-stick"+(j<doneOnes?" crossed":(next&&next.kind==="one"&&j===doneOnes?" next":""))+"\"></span>";
+      }
+      h+="</div></div>"+
+        "<div class=\"mt-group\"><div class=\"g-label\">اليد: كل إصبع يُحذف يُشطَب بخط أحمر</div>"+
+        mtHandsHtml(doneOnes,ones,"sub",crossFingers)+
+        "<div class=\"mt-hand-caption\"><span class=\"red\">المشطوب بالأحمر انتهى: "+doneOnes+
+        "</span><br><span class=\"green\">غير المشطوب هو الباقي: "+(ones-doneOnes)+
+        (bundles>0?" من الآحاد":"")+"</span></div></div></div>";
+    }
+    h+="</div><div class=\"mt-count-row\">"+
+      "<div class=\"mt-count-box\"><div class=\"v\">"+idx+" / "+mt.b+"</div><div class=\"l\">شطبنا</div></div>"+
+      "<div class=\"mt-count-box\"><div class=\"v\">"+cur+"</div><div class=\"l\">الباقي الآن</div></div></div>";
+    return h;
+  }
+  var big=Math.max(mt.a,mt.b),small=Math.min(mt.a,mt.b);
+  var smallTens=Math.floor(small/10),smallOnes=small%10;
+  var h2="<p class=\"mt-sticks-title\">الجمع: العدد الكبير في الرأس والثاني على اليد</p>";
+  if(mt.a<mt.b){
+    h2+="<div class=\"learn-note\">بدّلنا مكاني العددين: وضعنا الكبير "+big+
+      " في الرأس والصغير "+small+" على اليد، والمجموع لا يتغير.</div>";
+  }
+  h2+="<div class=\"mt-head-hand\">";
+  h2+="<div class=\"mt-head-side\">"+
+    "<div class=\"mt-thought\"><div class=\"n\">"+cur+"</div><div class=\"cap\">في الرأس</div></div>"+
+    "<svg class=\"mt-face\" viewBox=\"0 0 120 96\" aria-hidden=\"true\">"+
+    "<rect x=\"38\" y=\"58\" width=\"44\" height=\"36\" rx=\"14\" fill=\"#2f7fe0\"/>"+
+    "<circle cx=\"60\" cy=\"36\" r=\"27\" fill=\"#f2c49b\"/>"+
+    "<path d=\"M33 32 a27 27 0 0 1 54 0 Z\" fill=\"#0d7a6a\"/>"+
+    "<rect x=\"29\" y=\"27\" width=\"62\" height=\"9\" rx=\"4\" fill=\"#09594e\"/>"+
+    "<circle cx=\"51\" cy=\"38\" r=\"3.6\" fill=\"#263238\"/><circle cx=\"70\" cy=\"38\" r=\"3.6\" fill=\"#263238\"/>"+
+    "<path d=\"M51 49 Q60 56 70 49\" stroke=\"#263238\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/>"+
+    "</svg>"+
+    "<div class=\"mt-side-label\">العدد الكبير في الرأس: بدأنا بـ<b>"+big+"</b>"+
+    (idx>0?" ووصلنا إلى <b>"+cur+"</b>":"")+"</div></div>";
+  h2+="<div class=\"mt-hand-side\">";
+  if(smallTens>0){
+    h2+="<div class=\"g-label\" style=\"font-weight:800;color:var(--muted);margin-bottom:16px\">حزم العشرات من العدد الثاني</div>"+
+      "<div class=\"mt-hand-bundles\">";
+    for(var t=0;t<smallTens;t++){
+      h2+=mtBundleHtml(t<doneTens?"counted":(next&&next.kind==="ten"&&t===doneTens?"next":""));
+    }
+    h2+="</div>";
+  }
+  if(smallOnes>0||small<10){
+    h2+=mtHandsHtml(doneOnes,small<10?small:smallOnes);
+  }
+  h2+="<div class=\"mt-side-label\">العدد الثاني على اليد: <b>"+small+"</b>"+
+    (small>10?" ("+smallTens+" عشرات و"+smallOnes+" آحاد)":small===10?" (حزمة عشرة واحدة)":"")+
+    "<br>عدّينا "+idx+" من "+mt.steps.sticks.length+"</div></div>";
+  h2+="</div><div class=\"mt-count-row\">"+
+    "<div class=\"mt-count-box\"><div class=\"v\">"+idx+" / "+mt.steps.sticks.length+"</div><div class=\"l\">خطوات العدّ</div></div>"+
+    "<div class=\"mt-count-box\"><div class=\"v\">"+cur+"</div><div class=\"l\">وصلنا في الرأس إلى</div></div></div>";
+  return h2;
+}
+function renderMathTeach(animate){
+  $("mtOpPlus").className=mtOpDraft==="+"?"sel-plus":"";
+  $("mtOpMinus").className=mtOpDraft==="-"?"sel-minus":"";
+  $("mtOpDisplay").innerHTML=mtEqHtml(mtMethodDone(mt.method));
+  var banner=$("mtDirBanner");
+  banner.className="mt-dir-banner "+(mt.op==="+"?"plus":"minus");
+  banner.textContent=mt.op==="+"?
+    "الجمع: نقفز لليمين تصاعديًا ➜":
+    "الطرح: نقفز لليسار تنازليًا ⬅";
+  $("mtMethodLine").classList.toggle("sel",mt.method==="line");
+  $("mtMethodSticks").classList.toggle("sel",mt.method==="sticks");
+  $("mtModeStudent").classList.toggle("sel",mt.mode==="student");
+  $("mtModeAuto").classList.toggle("sel",mt.mode==="auto");
+  $("mtVizLine").classList.toggle("active",mt.method==="line");
+  $("mtVizSticks").classList.toggle("active",mt.method==="sticks");
+  $("mtLineBox").innerHTML=mtLineSvg(animate&&mt.method==="line");
+  $("mtSticksBox").innerHTML=mtSticksHtml();
+  $("mtLineInfo").innerHTML=mtLineInfoHtml();
+  $("mtSticksInfo").innerHTML=mtSticksInfoHtml();
+  var trail=$("mtTrail");
+  trail.style.direction=mt.op==="+"?"ltr":"rtl";
+  trail.innerHTML=mtTrailHtml();
+  var stepBtn=$("mtStepBtn");
+  stepBtn.textContent=mtStepLabel();
+  stepBtn.disabled=mtMethodDone(mt.method);
+  if(!mtAutoTimer)$("mtAutoBtn").textContent="تشغيل تلقائي";
+}
+function mtComplete(manual){
+  stopMathAuto();
+  sndCorrect();vibrate(60);
+  if(mt.mode==="student"&&mt.manual[mt.method]>0){
+    var p=praise();
+    exFeedback("mtFeedback",p+" وصلت بنفسك إلى النتيجة: "+mt.result,true);
+    speakArabic([p,"النتيجة "+mtNumWord(mt.result)],
+      {explicit:false,fallbackTones:false,rate:.8,pitch:1.1});
+  }else{
+    exFeedback("mtFeedback","وصلنا إلى النتيجة: "+mt.result,true);
+    speakArabic(["النتيجة "+mtNumWord(mt.result)],
+      {explicit:false,fallbackTones:false,rate:.8});
+  }
+}
+function mtDoStep(manual){
+  var method=mt.method;
+  if(mtMethodDone(method))return;
+  ensureAudio();
+  mt.idx[method]++;
+  if(manual)mt.manual[method]++;
+  sndStep();
+  speakArabic([mtNumWord(mtMethodCurrent(method))],
+    {explicit:false,fallbackTones:false,rate:.8});
+  renderMathTeach(true);
+  if(mtMethodDone(method)){mtComplete(manual);return;}
+  var cur=mtMethodCurrent(method);
+  if(method==="line"){
+    exFeedback("mtFeedback",cur+"... أكمل القفز "+(mt.op==="+"?"لليمين تصاعديًا":"لليسار تنازليًا")+".",true);
+  }else if(mt.op==="-"){
+    exFeedback("mtFeedback","شطبنا بالأحمر، والباقي الآن "+cur+"... أكمل التشطيب.",true);
+  }else{
+    exFeedback("mtFeedback",cur+" في رأسك... أكمل العدّ على يدك.",true);
+  }
+}
+function mtResetMethod(){
+  stopMathAuto();stopSpeech();
+  mt.idx[mt.method]=0;mt.manual[mt.method]=0;
+  mtPromptFeedback();
+  renderMathTeach(false);
+}
+$("mtOpPlus").addEventListener("click",function(){mtOpDraft="+";renderMathTeach(false);});
+$("mtOpMinus").addEventListener("click",function(){mtOpDraft="-";renderMathTeach(false);});
+function mtShowFromInputs(){
+  ensureAudio();
+  var a=mtParseNum($("mtA").value),b=mtParseNum($("mtB").value);
+  var err=mtValidate(a,mtOpDraft,b);
+  if(err){mtMsg(err,false);sndWarning();return;}
+  mtMsg("",true);
+  setMathTeach(a,mtOpDraft,b,true);
+}
+$("mtShow").addEventListener("click",mtShowFromInputs);
+[$("mtA"),$("mtB")].forEach(function(inp){
+  inp.addEventListener("keydown",function(e){
+    if(e.key==="Enter")mtShowFromInputs();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-mt-example]"),function(btn){
+  btn.addEventListener("click",function(){
+    ensureAudio();
+    var m=btn.getAttribute("data-mt-example").match(/^(\d+)([+-])(\d+)$/);
+    if(!m)return;
+    mtMsg("",true);
+    setMathTeach(parseInt(m[1],10),m[2],parseInt(m[3],10),true);
+  });
+});
+$("mtMethodLine").addEventListener("click",function(){
+  if(mt.method==="line")return;
+  stopMathAuto();mt.method="line";mtPromptFeedback();renderMathTeach(false);
+  $("mtVizLine").scrollIntoView({behavior:"auto",block:"start"});
+});
+$("mtMethodSticks").addEventListener("click",function(){
+  if(mt.method==="sticks")return;
+  stopMathAuto();mt.method="sticks";mtPromptFeedback();renderMathTeach(false);
+  $("mtVizSticks").scrollIntoView({behavior:"auto",block:"start"});
+});
+$("mtModeStudent").addEventListener("click",function(){
+  stopMathAuto();mt.mode="student";mtPromptFeedback();renderMathTeach(false);
+});
+$("mtModeAuto").addEventListener("click",function(){
+  mt.mode="auto";mtPromptFeedback();renderMathTeach(false);
+});
+$("mtStepBtn").addEventListener("click",function(){
+  stopMathAuto();
+  if(mt.mode!=="student"){mt.mode="student";}
+  mtDoStep(true);
+});
+$("mtAutoBtn").addEventListener("click",function(){
+  ensureAudio();
+  if(mtAutoTimer){stopMathAuto();renderMathTeach(false);return;}
+  mt.mode="auto";
+  if(mtMethodDone(mt.method)){
+    mt.idx[mt.method]=0;mt.manual[mt.method]=0;
+    mtPromptFeedback();renderMathTeach(false);
+  }
+  mtDoStep(false);
+  if(!mtMethodDone(mt.method)){
+    $("mtAutoBtn").textContent="إيقاف التشغيل";
+    mtAutoTimer=setInterval(function(){
+      mtDoStep(false);
+      if(mtMethodDone(mt.method))stopMathAuto();
+    },1300);
+  }
+});
+$("mtResetBtn").addEventListener("click",function(){ensureAudio();mtResetMethod();});
+$("mtNewBtn").addEventListener("click",function(){
+  ensureAudio();mtMsg("",true);
+  var op=Math.random()<.5?"+":"-";
+  var pair=op==="+"?mathAddPair(Math.random()<.5):mathSubPair(Math.random()<.5);
+  setMathTeach(pair.a,op,pair.b,true);
+});
+$("mtSpeakBtn").addEventListener("click",function(){
+  var text=mtNumWord(mt.a)+(mt.op==="+"?" زائد ":" ناقص ")+mtNumWord(mt.b)+
+    (mtMethodDone(mt.method)?" يساوي "+mtNumWord(mt.result):"");
+  speakSequence([text],$("mtMsg"),.7);
+});
+setMathTeach(34,"+",5,false);
 
 /* ============ Teacher report ============ */
 function renderReport(){
