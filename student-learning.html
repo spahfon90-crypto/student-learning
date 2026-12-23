@@ -578,6 +578,87 @@ input,select{font-family:inherit;min-height:44px}
   #mtFeedback{min-height:36px}
 }
 
+
+/* Two-student challenge + champions board */
+.challenge-home{margin-top:18px;background:linear-gradient(135deg,#b96a00,#0d7a6a);border-radius:26px;
+  padding:18px;box-shadow:var(--shadow);color:#fff;text-align:center}
+.challenge-home h2{margin:0 0 4px;font-size:clamp(1.55rem,6vw,2.15rem);line-height:1.35}
+.challenge-home p{margin:0 auto 14px;max-width:620px;line-height:1.7;font-weight:700}
+.challenge-home-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.challenge-home-btns .btn{font-size:clamp(1.05rem,4.8vw,1.25rem);padding:13px 24px;border-radius:16px}
+.challenge-card{background:var(--surface);border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:clamp(14px,4vw,22px);margin-top:12px}
+.challenge-card h1{margin:0 0 4px;font-size:clamp(1.55rem,6vw,2.2rem);text-align:center}
+.challenge-intro{text-align:center;color:var(--muted);font-weight:700;line-height:1.75;margin:0 auto 8px;max-width:640px}
+.ch-players{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:560px){.ch-players{grid-template-columns:1fr}}
+.ch-player-field{border:3px solid var(--line);border-radius:18px;padding:12px;background:var(--surface2)}
+.ch-player-field.p1{border-color:var(--teal)}
+.ch-player-field.p2{border-color:var(--amber)}
+.ch-player-field label{font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:1.08rem}
+.ch-dot{width:18px;height:18px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.ch-dot.p1{background:var(--teal)}.ch-dot.p2{background:var(--amber)}
+.ch-player-field input{width:100%;border:2px solid var(--line);border-radius:13px;background:var(--surface);
+  color:var(--ink);padding:11px 13px;font-size:1.25rem;font-weight:800;text-align:center}
+.ch-choice-label{font-weight:800;margin:16px 0 6px;font-size:1.08rem}
+.ch-seg{display:flex;gap:9px;flex-wrap:wrap}
+.ch-seg button{flex:1 1 140px;border:3px solid var(--line);background:var(--surface2);color:var(--ink);
+  border-radius:15px;padding:11px 8px;font-size:1.08rem;font-weight:800;line-height:1.45}
+.ch-seg button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.ch-seg button.sel{color:#06231d}}
+.ch-stage-select{width:100%;border:3px solid var(--line);border-radius:15px;background:var(--surface2);
+  color:var(--ink);padding:11px 13px;font-size:1.12rem;font-weight:800}
+.ch-stage-goal{background:var(--green-soft);color:var(--teal-dark);font-weight:800;border-radius:13px;
+  padding:8px 13px;line-height:1.65;margin-top:9px}
+.ch-rules{background:var(--amber-soft);color:#7a4d00;border-radius:15px;padding:11px 15px;line-height:1.8;
+  font-weight:700;margin-top:16px}
+@media (prefers-color-scheme:dark){.ch-rules{color:var(--amber)}}
+.ch-start{width:100%;margin-top:16px;font-size:1.3rem;padding:15px;border-radius:17px}
+.ch-setup-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ch-setup-btns .btn{flex:1 1 180px;font-size:1.08rem;padding:12px;border-radius:15px}
+#screen-game.challenge .scoreboard{order:3}
+#screen-game.challenge .feedback{order:5}
+#screen-game.challenge .feedback:empty{display:none}
+.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:stretch;margin-top:9px}
+.score-card{border:3px solid var(--line);background:var(--surface);border-radius:17px;padding:7px 10px;
+  text-align:center;min-width:0;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,background .18s}
+.score-card.p1{border-color:var(--teal)}
+.score-card.p2{border-color:var(--amber)}
+.score-card.active{transform:scale(1.035);background:var(--amber-soft)}
+.score-card .sc-name{font-weight:800;font-size:clamp(1rem,4.6vw,1.25rem);line-height:1.4;overflow-wrap:anywhere}
+.score-card .sc-points{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.65rem,7vw,2.25rem);
+  font-weight:800;line-height:1.2;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+.score-card.p2 .sc-points{color:#b96a00}
+@media (prefers-color-scheme:dark){.score-card.p2 .sc-points{color:var(--amber)}}
+.score-card .sc-turn{font-size:.86rem;font-weight:800;color:var(--muted);min-height:1.35em;line-height:1.35}
+.score-vs{align-self:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;color:var(--muted);font-size:1.05rem}
+.score-card.pop{animation:feedbackPop .5s ease}
+.turn-overlay{position:fixed;inset:0;z-index:45;background:rgba(8,30,26,.78);display:none;
+  align-items:center;justify-content:center;padding:16px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.turn-overlay.open{display:flex}
+.turn-card{background:var(--surface);color:var(--ink);border:4px solid var(--teal);border-radius:28px;
+  width:100%;max-width:520px;text-align:center;padding:28px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.turn-card.p2{border-color:var(--amber)}
+.turn-card .turn-emoji{font-size:3.4rem;line-height:1.15}
+.turn-card h2{margin:4px 0;font-size:clamp(2rem,9vw,3rem);line-height:1.35;overflow-wrap:anywhere}
+.turn-card p{margin:4px 0 16px;color:var(--muted);font-weight:800;font-size:1.12rem;line-height:1.7}
+.turn-card .btn{font-size:1.3rem;padding:14px 36px;border-radius:17px}
+.ch-result-trophy{font-size:4.6rem;line-height:1.15}
+.ch-result-scores{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:560px;margin:16px auto}
+@media (max-width:430px){.ch-result-scores{gap:8px}}
+.champions-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.champion-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;
+  background:var(--surface2);border:2px solid var(--line);border-radius:17px;padding:10px 13px}
+.champion-row.top{border-color:var(--amber);background:var(--amber-soft)}
+.champion-medal{font-size:1.9rem;text-align:center;line-height:1.2}
+.champion-rank{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.35rem;text-align:center;color:var(--muted)}
+.champion-name{font-weight:800;font-size:1.22rem;line-height:1.45;overflow-wrap:anywhere}
+.champion-meta{color:var(--muted);font-weight:700;font-size:.93rem;line-height:1.55}
+.champion-points{text-align:center;min-width:72px}
+.champion-points .v{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.8rem;font-weight:800;line-height:1.15;color:var(--teal-dark)}
+.champion-points .l{color:var(--muted);font-weight:800;font-size:.85rem}
+@media (max-width:430px){.champion-row{grid-template-columns:42px minmax(0,1fr) auto;padding:9px}.champion-points{min-width:58px}}
 /* Result */
 .result{position:relative;overflow:hidden;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:24px;
   box-shadow:var(--shadow);padding:28px 16px;margin-top:16px}
@@ -668,6 +749,48 @@ input,select{font-family:inherit;min-height:44px}
 .coin.small{min-width:44px;height:44px;font-size:.82rem;background:radial-gradient(circle at 35% 30%,#ffffff,#cfd8d3);border-color:#8fa39a;color:#37474f}
 .bar-measure{display:block;margin:10px auto 2px;max-width:340px}
 .bar-measure .bar{height:26px;border-radius:9px;margin:7px 0;color:#fff;font-weight:800;display:flex;align-items:center;padding:0 10px;font-size:.95rem}
+
+/* ===== نطق الكلمات: ألوان ثابتة للحركات ===== */
+:root{--hk-fatha:#d9480f;--hk-kasra:#1971c2;--hk-damma:#7048b6;--hk-shadda:#c2255c;
+  --hk-sukun:#0b7285;--hk-sukun-soft:#d3f4fa;--hk-madd:#a86a00;--hk-madd-soft:#fff0cf;--hk-silent:#98a2ad}
+@media (prefers-color-scheme:dark){:root{--hk-fatha:#ffa94d;--hk-kasra:#74c0fc;--hk-damma:#c3a6f5;
+  --hk-shadda:#faa2c1;--hk-sukun:#66d9e8;--hk-sukun-soft:#0c3a42;--hk-madd:#ffd43b;--hk-madd-soft:#3d2f08;--hk-silent:#7d8a96}}
+.al-moon{color:var(--hk-sukun);background:var(--hk-sukun-soft);border-radius:.28em;padding:0 .06em}
+.al-sun{color:var(--hk-silent);text-decoration:line-through dotted;text-decoration-thickness:.06em}
+.hk-f{color:var(--hk-fatha)} .hk-k{color:var(--hk-kasra)} .hk-d{color:var(--hk-damma)}
+.hk-s{color:var(--hk-shadda)} .hk-n{color:var(--hk-sukun);background:var(--hk-sukun-soft);border-radius:.28em;padding:0 .05em}
+.hk-m{color:var(--hk-madd);background:var(--hk-madd-soft);border-radius:.28em;padding:0 .05em}
+.hk-x{color:var(--hk-silent);text-decoration:line-through dotted;text-decoration-thickness:.06em}
+.learn-tabs button.np-tab{border-color:var(--hk-sukun);background:var(--hk-sukun-soft)}
+.learn-tabs button.np-tab.sel{background:var(--hk-sukun);border-color:var(--hk-sukun);color:#fff}
+.learn-tabs button.mt-tab{grid-column:1/-1}
+.np-lessons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.np-lesson{border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;
+  padding:8px 14px;font-size:clamp(1rem,4.4vw,1.15rem);font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;line-height:1.4}
+.np-lesson.sel{border-color:var(--teal);background:var(--green-soft)}
+.np-rule{font-size:clamp(1.05rem,4.6vw,1.25rem);font-weight:700;line-height:1.9;margin:6px 0}
+.np-rule b{font-size:1.15em}
+.np-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px;font-weight:800;font-size:clamp(.95rem,4vw,1.05rem)}
+.np-legend span{display:inline-flex;align-items:center;gap:5px}
+.np-dot{width:16px;height:16px;border-radius:5px;display:inline-block;border:2px solid rgba(0,0,0,.15)}
+.np-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:12px}
+.np-word{border:2px solid var(--line);background:var(--surface2);border-radius:20px;padding:12px 10px;text-align:center;min-width:0}
+.np-big{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(2.6rem,12vw,4rem);font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+.np-segs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 10px}
+.np-seg{position:relative;border:2px solid var(--line);background:var(--surface);border-radius:14px;
+  padding:2px 14px 10px;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.5rem,6.5vw,2rem);font-weight:800;line-height:1.55}
+.np-seg.join{border-color:currentColor}
+.np-seg.join::after{content:"";position:absolute;right:12%;left:12%;bottom:3px;height:9px;
+  border-bottom:4px solid currentColor;border-radius:0 0 999px 999px;opacity:.85}
+.np-join-note{font-size:.92rem;font-weight:800;color:var(--muted);margin:-4px 0 8px;line-height:1.7}
+.np-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.np-btns .btn{flex:1 1 auto}
+.np-quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:10px}
+.np-opt{border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.9rem,8vw,2.6rem);font-weight:800;line-height:1.6;padding:8px 6px;min-height:76px}
+.np-opt.correct{border-color:var(--green);background:var(--green-soft)}
+.np-opt.wrong{border-color:var(--red);background:var(--red-soft);opacity:.75}
+.np-stars{font-size:1.5rem;letter-spacing:4px;color:var(--amber);text-align:center;min-height:36px}
 </style>
 </head>
 <body>
@@ -706,6 +829,14 @@ input,select{font-family:inherit;min-height:44px}
       <span class="sound-status" id="soundStatus" aria-live="polite"></span>
     </div>
     <div class="tts-install-box" id="ttsInstallHome" hidden></div>
+    <div class="challenge-home">
+      <h2>تحدي الأبطال بين طالبين</h2>
+      <p>يتناوب طالبان على نفس الجوال، سؤالًا بسؤال وبلا حفرة: الصواب من أول مرة 10 نقاط، ومن الثانية 5 نقاط.</p>
+      <div class="challenge-home-btns">
+        <button class="btn amber" id="goChallenge">تحدي بين طالبين 🏆</button>
+        <button class="btn" id="goChampions">لوحة الأبطال 🥇</button>
+      </div>
+    </div>
     <div class="subjects">
       <button class="subject-card arabic" id="goArabic">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><path d="M50 26 C40 18 26 17 18 20 V76 C26 73 40 74 50 82 C60 74 74 73 82 76 V20 C74 17 60 18 50 26 Z" fill="#fff"/><path d="M50 26 V82" stroke="#0d7a6a" stroke-width="3"/><text x="34" y="58" font-size="30" font-weight="800" fill="#0d7a6a" text-anchor="middle" font-family="sans-serif">ع</text><text x="67" y="58" font-size="24" font-weight="800" fill="#f2a81d" text-anchor="middle" font-family="sans-serif">ض</text></svg>
@@ -720,7 +851,7 @@ input,select{font-family:inherit;min-height:44px}
       <button class="subject-card learn" id="goLearn">
         <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#ffffff" opacity=".16"/><text x="50" y="52" font-size="34" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">بـ ـبـ ـب</text><path d="M28 68 Q50 58 72 68" stroke="#f2a81d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="68" r="5" fill="#f2a81d"/><circle cx="72" cy="68" r="5" fill="#f2a81d"/></svg>
         <div class="t">مكان التعليم</div>
-        <div class="d">أشكال الحروف، «اكتب كذا» ورتّب الحروف، وربط الكلمة</div>
+        <div class="d">نطق الكلمات بالحركات والسكون والمد، أشكال الحروف، «اكتب كذا» وربط الكلمة</div>
       </button>
     </div>
     <button class="mt-home-btn" id="goMathTeach">
@@ -748,6 +879,44 @@ input,select{font-family:inherit;min-height:44px}
     </button>
   </section>
 
+  <!-- TWO-STUDENT CHALLENGE SETUP -->
+  <section class="screen" id="screen-challenge">
+    <div class="challenge-card">
+      <h1>تحدي بين طالبين 🏆</h1>
+      <p class="challenge-intro">اكتب اسمَي البطلين، واختر المادة والمرحلة. يتناوبان على نفس الجوال، ولكل طالب العدد نفسه من الأسئلة.</p>
+      <div class="ch-players">
+        <div class="ch-player-field p1">
+          <label for="chName1"><span class="ch-dot p1"></span>الطالب الأول</label>
+          <input id="chName1" type="text" placeholder="اسم الطالب الأول" autocomplete="off" maxlength="40">
+        </div>
+        <div class="ch-player-field p2">
+          <label for="chName2"><span class="ch-dot p2"></span>الطالب الثاني</label>
+          <input id="chName2" type="text" placeholder="اسم الطالب الثاني" autocomplete="off" maxlength="40">
+        </div>
+      </div>
+      <div class="ch-choice-label">المادة</div>
+      <div class="ch-seg" id="chSubjectSeg" role="group" aria-label="مادة التحدي">
+        <button type="button" data-ch-subject="arabic">اللغة العربية</button>
+        <button type="button" data-ch-subject="math">الرياضيات</button>
+      </div>
+      <div class="ch-choice-label"><label for="chStage">المرحلة</label></div>
+      <select class="ch-stage-select" id="chStage"></select>
+      <div class="ch-stage-goal" id="chStageGoal"></div>
+      <div class="ch-choice-label">عدد الأسئلة لكل طالب</div>
+      <div class="ch-seg" id="chCountSeg" role="group" aria-label="عدد أسئلة التحدي لكل طالب">
+        <button type="button" data-ch-count="5">5 أسئلة لكل طالب</button>
+        <button type="button" data-ch-count="10">10 أسئلة لكل طالب</button>
+      </div>
+      <div class="ch-rules">الصواب من أول مرة <b>10 نقاط</b>، ومن المحاولة الثانية <b>5 نقاط</b>. لا نقاط للسرعة، فخذ وقتك وفكّر بهدوء. الخطأ لا يُسقط أحدًا؛ فقط «حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل».</div>
+      <div class="msg" id="chMsg" aria-live="polite"></div>
+      <button class="btn primary ch-start" id="chStart">ابدأ التحدي 🏆</button>
+      <div class="ch-setup-btns">
+        <button class="btn amber" id="chChampionsBtn">لوحة الأبطال 🥇</button>
+        <button class="btn" id="chHomeBtn">العودة للرئيسية</button>
+      </div>
+    </div>
+  </section>
+
   <!-- SUBJECT / STAGES -->
   <section class="screen" id="screen-subject">
     <div class="subject-head"><h1 id="subjectTitle"></h1></div>
@@ -763,6 +932,7 @@ input,select{font-family:inherit;min-height:44px}
       <div class="qcount" id="qCount"></div>
     </div>
     <p class="lesson-goal" id="gameGoal"></p>
+    <div class="scoreboard" id="scoreboard" style="display:none" aria-label="نقاط الطالبين"></div>
     <div class="prob-intro" id="probIntro" style="display:none">
       <h2>انظر إلى الأكياس الثلاثة أولاً</h2>
       <p class="prob-sub">نسحب كرة واحدة من كل كيس دون أن ننظر. ما الفرق بين أكيد وممكن ومستحيل؟</p>
@@ -863,6 +1033,7 @@ input,select{font-family:inherit;min-height:44px}
     </nav>
     <div class="learn-tabs" role="tablist">
       <button id="tabLetters" class="sel">أشكال الحرف</button>
+      <button id="tabPronounce" class="np-tab">نطق الكلمات</button>
       <button id="tabLink">ربط الكلمة</button>
       <button id="tabCw">اكتب كذا ورتّب الحروف</button>
       <button id="tabExercise">تمرين صغير</button>
@@ -885,6 +1056,37 @@ input,select{font-family:inherit;min-height:44px}
         <div class="msg" id="letterMsg" aria-live="polite"></div>
       </div>
       <div class="learn-card" id="letterResult"></div>
+    </div>
+
+
+    <div class="learn-panel" id="panelPronounce">
+      <div class="learn-card">
+        <p class="ex-title">نطق الكلمات بالحركات</p>
+        <p class="goal-line">هدفنا: أنطق الكلمة بالفتحة والكسرة والضمة والشدة والسكون والمد، وكل حركة لها لونها الثابت.</p>
+        <div class="np-lessons" id="npLessons" role="group" aria-label="دروس النطق"></div>
+        <p class="np-rule" id="npRule"></p>
+        <div class="np-legend" aria-label="ألوان الحركات">
+          <span><i class="np-dot" style="background:var(--hk-fatha)"></i>الفتحة َ</span>
+          <span><i class="np-dot" style="background:var(--hk-kasra)"></i>الكسرة ِ</span>
+          <span><i class="np-dot" style="background:var(--hk-damma)"></i>الضمة ُ</span>
+          <span><i class="np-dot" style="background:var(--hk-shadda)"></i>الشدة ّ</span>
+          <span><i class="np-dot" style="background:var(--hk-sukun)"></i>السكون ْ مع ما قبله</span>
+          <span><i class="np-dot" style="background:var(--hk-madd)"></i>المد مع ما قبله</span>
+        </div>
+        <div class="msg" id="npMsg" aria-live="polite"></div>
+        <div class="np-words" id="npWords"></div>
+      </div>
+      <div class="learn-card" id="npQuizCard">
+        <p class="ex-title">تدرّب يا بطل: اسمع واختر النطق الصحيح</p>
+        <p class="goal-line" id="npQuizGoal">هدفنا: أسمع الكلمة ثم أختار صورتها المشكولة الصحيحة من ثلاثة.</p>
+        <div class="np-stars" id="npStars" aria-label="نجوم التدريب"></div>
+        <div class="np-btns">
+          <button class="btn amber" id="npQuizHear">اسمع الكلمة</button>
+          <button class="btn" id="npQuizNext" style="display:none">السؤال التالي</button>
+        </div>
+        <div class="np-quiz-opts" id="npQuizOpts"></div>
+        <div class="ex-feedback" id="npQuizFeedback" aria-live="polite"></div>
+      </div>
     </div>
 
     <div class="learn-panel" id="panelLink">
@@ -1162,6 +1364,16 @@ input,select{font-family:inherit;min-height:44px}
   </section>
 </div>
 
+<div class="turn-overlay" id="turnOverlay" role="dialog" aria-modal="true" aria-labelledby="turnTitle">
+      <div class="turn-card" id="turnCard">
+        <div class="turn-emoji" aria-hidden="true">⭐</div>
+        <h2 id="turnTitle"></h2>
+        <p id="turnText"></p>
+        <button class="btn primary" id="turnReady">أنا جاهز</button>
+        <div style="margin-top:12px"><button class="btn small" id="turnCancel">إنهاء التحدي</button></div>
+      </div>
+    </div>
+
 <!-- INFO MODAL -->
 <div class="modal-back" id="infoModal" role="dialog" aria-modal="true" aria-label="معلومات اللعبة">
   <div class="modal">
@@ -1175,7 +1387,7 @@ input,select{font-family:inherit;min-height:44px}
         <li>الإجابة الصحيحة تعبر به خطوة إلى الأمام.</li>
         <li>الخطأ الأول في السؤال (أو انتهاء وقته) يجعل الحفرة والمنصة <b>صفراء متشققة</b>، ويبقى السؤال نفسه لمحاولة ثانية أخيرة.</li>
         <li>الخطأ الثاني يسقط الطالب في الحفرة ويبقى ظاهراً ساقطاً داخلها لحظات مع صوت السقوط، ثم تعيد المرحلة من البداية بأسئلة جديدة.</li>
-        <li>تسمع <b>صوت إنذار</b> عندما يقترب انتهاء الوقت (آخر ١٠ ثوانٍ، ويشتد في آخر ٥ ثوانٍ)، وصوت تحذير عند الخطأ الأول واصفرار الحفرة. عند الإجابة الصحيحة تسمع صوت فرح وعبارة تعزيز «أحسنت!» و«رائع!»، وعند الخطأ «حاول مرة أخرى»، وعند الفوز صوت احتفال أطول. إذا لم يعمل الصوت في الجوال اضغط زر <b>«جرّب الصوت»</b> في الصفحة الأولى وارفع صوت الجهاز.</li>
+        <li>تسمع <b>صوت إنذار</b> عندما يقترب انتهاء الوقت (آخر ١٠ ثوانٍ، ويشتد في آخر ٥ ثوانٍ)، وصوت تحذير عند الخطأ الأول واصفرار الحفرة. عند الإجابة الصحيحة تسمع صوت فرح وعبارة تعزيز بالمذكر «أَحْسَنْتَ يَا بَطَل!» و«رَائِعٌ يَا بَطَل!»، وعند الخطأ «حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل»، وعند الفوز صوت احتفال أطول. إذا لم يعمل الصوت في الجوال اضغط زر <b>«جرّب الصوت»</b> في الصفحة الأولى وارفع صوت الجهاز.</li>
         <li>إكمال الأسئلة العشرة يعطي نتيجة ونجوماً، ويمكن الانتقال للمرحلة التالية أو إعادة اللعب.</li>
       </ul>
       <h3>الوقت</h3>
@@ -1218,12 +1430,20 @@ input,select{font-family:inherit;min-height:44px}
       <ul>
         <li>الخيار الثالث في الصفحة الأولى، وهو قسم هادئ بلا مؤقت ولا حفرة.</li>
         <li><b>أشكال الحرف:</b> اختر حرفاً من الشبكة أو اكتبه، فيعرض شكله منفصلاً وفي بداية الكلمة ووسطها وآخرها مع أمثلة ملوّنة، وينبّه للحروف التي لا تربط ما بعدها (ا د ذ ر ز و).</li>
+        <li><b>نطق الكلمات:</b> دروس الفتحة والكسرة والضمة والشدة والسكون والمد، وكل حركة بلونها الثابت الواضح. الحرف الساكن وحرف المد ملوّنان وموصولان بقوس بالحرف الذي قبلهما لأنهما لا يُنطقان وحدهما، و«ال» الساكنة ملوّنة بلون واضح في «الْقَمَر»، وبالرمادي في «الشَّمْس» لأنها لا تُنطق. لكل كلمة زر «اسمع الكلمة» و«اسمعها مقطعة»، وبعدها تدريب: اسمع واختر النطق الصحيح من ثلاثة.</li>
         <li><b>ربط الكلمة:</b> اكتب كلمة أو اختر مثالاً جاهزاً، فتظهر حروفها منفصلة ثم ترتبط خطوة خطوة حتى تكتمل الكلمة كما تُكتب.</li>
         <li>مسار التعلم في الأعلى: <b>اسمع الصوت ← شاهد الشكل ← اربط الحروف ← اقرأ الكلمة ← اكتبها</b>. زر «اسمع» ينطق الحرف بأصواته القصيرة والمدودة (بَ بِ بُ با بو بي) وينطق الكلمة ومقاطعها ببطء بالصوت العربي إن توفر في التطبيق أو الجهاز. وإن لم يكن صوت العربية مثبّتاً في الجوال يظهر زر <b>«تثبيت صوت العربية»</b>، وبعد تثبيته اضغط «اسمع» مرة أخرى.</li>
         <li><b>اكتب كذا ورتّب الحروف:</b> يكتب المعلم كلمة (أو يختار كلمة جاهزة أو محفوظة)، فيعرض البرنامج «اكتب: كتاب» مثلاً مع زر «اسمع الكلمة»، وحروف الكلمة في بطاقات كبيرة مبعثرة يلمسها الطالب بالترتيب الصحيح لتتكوّن في الخانات. فيه حذف آخر حرف، وإعادة الترتيب وخلط الحروف، وتلميح يكشف الحرف التالي، وعند الإكمال تظهر الكلمة متصلة ثم ينتقل إلى «اربط الحروف خطوة خطوة» و«إعادة المشهد» ثم «اكتبها بنفسك». الحروف المكررة لها بطاقات مستقلة، وكلمات المعلم تُحفظ على نفس الجهاز.</li>
         <li><b>تمرين صغير</b> اختياري بعد الربط: اختيار الكلمة المتصلة الصحيحة من ٣ أشكال، وترتيب حروف كلمة قصيرة باللمس، وكتابة الكلمة.</li>
         <li><b>أضف كلمة جديدة:</b> اكتب أي كلمة فتنفصل حروفها فوراً، ثم يمر الطالب بالترتيب: «اختر» الكلمة المتصلة، ثم «رتّبها» باللمس، ثم «اكتبها بنفسك»، ثم «اربط الحروف خطوة خطوة» مع «إعادة المشهد». الكلمات المضافة تُحفظ على نفس الجهاز ويمكن اختيارها أو حذفها.</li>
-        <li><b>تعليم الرياضيات:</b> تبويب في مكان التعليم، وله زر بارز في الصفحة الأولى وزر في صفحة مراحل الرياضيات. الأمثلة الجاهزة صغيرة من ١ إلى ١٥ (مثل 7+5 و12−4 و9+6 و15−7)، وإدخال المعلم مفتوح حتى ٩٩، وفيه طريقة «الطرح بالاستلاف» بالتسلق إلى الجارة العشرات. العملية فوق بخط كبير والعمل تحتها مباشرة في شاشة واحدة، فيعرضها بطريقتين: <b>خط الأعداد</b> يقف فيه الطالب على العدد الأول ويقفز في الجمع لليمين تصاعديًا وفي الطرح لليسار تنازليًا مع عدّ كل قفزة، والعمليات الأكبر تقفز بالعشرات ثم الآحاد؛ و<b>العصي واليد</b> الأصابع والعصي كلها خضراء، وتُشطَّب واحدة واحدة بخط أحمر واضح فقط في الطرح، وتبقى غير المشطوبة هي الباقي حتى يظهر، وفي الجمع يوضع العدد الكبير في الرأس والثاني على الأصابع (وحزم العشرات إن زاد عن ١٠) ويُعدّ تصاعديًا حتى النتيجة. فيه وضعا «الطالب يقفز ويعدّ بنفسه» و«تحريك تلقائي»، وأزرار خطوة وتشغيل تلقائي وإعادة وعملية جديدة، ونطق عربي للعدّ إن توفر مع كتابته دائماً، وتعزيز «أحسنت/رائع» عند إتمام الطالب بنفسه.</li>
+        <li><b>تعليم الرياضيات:</b> تبويب في مكان التعليم، وله زر بارز في الصفحة الأولى وزر في صفحة مراحل الرياضيات. الأمثلة الجاهزة صغيرة من ١ إلى ١٥ (مثل 7+5 و12−4 و9+6 و15−7)، وإدخال المعلم مفتوح حتى ٩٩، وفيه طريقة «الطرح بالاستلاف» بالتسلق إلى الجارة العشرات. العملية فوق بخط كبير والعمل تحتها مباشرة في شاشة واحدة، فيعرضها بطريقتين: <b>خط الأعداد</b> يقف فيه الطالب على العدد الأول ويقفز في الجمع لليمين تصاعديًا وفي الطرح لليسار تنازليًا مع عدّ كل قفزة، والعمليات الأكبر تقفز بالعشرات ثم الآحاد؛ و<b>العصي واليد</b> الأصابع والعصي كلها خضراء، وتُشطَّب واحدة واحدة بخط أحمر واضح فقط في الطرح، وتبقى غير المشطوبة هي الباقي حتى يظهر، وفي الجمع يوضع العدد الكبير في الرأس والثاني على الأصابع (وحزم العشرات إن زاد عن ١٠) ويُعدّ تصاعديًا حتى النتيجة. فيه وضعا «الطالب يقفز ويعدّ بنفسه» و«تحريك تلقائي»، وأزرار خطوة وتشغيل تلقائي وإعادة وعملية جديدة، ونطق عربي للعدّ إن توفر مع كتابته دائماً، وتعزيز بالمذكر «أَحْسَنْتَ يَا بَطَل» عند إتمام الطالب بنفسه.</li>
+      </ul>
+      <h3>تحدي الأبطال بين طالبين</h3>
+      <ul>
+        <li>من زر «تحدي بين طالبين 🏆» في الصفحة الأولى: اكتب اسمَي الطالبين، واختر المادة والمرحلة وعدد الأسئلة لكل طالب (5 أو 10).</li>
+        <li>يتناوبان سؤالًا بسؤال على نفس الجوال بأسئلة مختلفة من المرحلة نفسها، وتظهر شاشة «دورك يا…» قبل كل سؤال حتى يمرّر المعلم الجوال بهدوء.</li>
+        <li>لا حفرة ولا سقوط ولا مؤقت في التحدي، ولا نقاط للسرعة. الصواب من أول مرة 10 نقاط، ومن الثانية 5 نقاط، وبعد خطأين نكمل للسؤال التالي بتشجيع.</li>
+        <li>«لوحة الأبطال» تحفظ على نفس الجهاز مجموع نقاط كل طالب وعدد مرات فوزه وتحدياته، ويمكن مسحها من داخل اللوحة بتأكيد.</li>
       </ul>
       <h3>للمعلم</h3>
       <ul>
@@ -1233,6 +1453,22 @@ input,select{font-family:inherit;min-height:44px}
       </ul>
     </div>
     <div class="modal-foot"><button class="btn primary" data-close="infoModal">انتهاء</button></div>
+  </div>
+</div>
+
+<!-- CHAMPIONS MODAL -->
+<div class="modal-back" id="championsModal" role="dialog" aria-modal="true" aria-label="لوحة الأبطال">
+  <div class="modal">
+    <div class="modal-head"><h2>لوحة الأبطال 🏆</h2><button class="btn primary" data-close="championsModal">انتهاء</button></div>
+    <div class="modal-body">
+      <p style="margin-top:0;color:var(--muted);font-weight:700;line-height:1.75">مجموع نقاط كل بطل وعدد مرات فوزه وتحدياته، مرتبة من الأعلى نقاطًا.</p>
+      <div class="champions-list" id="championsList"></div>
+      <div class="msg" id="championsMsg" aria-live="polite"></div>
+      <div class="row-btns">
+        <button class="btn danger" id="clearChampions">مسح لوحة الأبطال</button>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn primary" data-close="championsModal">انتهاء</button></div>
   </div>
 </div>
 
@@ -1421,6 +1657,8 @@ var progress={};     /* "arabic-1" -> best stars */
 var report=[];       /* attempts */
 var currentSubject=null;
 var game=null;
+var champions=[]; /* {name,points,wins,games} saved on this device */
+var challengeConfig={name1:"",name2:"",subject:"arabic",stage:1,count:5};
 
 var SUBJECTS={
   arabic:{title:"اللغة العربية ـ لغتي صف ثانٍ",stages:[
@@ -1473,7 +1711,9 @@ function saveState(){
       learnWords:learnWords,
       progress:progress,
       report:report.slice(0,500),
-      studentName:studentNameSaved
+      studentName:studentNameSaved,
+      champions:champions,
+      challengeConfig:challengeConfig
     }));
   }catch(e){/* storage unavailable (private mode / blocked): game keeps working in memory */}
 }
@@ -1549,6 +1789,34 @@ function loadState(){
         if(seenL[key])return false;
         seenL[key]=1;return true;
       }).map(function(w){return w.replace(/[ً-ٰٟـ\s]/g,"");}).slice(0,60);
+    }
+    if(Array.isArray(data.champions)){
+      var seenCh={};
+      champions=data.champions.filter(function(c){
+        if(!c||typeof c!=="object"||typeof c.name!=="string")return false;
+        var name=c.name.trim().slice(0,40);
+        if(!name)return false;
+        var key=normalizeAr(name);
+        if(seenCh[key])return false;
+        seenCh[key]=1;c.name=name;
+        return true;
+      }).slice(0,100).map(function(c){
+        return{
+          name:c.name,
+          points:Math.max(0,parseInt(c.points,10)||0),
+          wins:Math.max(0,parseInt(c.wins,10)||0),
+          games:Math.max(0,parseInt(c.games,10)||0)
+        };
+      });
+    }
+    if(data.challengeConfig&&typeof data.challengeConfig==="object"){
+      var cc=data.challengeConfig;
+      if(typeof cc.name1==="string")challengeConfig.name1=cc.name1.slice(0,40);
+      if(typeof cc.name2==="string")challengeConfig.name2=cc.name2.slice(0,40);
+      if(cc.subject==="arabic"||cc.subject==="math")challengeConfig.subject=cc.subject;
+      var ccStage=parseInt(cc.stage,10);
+      if(ccStage>=1&&ccStage<=SUBJECTS[challengeConfig.subject].stages.length)challengeConfig.stage=ccStage;
+      if(cc.count===5||cc.count===10)challengeConfig.count=cc.count;
     }
     if(typeof data.studentName==="string")studentNameSaved=data.studentName.slice(0,80);
   }catch(e){/* corrupted saved data: fall back to defaults, never break the game */}
@@ -1854,16 +2122,21 @@ function makeOptions(correct,distractors){
   var opts=[{text:correct,correct:true}].concat(distractors.map(function(d){return{text:d,correct:false};}));
   return shuffle(opts);
 }
+/* «ال» coloured clearly: moon lam (sukun) in teal, sun lam (silent) in grey */
+function colorAl(word,sun){
+  if(word.indexOf("ال")!==0)return esc(word);
+  return "<span class=\""+(sun?"al-sun":"al-moon")+"\">"+(sun?"ال":"الْ")+"\u200d</span>"+esc(word.slice(2));
+}
 function buildArabic1(){
   var sunWords=sample(pool1("sun"),5),moonWords=sample(pool1("moon"),5);
   var items=sunWords.map(function(w){return{word:w,sun:true};})
     .concat(moonWords.map(function(w){return{word:w,sun:false};}));
   return shuffle(items).map(function(it){
     return {tag:"اقرأ ثم اختر",
-      promptHtml:"اقرأ الكلمة بصوت عالٍ:<span class=\"read-word\">"+esc(it.word)+"</span>هل اللام فيها شمسية أم قمرية؟",
+      promptHtml:"اقرأ الكلمة بصوت عالٍ:<span class=\"read-word\">"+colorAl(it.word,it.sun)+"</span>هل اللام فيها شمسية أم قمرية؟",
       options:makeOptions(it.sun?"لام شمسية":"لام قمرية",[it.sun?"لام قمرية":"لام شمسية"]),
-      why:it.sun?"في «"+it.word+"» لا ننطق اللام، ونشدّد الحرف الذي بعدها، فهي لام شمسية."
-                 :"في «"+it.word+"» ننطق اللام بوضوح، فهي لام قمرية.",
+      why:it.sun?"في «"+it.word+"» اللام ملوّنة بالرمادي لأنها لا تُنطق، ونشدّد الحرف الذي بعدها، فهي لام شمسية."
+                 :"في «"+it.word+"» اللام الساكنة «الْ» ملوّنة بلون واضح، وتُنطق مع همزة الوصل قبلها: «اَلْ»، فهي لام قمرية.",
       hint:"انطق الكلمة ببطء: هل تسمع صوت اللام؟"};
   });
 }
@@ -3026,7 +3299,7 @@ function buildMath10(){
       twoStep:{
         opOptions:makeOptions(opCorrect,[opWrong1,opWrong2]),
         opWhy:add?"زدنا على ما معنا، فالعملية جمع (+)":"نقصنا مما معنا، فالعملية طرح (−)",
-        resultPrompt:"أحسنت! العملية: <span class=\"num-ltr big-word\">"+opCorrect+"</span><br>كم الناتج؟",
+        resultPrompt:"أَحْسَنْتَ يَا بَطَل! العملية: <span class=\"num-ltr big-word\">"+opCorrect+"</span><br>كم الناتج؟",
         resultOptions:near20Options(ans)},
       why:(add?"جمعنا: ":"طرحنا: ")+opCorrect+" = "+ans+".",
       hint:add?"هل صار العدد أكبر أم أصغر؟":"هل بقي معنا أكثر أم أقل؟"});
@@ -3226,15 +3499,15 @@ function buildQuestions(subject,stage){
 /* ============ Navigation ============ */
 var screenStack=["home"];
 function showScreen(name){
-  ["home","subject","game","learn"].forEach(function(s){
+  ["home","subject","game","learn","challenge"].forEach(function(s){
     $("screen-"+s).classList.toggle("active",s===name);
   });
   $("backBtn").style.display=(name==="home")?"none":"";
   window.scrollTo(0,0);
 }
-function goHome(){stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();game=null;screenStack=["home"];showScreen("home");}
+function goHome(){stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();game=null;clearChallengeUI();screenStack=["home"];showScreen("home");}
 function goSubject(subject){
-  stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();game=null;currentSubject=subject;
+  stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();game=null;clearChallengeUI();currentSubject=subject;
   $("subjectTitle").textContent=SUBJECTS[subject].title;
   $("mtSubjectBtn").style.display=(subject==="math")?"":"none";
   renderStages();
@@ -3265,7 +3538,7 @@ $("goArabic").addEventListener("click",function(){goSubject("arabic");});
 $("goMath").addEventListener("click",function(){goSubject("math");});
 $("goLearn").addEventListener("click",function(){goLearn();});
 function goLearn(){
-  stopTimer();game=null;screenStack=["home","learn"];showScreen("learn");
+  stopTimer();game=null;clearChallengeUI();screenStack=["home","learn"];showScreen("learn");
 }
 function goMathTeach(){
   goLearn();
@@ -3277,7 +3550,8 @@ function goMathTeach(){
 $("goMathTeach").addEventListener("click",goMathTeach);
 $("mtSubjectBtn").addEventListener("click",goMathTeach);
 $("backBtn").addEventListener("click",function(){
-  if($("screen-game").classList.contains("active"))goSubject(currentSubject);
+  if($("screen-game").classList.contains("active")&&game&&game.mode==="challenge")goChallengeSetup();
+  else if($("screen-game").classList.contains("active"))goSubject(currentSubject);
   else goHome();
 });
 
@@ -3286,7 +3560,9 @@ var timerInt=null;
 function startStage(subject,stage,skipIntro){
   unlockSounds();ensureAudio();stopLinkAuto();stopMathAuto();stopSpeech();
   currentSubject=subject;
+  clearChallengeUI();
   game={
+    mode:"stage",
     subject:subject,stage:stage,
     questions:buildQuestions(subject,stage),
     idx:0,errors:0,firstTryCorrect:0,attemptsOnQ:0,
@@ -3314,17 +3590,19 @@ function startStage(subject,stage,skipIntro){
   if(document.querySelector(".modal-back.open"))pauseGame();
 }
 function setProbIntro(show){
+  var inChallenge=!!(game&&game.mode==="challenge");
   $("probIntro").style.display=show?"":"none";
   $("qcard").style.display=show?"none":"";
   $("feedback").style.display=show?"none":"";
-  $("scene").style.display=show?"none":"";
-  $("timerBox").style.display=show?"none":"";
-  $("stones").style.display=show?"none":"";
+  $("scene").style.display=(show||inChallenge)?"none":"";
+  $("timerBox").style.display=(show||inChallenge)?"none":"";
+  $("stones").style.display=(show||inChallenge)?"none":"";
   if(game)game.intro=!!show;
 }
 $("probStart").addEventListener("click",function(){
   if(!game||!game.intro)return;
   setProbIntro(false);
+  if(game.mode==="challenge"){showTurnTransition();return;}
   setFeedback("","");renderQuestion();startTimer();
 });
 function renderStones(){
@@ -3445,7 +3723,12 @@ function renderDictationQuestion(q,extra){
 function renderQuestion(){
   var q=game.questions[game.idx];
   game.attemptsOnQ=0;game.locked=false;
-  $("qCount").textContent="السؤال "+(game.idx+1)+" من 10";
+  if(game.mode==="challenge"){
+    var turnPlayer=game.idx%2;
+    $("qCount").textContent="سؤال "+game.players[turnPlayer]+" "+(Math.floor(game.idx/2)+1)+" من "+game.perPlayer;
+  }else{
+    $("qCount").textContent="السؤال "+(game.idx+1)+" من 10";
+  }
   var tag=$("qTag");
   if(q.tag){tag.style.display="";tag.textContent=q.tag;}else tag.style.display="none";
   $("prompt").innerHTML=q.promptHtml;
@@ -3479,19 +3762,20 @@ function renderQuestion(){
   $("scene").classList.remove("warn","fallen");
   $("fallBanner").classList.remove("show");
   var st=$("student");st.classList.remove("fall","hop","shake");
-  renderStones();
+  if(game.mode!=="challenge")renderStones();
   if(game.scope==="question"){game.remaining=game.minutes*60;game.total=game.minutes*60;resetDeadline();}
   updateTimerUI();
 }
-var PRAISES=["أحسنت!","رائع!","ممتاز!","أبدعت!","أحسنت يا بطل!"];
+var PRAISES=["أَحْسَنْتَ!","رَائِعٌ يَا بَطَل!","مُمْتَازٌ يَا بَطَل!","أَبْدَعْتَ!","أَنْتَ بَطَل!","أَحْسَنْتَ يَا بَطَل!"];
 function praise(){return pick(PRAISES);}
 function onCorrect(){
+  if(game.mode==="challenge"){challengeOnCorrect();return;}
   if(game.attemptsOnQ===0)game.firstTryCorrect++;
   game.locked=true;game.alarmSuppressUntil=Date.now()+4000;
   sndCorrect();vibrate(60);burstStars();
   var praiseText=praise();
   var why=(game.questions[game.idx]&&game.questions[game.idx].why)||"";
-  setFeedback(praiseText+" إجابة صحيحة، عبرت خطوة"+(why?" — "+why:""),"good");
+  setFeedback(praiseText+" إِجَابَةٌ صَحِيحَةٌ، عَبَرْتَ خَطْوَةً"+(why?" — "+why:""),"good");
   if(typeof speakPraise==="function")speakPraise(praiseText);
   var st=$("student");st.classList.remove("hop");void st.getBoundingClientRect();st.classList.add("hop");
   game.idx++;
@@ -3506,6 +3790,7 @@ function onCorrect(){
   },delay);
 }
 function onWrong(isTimeout){
+  if(game.mode==="challenge"){challengeOnWrong();return;}
   game.errors++;game.attemptsOnQ++;
   game.alarmSuppressUntil=Date.now()+1600;
   if(isTimeout&&game.scope==="stage")game.stageTimeouts++;
@@ -3517,8 +3802,8 @@ function onWrong(isTimeout){
   $("scene").classList.add("warn");
   var st=$("student");st.classList.remove("shake");void st.getBoundingClientRect();st.classList.add("shake");
   var hint=(!isTimeout&&game.questions[game.idx]&&game.questions[game.idx].hint)||"";
-  setFeedback(isTimeout?"انتهى الوقت! حاول مرة أخرى، بقيت محاولة واحدة":
-    "حاول مرة أخرى! "+(hint?hint+" ":"")+"بقيت محاولة واحدة","bad");
+  setFeedback(isTimeout?"انتهى الوقت! حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل، بقيت محاولة واحدة":
+    "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! "+(hint?hint+" ":"")+"بقيت محاولة واحدة","bad");
   if(isTimeout){
     /* second chance gets a fresh clock */
     game.remaining=game.minutes*60;game.total=game.minutes*60;resetDeadline();updateTimerUI();
@@ -3610,7 +3895,7 @@ function fallAndRestart(isTimeout){
   scene.classList.add("fallen");
   $("fallBanner").classList.add("show");
   var fallWhy=(game.questions[game.idx]&&game.questions[game.idx].why)||"";
-  setFeedback("سقط في الحفرة! لا بأس، حاول مرة أخرى من البداية"+(fallWhy?" — "+fallWhy:""),"fallmsg");
+  setFeedback("سقط في الحفرة! لا بأس، حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل من البداية"+(fallWhy?" — "+fallWhy:""),"fallmsg");
   $("student").classList.remove("hop","shake");
   $("student").classList.add("fall");
   Array.prototype.forEach.call($("options").children,function(b){b.disabled=true;});
@@ -3621,7 +3906,7 @@ function fallAndRestart(isTimeout){
   setTimeout(function(){
     if(game===token&&$("screen-game").classList.contains("active")){
       startStage(subject,stage,true);
-      setFeedback("بدأنا من جديد بأسئلة مختلفة. ركّز يا بطل!","bad");
+      setFeedback("بدأنا من جديد بأسئلة مختلفة. رَكِّزْ يَا بَطَل!","bad");
     }
   },2900);
 }
@@ -3638,9 +3923,9 @@ function finishStage(){
   var starsHtml="";
   for(var i=1;i<=3;i++)starsHtml+="<span class=\""+(i<=stars?"":"off")+"\">★</span>";
   var panel=$("resultPanel");
-  var winPraise=pick(["أحسنت!","رائع!","ممتاز!","أبدعت!"]);
+  var winPraise=pick(["أَحْسَنْتَ!","رَائِعٌ يَا بَطَل!","مُمْتَازٌ يَا بَطَل!","أَبْدَعْتَ!","أَنْتَ بَطَل!"]);
   panel.innerHTML="<div class=\"big-stars\">"+starsHtml+"</div>"+
-    "<h1>"+winPraise+" عبرت الحفرة وأكملت المرحلة</h1>"+
+    "<h1>"+winPraise+" عَبَرْتَ الْحُفْرَةَ وَأَكْمَلْتَ الْمَرْحَلَةَ</h1>"+
     "<div class=\"result-stats\">"+
     "<div class=\"stat\"><div class=\"v\">"+game.firstTryCorrect+" / 10</div><div class=\"l\">صحيح من أول محاولة</div></div>"+
     "<div class=\"stat\"><div class=\"v\">"+game.errors+"</div><div class=\"l\">عدد الأخطاء</div></div>"+
@@ -3662,13 +3947,372 @@ function finishStage(){
     panel.appendChild(piece);
   }
   burstStars();
-  if(typeof speakPraise==="function")speakPraise(winPraise+" أكملت المرحلة");
+  if(typeof speakPraise==="function")speakPraise(winPraise+" أَكْمَلْتَ الْمَرْحَلَةَ يَا بَطَل");
   var subject=game.subject,stage=game.stage;
   if(hasNext)$("resNext").addEventListener("click",function(){startStage(subject,stage+1);});
   $("resReplay").addEventListener("click",function(){startStage(subject,stage);});
   $("resStages").addEventListener("click",function(){goSubject(subject);});
   window.scrollTo(0,0);
 }
+
+
+/* ============ Two-student challenge (no pit, no timer, no speed points) ============ */
+function clearChallengeUI(){
+  $("screen-game").classList.remove("challenge");
+  $("scoreboard").style.display="none";
+  $("turnOverlay").classList.remove("open");
+  $("scene").style.display="";
+  $("timerBox").style.display="";
+  $("stones").style.display="";
+}
+function challengeMsg(text,kind){
+  var m=$("chMsg");m.textContent=text||"";
+  m.className="msg"+(kind?" "+kind:"");
+}
+function populateChallengeStages(){
+  var sel=$("chStage");sel.innerHTML="";
+  SUBJECTS[challengeConfig.subject].stages.forEach(function(st){
+    var o=document.createElement("option");
+    o.value=String(st.n);o.textContent=st.n+" ـ "+st.title;
+    sel.appendChild(o);
+  });
+  if(challengeConfig.stage>SUBJECTS[challengeConfig.subject].stages.length)challengeConfig.stage=1;
+  sel.value=String(challengeConfig.stage);
+  var cur=SUBJECTS[challengeConfig.subject].stages[challengeConfig.stage-1];
+  $("chStageGoal").textContent="هدفنا اليوم: "+(cur.goal||cur.desc);
+}
+function syncChallengeSetupUI(){
+  $("chName1").value=challengeConfig.name1||"";
+  $("chName2").value=challengeConfig.name2||"";
+  Array.prototype.forEach.call($("chSubjectSeg").children,function(b){
+    b.classList.toggle("sel",b.getAttribute("data-ch-subject")===challengeConfig.subject);
+  });
+  Array.prototype.forEach.call($("chCountSeg").children,function(b){
+    b.classList.toggle("sel",parseInt(b.getAttribute("data-ch-count"),10)===challengeConfig.count);
+  });
+  populateChallengeStages();
+}
+function goChallengeSetup(){
+  stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();
+  game=null;clearChallengeUI();
+  syncChallengeSetupUI();challengeMsg("","");
+  screenStack=["home","challenge"];showScreen("challenge");
+}
+$("goChallenge").addEventListener("click",goChallengeSetup);
+$("goChampions").addEventListener("click",function(){openModal("championsModal");});
+$("chChampionsBtn").addEventListener("click",function(){openModal("championsModal");});
+$("chHomeBtn").addEventListener("click",goHome);
+$("chName1").addEventListener("input",function(){challengeConfig.name1=this.value.slice(0,40);saveState();});
+$("chName2").addEventListener("input",function(){challengeConfig.name2=this.value.slice(0,40);saveState();});
+Array.prototype.forEach.call($("chSubjectSeg").children,function(b){
+  b.addEventListener("click",function(){
+    challengeConfig.subject=b.getAttribute("data-ch-subject");
+    if(challengeConfig.stage>SUBJECTS[challengeConfig.subject].stages.length)challengeConfig.stage=1;
+    syncChallengeSetupUI();saveState();
+  });
+});
+$("chStage").addEventListener("change",function(){
+  challengeConfig.stage=parseInt(this.value,10)||1;
+  populateChallengeStages();saveState();
+});
+Array.prototype.forEach.call($("chCountSeg").children,function(b){
+  b.addEventListener("click",function(){
+    challengeConfig.count=parseInt(b.getAttribute("data-ch-count"),10)||5;
+    syncChallengeSetupUI();saveState();
+  });
+});
+$("chStart").addEventListener("click",function(){
+  var name1=$("chName1").value.trim().slice(0,40);
+  var name2=$("chName2").value.trim().slice(0,40);
+  if(!name1){challengeMsg("اكتب اسم الطالب الأول أولاً.","err");$("chName1").focus();return;}
+  if(!name2){challengeMsg("اكتب اسم الطالب الثاني أولاً.","err");$("chName2").focus();return;}
+  if(normalizeAr(name1)===normalizeAr(name2)){
+    challengeMsg("اكتب اسمين مختلفين حتى تظهر نقاط كل بطل وحده في لوحة الأبطال.","err");
+    $("chName2").focus();return;
+  }
+  challengeConfig.name1=name1;challengeConfig.name2=name2;
+  challengeConfig.subject=challengeConfig.subject==="math"?"math":"arabic";
+  challengeConfig.stage=parseInt($("chStage").value,10)||1;
+  if(challengeConfig.count!==10)challengeConfig.count=5;
+  saveState();
+  startChallenge({
+    name1:name1,name2:name2,subject:challengeConfig.subject,
+    stage:challengeConfig.stage,count:challengeConfig.count
+  });
+});
+function correctAnswerText(q){
+  if(!q)return "";
+  if(q.twoStep&&q.twoStep.resultOptions){
+    var r=q.twoStep.resultOptions.filter(function(o){return o.correct;})[0];
+    if(r)return r.text;
+  }
+  if(q.options){
+    var o=q.options.filter(function(x){return x.correct;})[0];
+    if(o)return o.text;
+  }
+  if(q.writing)return q.writing.answer;
+  if(q.order)return q.order.join(" ").replace(/ \./g,".").replace(/ ؟/g,"؟");
+  return "";
+}
+function challengeQuestionKey(q){
+  var opts=(q.options||[]).map(function(o){return o.text;}).join("|");
+  return [q.tag||"",q.promptHtml||"",q.dictation||"",correctAnswerText(q),opts,
+    q.order?q.order.join(" "):""].join("::");
+}
+function buildChallengeQuestions(subject,stage,total){
+  var collected=[],seen={};
+  for(var attempt=0;attempt<14&&collected.length<total;attempt++){
+    buildQuestions(subject,stage).forEach(function(q){
+      var key=challengeQuestionKey(q);
+      if(!seen[key]&&collected.length<total){seen[key]=1;collected.push(q);}
+    });
+  }
+  if(!collected.length)collected=buildQuestions(subject,stage);
+  var guard=0;
+  while(collected.length<total&&guard++<200){
+    var next=pick(collected);
+    if(collected.length>1&&next===collected[collected.length-1])continue;
+    collected.push(next);
+  }
+  return collected.slice(0,total);
+}
+function startChallenge(cfg){
+  unlockSounds();ensureAudio();stopTimer();stopLinkAuto();stopMathAuto();stopSpeech();
+  currentSubject=cfg.subject;
+  var totalTurns=cfg.count*2;
+  game={
+    mode:"challenge",
+    subject:cfg.subject,stage:cfg.stage,
+    questions:buildChallengeQuestions(cfg.subject,cfg.stage,totalTurns),
+    idx:0,errors:0,firstTryCorrect:0,attemptsOnQ:0,
+    players:[cfg.name1,cfg.name2],scores:[0,0],turnPlayer:0,
+    perPlayer:cfg.count,totalTurns:totalTurns,championsRecorded:false,
+    minutes:settings.minutes,scope:"stage",
+    remaining:0,total:0,deadline:null,paused:false,locked:true,finished:false,intro:false,
+    startAt:Date.now(),pausedTotal:0,pauseStart:null,stageTimeouts:0,elapsedMs:0,
+    lastAlarmAt:0,alarmSuppressUntil:0
+  };
+  screenStack=["home","challenge","game"];
+  $("screen-game").classList.add("challenge");
+  showScreen("game");
+  $("resultPanel").style.display="none";
+  $("qcard").style.display="none";
+  $("scene").style.display="none";
+  $("timerBox").style.display="none";
+  $("stones").style.display="none";
+  $("scene").classList.remove("warn","fallen");
+  $("fallBanner").classList.remove("show");
+  $("scoreboard").style.display="grid";
+  var st=SUBJECTS[cfg.subject].stages[cfg.stage-1];
+  $("gameTitle").textContent="تحدي الأبطال 🏆 المرحلة "+cfg.stage+": "+st.title;
+  $("gameGoal").textContent="هدفنا اليوم: "+(st.goal||st.desc);
+  $("qCount").textContent="";
+  setFeedback("","");
+  renderScoreboard(-1);
+  if(cfg.subject==="math"&&cfg.stage===3){
+    setProbIntro(true);
+  }else{
+    setProbIntro(false);
+    showTurnTransition();
+  }
+  if(document.querySelector(".modal-back.open"))closeModal(document.querySelector(".modal-back.open").id);
+}
+function renderScoreboard(popPlayer){
+  if(!game||game.mode!=="challenge")return;
+  var html="";
+  for(var i=0;i<2;i++){
+    var active=!game.finished&&game.turnPlayer===i;
+    html+="<div class=\"score-card p"+(i+1)+(active?" active":"")+"\" id=\"scoreCard"+i+"\">"+
+      "<div class=\"sc-name\">"+(i===0?"🔵 ":"🟠 ")+esc(game.players[i])+"</div>"+
+      "<div class=\"sc-points\">"+game.scores[i]+"</div>"+
+      "<div class=\"sc-turn\">"+(game.finished?"أَحْسَنْتَ يَا بَطَل ⭐":(active?"دوره الآن ⭐":"بانتظار دوره"))+"</div></div>";
+    if(i===0)html+="<div class=\"score-vs\">ضد</div>";
+  }
+  $("scoreboard").innerHTML=html;
+  if(popPlayer===0||popPlayer===1){
+    var card=$("scoreCard"+popPlayer);
+    if(card){void card.getBoundingClientRect();card.classList.add("pop");}
+  }
+}
+function showTurnTransition(){
+  if(!game||game.mode!=="challenge"||game.finished)return;
+  game.turnPlayer=game.idx%2;
+  game.locked=true;
+  $("qcard").style.display="none";
+  $("feedback").style.display="";
+  setFeedback("","");
+  renderScoreboard(-1);
+  var name=game.players[game.turnPlayer];
+  $("turnCard").classList.toggle("p2",game.turnPlayer===1);
+  $("turnTitle").textContent="دورك يا "+name+" ⭐";
+  $("turnText").textContent="سؤالك "+(Math.floor(game.idx/2)+1)+" من "+game.perPlayer+
+    " • نقاطك الآن "+game.scores[game.turnPlayer]+". خذ وقتك وفكّر بهدوء، لا نقاط للسرعة.";
+  $("qCount").textContent="سؤال "+name+" "+(Math.floor(game.idx/2)+1)+" من "+game.perPlayer;
+  $("turnOverlay").classList.add("open");
+  window.scrollTo(0,0);
+  setTimeout(function(){$("turnReady").focus();},60);
+}
+$("turnReady").addEventListener("click",function(){
+  if(!game||game.mode!=="challenge"||game.finished)return;
+  if(!$("turnOverlay").classList.contains("open"))return;
+  $("turnOverlay").classList.remove("open");
+  $("qcard").style.display="";
+  $("feedback").style.display="";
+  setFeedback("","");
+  renderQuestion();
+  window.scrollTo(0,0);
+});
+$("turnCancel").addEventListener("click",function(){if(game&&game.mode==="challenge")goChallengeSetup();});
+function challengeNextTurn(token){
+  if(game!==token||game.finished)return;
+  if(game.idx>=game.totalTurns)finishChallenge();
+  else showTurnTransition();
+}
+function challengeOnCorrect(){
+  var player=game.idx%2;
+  var points=game.attemptsOnQ===0?10:5;
+  if(game.attemptsOnQ===0)game.firstTryCorrect++;
+  game.scores[player]+=points;
+  game.locked=true;
+  sndCorrect();vibrate(60);
+  renderScoreboard(player);
+  var praiseText=praise();
+  var why=(game.questions[game.idx]&&game.questions[game.idx].why)||"";
+  setFeedback(praiseText+" يا "+game.players[player]+"! +"+points+" نقاط"+
+    (points===10?" من أول مرة":" من المحاولة الثانية")+(why?" — "+why:""),"good");
+  if(typeof speakPraise==="function")speakPraise(praiseText+" يا "+game.players[player]);
+  game.idx++;
+  var token=game;
+  setTimeout(function(){challengeNextTurn(token);},why?2600:1500);
+}
+function challengeOnWrong(){
+  var player=game.idx%2;
+  game.errors++;game.attemptsOnQ++;
+  if(game.attemptsOnQ<2){
+    sndWarning();vibrate([70,50,70]);
+    var hint=(game.questions[game.idx]&&game.questions[game.idx].hint)||"";
+    setFeedback("حَاوِلْ مَرَّةً أُخْرَى يَا "+game.players[player]+"! "+(hint?hint+" ":"")+
+      "بقيت محاولة واحدة، والصواب الآن 5 نقاط","bad");
+    return;
+  }
+  game.locked=true;
+  sndWrong();vibrate(80);
+  var q=game.questions[game.idx];
+  var answer=correctAnswerText(q);
+  var why=(q&&q.why)||"";
+  setFeedback("لا بأس يا "+game.players[player]+"، أَحْسَنْتَ الْمُحَاوَلَةَ!"+
+    (answer?" الإجابة الصحيحة: "+answer:"")+(why?" — "+why:""),"bad");
+  Array.prototype.forEach.call($("options").children,function(b){b.disabled=true;});
+  Array.prototype.forEach.call(document.querySelectorAll("#qExtra .chip-btn"),function(b){b.disabled=true;});
+  $("writeInput").disabled=true;$("writeCheck").disabled=true;
+  game.idx++;
+  var token=game;
+  setTimeout(function(){challengeNextTurn(token);},3000);
+}
+function recordChallengeChampions(){
+  if(!game||game.championsRecorded)return;
+  game.championsRecorded=true;
+  var winner=game.scores[0]===game.scores[1]?-1:(game.scores[0]>game.scores[1]?0:1);
+  game.players.forEach(function(name,i){
+    var key=normalizeAr(name);
+    var found=null;
+    champions.forEach(function(c){if(normalizeAr(c.name)===key)found=c;});
+    if(!found){found={name:name,points:0,wins:0,games:0};champions.push(found);}
+    found.name=name;
+    found.points+=game.scores[i];
+    found.games+=1;
+    if(winner===i)found.wins+=1;
+  });
+  saveState();
+}
+function finishChallenge(){
+  game.finished=true;game.locked=true;game.turnPlayer=-1;
+  stopTimer();sndWin();vibrate([80,60,80,60,160]);
+  recordChallengeChampions();
+  $("turnOverlay").classList.remove("open");
+  $("qcard").style.display="none";
+  setFeedback("","");
+  renderScoreboard(-1);
+  var tie=game.scores[0]===game.scores[1];
+  var winner=game.scores[0]>game.scores[1]?0:1;
+  var cfg={name1:game.players[0],name2:game.players[1],
+    subject:game.subject,stage:game.stage,count:game.perPlayer};
+  var panel=$("resultPanel");
+  panel.innerHTML="<div class=\"ch-result-trophy\" aria-hidden=\"true\">🏆</div>"+
+    "<h1>"+(tie?"تَعَادُلٌ جَمِيلٌ يَا بَطَلَيْنِ!":"الْفَائِزُ هُوَ "+esc(game.players[winner])+"!")+"</h1>"+
+    "<p style=\"font-weight:800;font-size:1.2rem;line-height:1.7;margin:4px 0\">أَحْسَنْتُمَا يَا بَطَلَيْنِ ⭐⭐<br>"+
+    (tie?"نقاطكما متساوية، وكلاكما بطل اليوم.":"لعبكما جميل، وكلاكما يستحق التصفيق.")+"</p>"+
+    "<div class=\"ch-result-scores\">"+
+    "<div class=\"score-card p1\"><div class=\"sc-name\">🔵 "+esc(game.players[0])+"</div>"+
+    "<div class=\"sc-points\">"+game.scores[0]+"</div><div class=\"sc-turn\">نقطة</div></div>"+
+    "<div class=\"score-card p2\"><div class=\"sc-name\">🟠 "+esc(game.players[1])+"</div>"+
+    "<div class=\"sc-points\">"+game.scores[1]+"</div><div class=\"sc-turn\">نقطة</div></div></div>"+
+    "<div class=\"result-btns\">"+
+    "<button class=\"btn primary\" id=\"chReplay\">إعادة التحدي</button>"+
+    "<button class=\"btn amber\" id=\"chChange\">تغيير الطالبين</button>"+
+    "<button class=\"btn\" id=\"chBoard\">لوحة الأبطال 🥇</button>"+
+    "<button class=\"btn\" id=\"chHome2\">الرئيسية</button></div>";
+  panel.style.display="";
+  var confColors=["#f2a81d","#e2574c","#1d9d66","#2f7fe0","#6d4c9f"];
+  for(var ci=0;ci<48;ci++){
+    var piece=document.createElement("span");
+    piece.className="confetti";
+    piece.style.left=(Math.random()*98)+"%";
+    piece.style.background=confColors[ci%confColors.length];
+    piece.style.animationDelay=(Math.random()*1.1)+"s";
+    if(ci%3===0)piece.style.borderRadius="50%";
+    panel.appendChild(piece);
+  }
+  if(typeof speakPraise==="function")speakPraise("أَحْسَنْتُمَا يَا بَطَلَيْنِ");
+  $("chReplay").addEventListener("click",function(){startChallenge(cfg);});
+  $("chChange").addEventListener("click",goChallengeSetup);
+  $("chBoard").addEventListener("click",function(){openModal("championsModal");});
+  $("chHome2").addEventListener("click",goHome);
+  window.scrollTo(0,0);
+}
+var clearChampionsArmed=false;
+function renderChampions(keepMsg){
+  clearChampionsArmed=false;
+  var btn=$("clearChampions");
+  btn.textContent="مسح لوحة الأبطال";
+  btn.disabled=!champions.length;
+  if(!keepMsg){
+    var m=$("championsMsg");m.textContent="";m.className="msg";
+  }
+  var sorted=champions.slice().sort(function(a,b){
+    return b.points-a.points||b.wins-a.wins||a.games-b.games||a.name.localeCompare(b.name,"ar");
+  });
+  var box=$("championsList");
+  if(!sorted.length){
+    box.innerHTML="<div class=\"empty-note\">لا أبطال بعد. العب أول تحدي بين طالبين وستظهر الأسماء هنا.</div>";
+    return;
+  }
+  var medals=["🥇","🥈","🥉"];
+  box.innerHTML=sorted.map(function(c,i){
+    return "<div class=\"champion-row"+(i<3?" top":"")+"\">"+
+      (i<3?"<div class=\"champion-medal\" aria-label=\"المركز "+(i+1)+"\">"+medals[i]+"</div>"
+          :"<div class=\"champion-rank\">"+(i+1)+"</div>")+
+      "<div><div class=\"champion-name\">"+esc(c.name)+"</div>"+
+      "<div class=\"champion-meta\">فاز "+c.wins+" مرة • لعب "+c.games+" تحديًا</div></div>"+
+      "<div class=\"champion-points\"><div class=\"v\">"+c.points+"</div><div class=\"l\">نقطة</div></div></div>";
+  }).join("");
+}
+$("clearChampions").addEventListener("click",function(){
+  if(!champions.length)return;
+  var m=$("championsMsg");
+  if(!clearChampionsArmed){
+    clearChampionsArmed=true;
+    this.textContent="اضغط مرة أخرى لتأكيد المسح";
+    m.textContent="تنبيه: سيُمسح مجموع نقاط الأبطال وعدد مرات فوزهم وتحدياتهم من هذا الجهاز.";
+    m.className="msg warn";
+    return;
+  }
+  champions=[];
+  saveState();
+  renderChampions(true);
+  m.textContent="تم مسح لوحة الأبطال. يمكنكما بدء تحديات جديدة من الصفر.";
+  m.className="msg ok";
+});
 
 /* ============ Timer ============ */
 function resetDeadline(){
@@ -3726,7 +4370,11 @@ function resumeGame(){
 }
 
 /* ============ Modals ============ */
-function openModal(id){pauseGame();$(id).classList.add("open");}
+function openModal(id){
+  pauseGame();
+  if(id==="championsModal")renderChampions();
+  $(id).classList.add("open");
+}
 function closeModal(id){
   $(id).classList.remove("open");
   if(!document.querySelector(".modal-back.open"))resumeGame();
@@ -4454,12 +5102,14 @@ setLinkWord("كتاب");
 /* ---- Learning tabs ---- */
 function showLearnPanel(which){
   $("tabLetters").classList.toggle("sel",which==="letters");
+  $("tabPronounce").classList.toggle("sel",which==="pronounce");
   $("tabLink").classList.toggle("sel",which==="link");
   $("tabCw").classList.toggle("sel",which==="cw");
   $("tabExercise").classList.toggle("sel",which==="exercise");
   $("tabNewWord").classList.toggle("sel",which==="newword");
   $("tabMathTeach").classList.toggle("sel",which==="mathteach");
   $("panelLetters").classList.toggle("active",which==="letters");
+  $("panelPronounce").classList.toggle("active",which==="pronounce");
   $("panelLink").classList.toggle("active",which==="link");
   $("panelCw").classList.toggle("active",which==="cw");
   $("panelExercise").classList.toggle("active",which==="exercise");
@@ -4470,6 +5120,7 @@ function showLearnPanel(which){
   if(which!=="mathteach")stopMathAuto();
 }
 $("tabLetters").addEventListener("click",function(){showLearnPanel("letters");});
+$("tabPronounce").addEventListener("click",function(){showLearnPanel("pronounce");});
 $("tabLink").addEventListener("click",function(){showLearnPanel("link");});
 $("tabCw").addEventListener("click",function(){showLearnPanel("cw");});
 $("tabExercise").addEventListener("click",function(){showLearnPanel("exercise");});
@@ -4535,7 +5186,7 @@ function renderOrder(){
           exFeedback("orderFeedback",praise()+" رتّبت الحروف فصارت الكلمة: "+exWord,true);
           sndCorrect();speakWordSlow(exWord,$("exMsg"));
         }else{
-          exFeedback("orderFeedback","حاول مرة أخرى! امسح آخر حرف أو أعد الترتيب.",false);
+          exFeedback("orderFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! امسح آخر حرف أو أعد الترتيب.",false);
           sndWrong();
         }
       }
@@ -4565,7 +5216,7 @@ function setExerciseWord(word){
         sndCorrect();speakWordSlow(exWord,$("exMsg"));
       }else{
         b.classList.add("wrong");b.disabled=true;
-        exFeedback("exChoiceFeedback","حاول مرة أخرى! انظر إلى الحروف المنفصلة.",false);
+        exFeedback("exChoiceFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! انظر إلى الحروف المنفصلة.",false);
         sndWrong();
       }
     });
@@ -4594,7 +5245,7 @@ function checkExWrite(){
     exFeedback("exWriteFeedback",praise()+" كتبت الكلمة صحيحة: "+exWord,true);
     sndCorrect();speakWordSlow(exWord,$("exMsg"));
   }else{
-    exFeedback("exWriteFeedback","حاول مرة أخرى! راجع ترتيب الحروف واكتبها.",false);
+    exFeedback("exWriteFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! راجع ترتيب الحروف واكتبها.",false);
     sndWrong();
   }
 }
@@ -4706,7 +5357,7 @@ function nwRenderOrder(){
           sndJoy();vibrate(60);
           nwAdvance(3);
         }else{
-          exFeedback("nwOrderFeedback","حاول مرة أخرى! امسح آخر حرف أو أعد الترتيب.",false);
+          exFeedback("nwOrderFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! امسح آخر حرف أو أعد الترتيب.",false);
           sndWrong();
         }
       }
@@ -4825,7 +5476,7 @@ function startNewWord(raw,saveIt){
         nwAdvance(2);
       }else{
         b.classList.add("wrong");b.disabled=true;
-        exFeedback("nwChoiceFeedback","حاول مرة أخرى! انظر إلى الحروف المنفصلة.",false);
+        exFeedback("nwChoiceFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! انظر إلى الحروف المنفصلة.",false);
         sndWrong();
       }
     });
@@ -4861,7 +5512,7 @@ function nwCheckWrite(){
     nwLinkStep=-1;nwRenderLink();
     nwAdvance(4);
   }else{
-    exFeedback("nwWriteFeedback","حاول مرة أخرى! راجع ترتيب الحروف واكتبها.",false);
+    exFeedback("nwWriteFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! راجع ترتيب الحروف واكتبها.",false);
     sndWrong();
   }
 }
@@ -4949,7 +5600,7 @@ function cwPick(i,btn){
   if(cwChips[i].ch!==expected){
     btn.classList.remove("shake");void btn.getBoundingClientRect();
     btn.classList.add("shake");
-    exFeedback("cwFeedback","حاول مرة أخرى! انظر إلى كلمة «"+cwWord+"» وفكّر: ما الحرف التالي؟",false);
+    exFeedback("cwFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! انظر إلى كلمة «"+cwWord+"» وفكّر: ما الحرف التالي؟",false);
     sndWrong();
     return;
   }
@@ -4960,9 +5611,9 @@ function cwPick(i,btn){
     cwDone=true;
     cwRender();
     var p=praise();
-    exFeedback("cwFeedback",p+" رتّبت الحروف كلها صحيحة، فصارت الكلمة: "+cwWord,true);
+    exFeedback("cwFeedback",p+" رَتَّبْتَ الْحُرُوفَ كُلَّهَا صَحِيحَةً، فصارت الكلمة: "+cwWord,true);
     sndJoy();vibrate([70,50,120]);
-    if(typeof speakPraise==="function")speakPraise(p+" رتّبت كلمة "+cwWord);
+    if(typeof speakPraise==="function")speakPraise(p+" رَتَّبْتَ كَلِمَةَ "+cwWord);
     $("cwBuiltWord").textContent=cwWord;
     $("cwBuiltHint").textContent="الحروف رتّبتها منفصلة، وهذه صورتها متصلة كما تُكتب في الحقيقة.";
     var breakers=[];
@@ -5658,7 +6309,7 @@ function mtComplete(manual){
   sndCorrect();vibrate(60);
   if(mt.mode==="student"&&mt.manual[mt.method]>0){
     var p=praise();
-    exFeedback("mtFeedback",p+" وصلت بنفسك إلى النتيجة: "+mt.result,true);
+    exFeedback("mtFeedback",p+" وَصَلْتَ بِنَفْسِكَ إِلَى النَّتِيجَةِ: "+mt.result,true);
     speakArabic([p,"النتيجة "+mtNumWord(mt.result)],
       {explicit:false,fallbackTones:false,rate:.8,pitch:1.1});
   }else{
@@ -5831,6 +6482,189 @@ $("clearReport").addEventListener("click",function(){
   clearArmed=false;this.textContent="تنظيف التقرير";
   report=[];saveState();renderReport();
 });
+
+/* ============ نطق الكلمات: الفتحة والكسرة والضمة والشدة والسكون والمد ============
+   Each word is split into syllable segments [text,type]:
+   f=فتحة k=كسرة d=ضمة s=شدة n=سكون مع ما قبله m=مد مع ما قبله x=لام لا تُنطق.
+   The sukun/madd segment always carries the letter before it, because a
+   sukun or madd letter is never pronounced alone. */
+var NP_LESSONS=[
+ {id:"fatha",title:"الفتحة َ",
+  rule:"<b class=\"hk-f\">الفتحة َ</b> خطٌّ صغير فوق الحرف، نفتح فمنا قليلًا: <b class=\"hk-f\">بَ ـ تَ ـ كَ</b>. انظر إلى الحروف الملوّنة بالبرتقالي وانطقها معي يا بطل.",
+  words:[
+   [["كَ","f"],["تَ","f"],["بَ","f"]],
+   [["دَ","f"],["رَ","f"],["سَ","f"]],
+   [["رَ","f"],["سَ","f"],["مَ","f"]],
+   [["جَ","f"],["لَ","f"],["سَ","f"]],
+   [["فَ","f"],["تَ","f"],["حَ","f"]]],
+  quiz:[
+   {say:"كَتَبَ",opts:["كَتَبَ","كُتُبَ","كِتَبَ"],why:"كل الحروف عليها فتحة: كَ تَ بَ."},
+   {say:"دَرَسَ",opts:["دَرَسَ","دِرَسَ","دُرُسَ"],why:"كل الحروف عليها فتحة: دَ رَ سَ."},
+   {say:"جَلَسَ",opts:["جَلَسَ","جُلِسَ","جَلِسَ"],why:"كل الحروف عليها فتحة: جَ لَ سَ."}]},
+ {id:"kasra",title:"الكسرة ِ",
+  rule:"<b class=\"hk-k\">الكسرة ِ</b> خطٌّ صغير تحت الحرف، ننطقه بصوت «إي» قصير: <b class=\"hk-k\">بِ ـ تِ ـ كِ</b>. الحرف الملوّن بالأزرق عليه كسرة.",
+  words:[
+   [["سَ","f"],["مِ","k"],["عَ","f"]],
+   [["لَ","f"],["عِ","k"],["بَ","f"]],
+   [["شَ","f"],["رِ","k"],["بَ","f"]],
+   [["حَ","f"],["فِ","k"],["ظَ","f"]],
+   [["عَ","f"],["لِ","k"],["مَ","f"]]],
+  quiz:[
+   {say:"سَمِعَ",opts:["سَمِعَ","سَمَعَ","سُمِعَ"],why:"الميم تحتها كسرة: سَ مِ عَ."},
+   {say:"لَعِبَ",opts:["لَعِبَ","لَعَبَ","لُعِبَ"],why:"العين تحتها كسرة: لَ عِ بَ."},
+   {say:"شَرِبَ",opts:["شَرِبَ","شَرَبَ","شُرِبَ"],why:"الراء تحتها كسرة: شَ رِ بَ."}]},
+ {id:"damma",title:"الضمة ُ",
+  rule:"<b class=\"hk-d\">الضمة ُ</b> فوق الحرف مثل واو صغيرة، نضمّ شفتينا: <b class=\"hk-d\">بُ ـ تُ ـ كُ</b>. الحرف الملوّن بالبنفسجي عليه ضمة.",
+  words:[
+   [["يَكْ","n"],["تُ","d"],["بُ","d"]],
+   [["يَلْ","n"],["عَ","f"],["بُ","d"]],
+   [["يَشْ","n"],["رَ","f"],["بُ","d"]],
+   [["يَجْ","n"],["لِ","k"],["سُ","d"]],
+   [["يَقْ","n"],["رَ","f"],["أُ","d"]]],
+  quiz:[
+   {say:"يَكْتُبُ",opts:["يَكْتُبُ","يَكْتِبُ","يَكْتَبُ"],why:"التاء والباء عليهما ضمة: يَكْ تُ بُ."},
+   {say:"يَلْعَبُ",opts:["يَلْعَبُ","يَلْعِبُ","يَلْعَبِ"],why:"الباء الأخيرة عليها ضمة: يَلْ عَ بُ."},
+   {say:"يَشْرَبُ",opts:["يَشْرَبُ","يَشْرِبُ","يَشْرَبَ"],why:"الباء الأخيرة عليها ضمة: يَشْ رَ بُ."}]},
+ {id:"shadda",title:"الشدة ّ",
+  rule:"<b class=\"hk-s\">الشدة ّ</b> حرفان في حرف واحد: الأول ساكن والثاني متحرك، ننطقهما معًا بقوة: <b class=\"hk-s\">لْ + لِ = لِّ</b>. الحرف الملوّن بالوردي عليه شدة.",
+  words:[
+   [["مُ","d"],["عَ","f"],["لِّ","s"],["م",""]],
+   [["مُ","d"],["دَ","f"],["رِّ","s"],["س",""]],
+   [["قِ","k"],["طَّة","s"]],
+   [["بَ","f"],["طَّة","s"]],
+   [["أُ","d"],["مِّي","s"]]],
+  quiz:[
+   {say:"مُعَلِّم",opts:["مُعَلِّم","مُعَلِم","مَعَلِّم"],why:"اللام عليها شدة وكسرة: مُ عَ لِّ م."},
+   {say:"قِطَّة",opts:["قِطَّة","قِطَة","قَطَّة"],why:"الطاء عليها شدة وفتحة: قِ طَّ ة."},
+   {say:"بَطَّة",opts:["بَطَّة","بَطَة","بِطَّة"],why:"الطاء عليها شدة وفتحة: بَ طَّ ة."}]},
+ {id:"sukun",title:"السكون ْ و«ال»",
+  rule:"الحرف <b class=\"hk-n\">الساكن ْ</b> لا يُنطق وحده أبدًا يا بطل، بل يُنطق مع الحرف الذي قبله في مقطع واحد، لذلك نلوّنهما معًا ونصل بينهما بقوس: <b class=\"hk-n\">اَلْ</b>قَمَر، <b class=\"hk-n\">مَدْ</b>رَسَة. وفي <b>الشَّمْس</b> اللام ملوّنة بالرمادي لأنها لا تُنطق، ونشدّد الشين.",
+  words:[
+   [["اَلْ","n"],["قَ","f"],["مَ","f"],["ر",""]],
+   [["اَلْ","n"],["كِ","k"],["تَا","m"],["ب",""]],
+   [["اَلْ","n"],["بَا","m"],["ب",""]],
+   [["اَلْ","x"],["شَمْ","s"],["س",""]],
+   [["اَلْ","x"],["نُّو","s"],["ر",""]],
+   [["مَدْ","n"],["رَ","f"],["سَة","f"]],
+   [["مَكْ","n"],["تَ","f"],["بَة","f"]]],
+  quiz:[
+   {say:"الْقَمَر",opts:["الْقَمَر","اَلَقَمَر","اَلْقَمِر"],why:"اللام ساكنة وتُنطق مع ما قبلها: اَلْ قَ مَ ر."},
+   {say:"مَدْرَسَة",opts:["مَدْرَسَة","مَدَرَسَة","مِدْرَسَة"],why:"الدال ساكنة وتُنطق مع الميم: مَدْ رَ سَة."},
+   {say:"الشَّمْس",opts:["الشَّمْس","اَلْشَمْس","الشَمْس"],why:"اللام لا تُنطق ونشدّد الشين: اَشْ شَمْس."}]},
+ {id:"madd",title:"المد ا و ي",
+  rule:"حرف <b class=\"hk-m\">المد</b> يطيل الصوت ولا يُنطق وحده، بل مع الحرف الذي قبله، لذلك نلوّنهما معًا ونصل بينهما بقوس: الألف بعد فتحة <b class=\"hk-m\">بَا</b>، والواو بعد ضمة <b class=\"hk-m\">بُو</b>، والياء بعد كسرة <b class=\"hk-m\">بِي</b>.",
+  words:[
+   [["كِ","k"],["تَا","m"],["ب",""]],
+   [["بَا","m"],["ب",""]],
+   [["صَ","f"],["بَا","m"],["ح",""]],
+   [["نُو","m"],["ر",""]],
+   [["عُصْ","n"],["فُو","m"],["ر",""]],
+   [["خَ","f"],["رُو","m"],["ف",""]],
+   [["كَ","f"],["بِي","m"],["ر",""]],
+   [["جَ","f"],["مِي","m"],["ل",""]],
+   [["كَ","f"],["رِي","m"],["م",""]]],
+  quiz:[
+   {say:"كِتَاب",opts:["كِتَاب","كِتَب","كِتُوب"],why:"مد بالألف بعد فتحة: كِ تَا ب."},
+   {say:"نُور",opts:["نُور","نُر","نِير"],why:"مد بالواو بعد ضمة: نُو ر."},
+   {say:"كَبِير",opts:["كَبِير","كَبِر","كَبُور"],why:"مد بالياء بعد كسرة: كَ بِي ر."}]}
+];
+var npLesson=0,npQuizIdx=0,npQuizStars=0,npQuizLocked=false;
+function npWordText(segs){return segs.map(function(g){return g[0];}).join("");}
+function npSegHtml(segs){
+  /* connected big word: ZWJ between segments whose letters join */
+  return segs.map(function(g,i){
+    var cls=g[1]?"hk-"+g[1]:"";
+    var base=g[0].replace(/[\u064B-\u0652]/g,"");
+    var last=base.charAt(base.length-1);
+    var joinNext=i<segs.length-1&&NON_CONNECTORS.indexOf(last)<0;
+    return "<span class=\""+cls+"\">"+esc(g[0])+(joinNext?"\u200d":"")+"</span>";
+  }).join("");
+}
+function npChipsHtml(segs){
+  return segs.map(function(g){
+    var join=g[1]==="n"||g[1]==="m";
+    return "<span class=\"np-seg"+(g[1]?" hk-"+g[1]:"")+(join?" join":"")+"\">"+esc(g[0])+"</span>";
+  }).join("");
+}
+function npRender(){
+  var L=NP_LESSONS[npLesson];
+  $("npLessons").innerHTML=NP_LESSONS.map(function(l,i){
+    return "<button class=\"np-lesson"+(i===npLesson?" sel":"")+"\" data-np=\""+i+"\">"+esc(l.title)+"</button>";
+  }).join("");
+  Array.prototype.forEach.call($("npLessons").children,function(b){
+    b.addEventListener("click",function(){
+      npLesson=+b.getAttribute("data-np");npQuizIdx=0;npQuizStars=0;
+      npRender();
+    });
+  });
+  $("npRule").innerHTML=L.rule;
+  $("npWords").innerHTML=L.words.map(function(segs,i){
+    var hasJoin=segs.some(function(g){return g[1]==="n"||g[1]==="m";});
+    return "<div class=\"np-word\">"+
+      "<div class=\"np-big\">"+npSegHtml(segs)+"</div>"+
+      "<div class=\"np-segs\">"+npChipsHtml(segs)+"</div>"+
+      (hasJoin?"<p class=\"np-join-note\">المقطع الملوّن الموصول بقوس يُنطق معًا في صوت واحد، لا يُنطق الحرف الساكن أو حرف المد وحده.</p>":"")+
+      "<div class=\"np-btns\">"+
+      "<button class=\"btn primary\" data-np-say=\""+i+"\">اسمع الكلمة</button>"+
+      "<button class=\"btn amber\" data-np-parts=\""+i+"\">اسمعها مقطعة</button>"+
+      "</div></div>";
+  }).join("");
+  Array.prototype.forEach.call($("npWords").querySelectorAll("[data-np-say]"),function(b){
+    b.addEventListener("click",function(){
+      var segs=L.words[+b.getAttribute("data-np-say")];
+      speakArabic([npWordText(segs)],{rate:.7,explicit:true,fallbackTones:false,msgEl:$("npMsg")});
+    });
+  });
+  Array.prototype.forEach.call($("npWords").querySelectorAll("[data-np-parts]"),function(b){
+    b.addEventListener("click",function(){
+      var segs=L.words[+b.getAttribute("data-np-parts")];
+      var parts=segs.map(function(g){return g[0];});
+      parts.push(npWordText(segs));
+      speakSequence(parts,$("npMsg"),.6);
+    });
+  });
+  npRenderQuiz();
+}
+function npRenderQuiz(){
+  var L=NP_LESSONS[npLesson],q=L.quiz[npQuizIdx%L.quiz.length];
+  npQuizLocked=false;
+  $("npStars").textContent=npQuizStars?("⭐".repeat(Math.min(npQuizStars,10))):"";
+  $("npQuizFeedback").textContent="";$("npQuizFeedback").className="ex-feedback";
+  $("npQuizNext").style.display="none";
+  $("npQuizOpts").innerHTML=shuffle(q.opts).map(function(o){
+    return "<button class=\"np-opt\" data-np-opt=\""+esc(o)+"\">"+esc(o)+"</button>";
+  }).join("");
+  Array.prototype.forEach.call($("npQuizOpts").children,function(b){
+    b.addEventListener("click",function(){
+      if(npQuizLocked)return;
+      if(b.getAttribute("data-np-opt")===q.opts[0]){
+        npQuizLocked=true;npQuizStars++;
+        b.classList.add("correct");
+        Array.prototype.forEach.call($("npQuizOpts").children,function(x){x.disabled=true;});
+        sndCorrect();vibrate(60);
+        var p=praise();
+        exFeedback("npQuizFeedback",p+" هذا هو النطق الصحيح: "+q.opts[0]+" — "+q.why,true);
+        speakPraise(p);
+        $("npStars").textContent="⭐".repeat(Math.min(npQuizStars,10));
+        $("npQuizNext").style.display="";
+      }else{
+        b.classList.add("wrong");b.disabled=true;
+        sndWarning();vibrate(70);
+        exFeedback("npQuizFeedback","حَاوِلْ مَرَّةً أُخْرَى يَا بَطَل! اسمع الكلمة جيدًا ثم اختر.",false);
+      }
+    });
+  });
+}
+$("npQuizHear").addEventListener("click",function(){
+  var q=NP_LESSONS[npLesson].quiz[npQuizIdx%NP_LESSONS[npLesson].quiz.length];
+  speakArabic([q.say],{rate:.7,explicit:true,fallbackTones:false,msgEl:$("npMsg")});
+});
+$("npQuizNext").addEventListener("click",function(){
+  npQuizIdx++;npRenderQuiz();
+  $("npQuizCard").scrollIntoView({behavior:"auto",block:"start"});
+});
+npRender();
+
 </script>
 </body>
 </html>
